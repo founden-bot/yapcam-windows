@@ -31,4 +31,4 @@ dialog p { margin: 0 0 12px; color: var(--soft); user-select: text; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 button.link { display: inline; min-height: 0; padding: 0; margin-right: 10px; border: 0; background: none; color: #8bb8ff; font-weight: 600; white-space: normal; text-align: left; }
 button.link:hover { text-decoration: underline; }
-@media (max-width: 760px) { aside { width: 196px; } #count { display: none; } }
+@media (max-width: 760px) { aside { width: 196px; } #count { display: none; } main { padding: 14px 16px; } footer button { padding: 0 11px; } }

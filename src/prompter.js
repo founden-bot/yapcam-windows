@@ -45,7 +45,7 @@ function render() {
   if (!words.length) {
     const p = document.createElement("p");
     p.className = "cue";
-    p.textContent = "This script is empty. Press the pencil to write it.";
+    p.textContent = t("emptyScript");
     text.append(p);
   }
   measure();
@@ -144,17 +144,17 @@ function tick(now) {
 function setMode(next) {
   mode = next;
   panel.classList.toggle("reading", next !== "still");
-  $("playText").textContent = next === "play" ? "Pause" : "Play";
+  $("playText").textContent = t(next === "play" ? "pause" : "play");
   $("playIcon").setAttribute("d", next === "play" ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 4.5v15l12-7.5z");
   $("voice").setAttribute("aria-pressed", String(next === "voice"));
-  $("voiceText").textContent = next === "voice" ? "Listening" : "Follow voice";
+  $("voiceText").textContent = t(next === "voice" ? "listening" : "follow");
   if (next !== "still") run();
 }
 
 function finish() {
   stopVoice();
   setMode("still");
-  say("The end. Press Play or Follow voice to start again.");
+  say(t("end"));
 }
 
 function togglePlay() {
@@ -213,7 +213,7 @@ function heard(words_) {
 /** The language to listen in: the one chosen, the one the script is written in, or this computer's. */
 function voiceLanguage() {
   if (prefs.language !== "auto") return prefs.language;
-  return lib.languageOf(script.text) ?? navigator.language.slice(0, 2);
+  return lib.languageOf(script.text) ?? window.yapcam.tongue.slice(0, 2);
 }
 
 async function toggleVoice() {
@@ -238,7 +238,7 @@ async function toggleVoice() {
   const known = languages.find((one) => one.code === lang);
   let paced = !known;
   if (known && !known.ready) {
-    say(`Getting ${known.name} ready, once: 0%`);
+    say(t("fetching", { language: languageName(lang), n: 0 }));
     const got = await window.yapcam.voiceModel(lang);
     if (mine !== attempt) return;
     if (got.ok) known.ready = true;
@@ -248,7 +248,7 @@ async function toggleVoice() {
   try {
     microphone = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   } catch (error) {
-    if (mine === attempt) say(error.name === "NotFoundError" ? "No microphone found. Play works without one." : "Windows keeps the microphone closed. Open it in Settings > Privacy > Microphone.");
+    if (mine === attempt) say(t(error.name === "NotFoundError" ? "noMicrophone" : "closedMicrophone"));
     return;
   }
   if (mine !== attempt) {
@@ -281,13 +281,13 @@ async function listen(microphone, lang, paced, noModel) {
     port = event.ports[0];
     port.onmessage = ({ data }) => {
       if (mine !== attempt) return;
-      if (data.type === "ready") say("Listening, on this computer only");
+      if (data.type === "ready") say(t("here"));
       else if (data.type === "words") heard(data.text);
       else if (data.type === "end") kept = [];
       else if (data.type === "failed") {
         console.error("speech:", data.message);
         listening.paced = true;
-        say("Moving at your speed while you speak");
+        say(t("paced"));
       }
     };
   };
@@ -310,7 +310,7 @@ async function listen(microphone, lang, paced, noModel) {
   kept = [];
   pace.length = 0;
   speaking = false;
-  say(paced ? (noModel ? "No connection for this language: moving at your speed while you speak" : "Moving at your speed while you speak") : "Getting ready to listen...");
+  say(t(paced ? (noModel ? "pacedOffline" : "paced") : "preparing"));
   setMode("voice");
   const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
   await context.audioWorklet.addModule(url);
@@ -380,7 +380,7 @@ function apply() {
   text.style.fontSize = `${prefs.fontSize}px`;
   panel.style.setProperty("--ground-opacity", String(prefs.opacity));
   $("flip").classList.toggle("mirror", prefs.mirror);
-  $("wpm").textContent = `${prefs.wpm} wpm`;
+  $("wpm").textContent = t("wpm", { n: prefs.wpm });
   $("size").value = String(prefs.fontSize);
   $("opacity").value = String(Math.round(prefs.opacity * 100));
   $("hidden").checked = prefs.hidden;
@@ -407,7 +407,7 @@ const commands = {
   },
   through: () => {
     through = true;
-    say("Clicks go through this window. Alt+Shift+C turns that off.");
+    say(t("through"));
   },
   solid: () => {
     through = false;
@@ -495,18 +495,17 @@ window.yapcam.onPro((next) => {
   access = next;
   if (next.pro && !was) {
     $("offer").hidden = true;
-    say("Web Pro is on: Follow voice as often as you like");
+    say(t("proOn"));
   }
 });
 window.yapcam.onProgress((lang, part) => {
-  const name = languages.find((one) => one.code === lang)?.name ?? lang;
-  if (mode === "still") say(`Getting ${name} ready, once: ${Math.round(part * 100)}%`);
+  if (mode === "still") say(t("fetching", { language: languageName(lang), n: Math.round(part * 100) }));
 });
 
 void window.yapcam.current().then((state) => {
   ({ script, prefs, access, languages } = state);
   const choose = $("language");
-  for (const [value, label] of [["auto", "The script's language"], ...languages.map((one) => [one.code, one.ready ? one.name : `${one.name} (${Math.round(one.size / 1e6)} MB, once)`]), ["none", "Another language"]]) choose.append(new Option(label, value));
+  for (const [value, label] of [["auto", t("scriptLanguage")], ...languages.map(({ code, ready, size }) => [code, ready ? languageName(code) : t("once", { language: languageName(code), n: Math.round(size / 1e6) })]), ["none", t("otherLanguage")]]) choose.append(new Option(label, value));
   render();
   apply();
   goTo(0);

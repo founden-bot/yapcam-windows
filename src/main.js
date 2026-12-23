@@ -4,23 +4,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const MODELS = require("./models.json");
+const { pick } = require("./words.js");
 
 const SITE = "https://yapcam.cc";
 const FREE_VOICE_READS = 3; // a calendar week, as in the teleprompter dock for OBS (yapcam.cc/pricing)
 const SAME_READ_MS = 30 * 60_000;
 const KEEP_PRO_OFFLINE_MS = 30 * 24 * 60 * 60_000;
 
-const WELCOME = {
-  title: "Welcome",
-  text:
-    "Hi, and welcome to YapCam.\n\n" +
-    "This window floats above everything else, so put it right under your webcam and look straight at the people you are talking to.\n\n" +
-    "Press Follow voice and start reading out loud. The text moves as you speak, and it waits for you when you pause.\n\n" +
-    "If you skip a line, or say it in your own words, it finds you again.\n\n" +
-    "Prefer a steady scroll? Press Play, and choose the speed that suits you.\n\n" +
-    "When you share your screen, other people do not see this window. Only you do.\n\n" +
-    "Now paste your own script, or open a Word or PowerPoint file, and you are ready to record.",
-};
+/** The words of the app, in the language Windows itself is in. */
+const tongue = () => app.commandLine.getSwitchValue("tongue") || (app.getPreferredSystemLanguages()[0] ?? "en");
+let words = pick("en");
 
 // ---- What is kept, in one file on this computer ----
 
@@ -49,7 +42,7 @@ function load() {
     pro: data.pro ?? { on: false, at: 0 },
     current: data.current ?? null,
   };
-  if (!kept.scripts.length) kept.scripts.push({ id: crypto.randomUUID(), ...WELCOME, at: Date.now() });
+  if (!kept.scripts.length) kept.scripts.push({ id: crypto.randomUUID(), title: words.welcome, text: words.welcomeText, at: Date.now() });
   save();
 }
 
@@ -70,9 +63,10 @@ function save() {
 let main = null;
 let prompter = null;
 let clickThrough = false;
+let leaving = false;
 
 const page = (name) => path.join(__dirname, name);
-const webPreferences = { preload: page("preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false };
+const webPreferences = () => ({ preload: page("preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false, additionalArguments: [`--tongue=${tongue()}`] });
 
 function guard(window) {
   const own = window.webContents;
@@ -81,6 +75,14 @@ function guard(window) {
     return { action: "deny" };
   });
   own.on("will-navigate", (event) => event.preventDefault());
+  own.on("context-menu", (_event, { isEditable, selectionText, editFlags }) => {
+    if (!isEditable && !selectionText) return;
+    Menu.buildFromTemplate([
+      ...(isEditable ? [{ role: "cut", label: words.cut, enabled: editFlags.canCut }] : []),
+      { role: "copy", label: words.copy, enabled: editFlags.canCopy },
+      ...(isEditable ? [{ role: "paste", label: words.pasteHere, enabled: editFlags.canPaste }, { role: "selectAll", label: words.all }] : []),
+    ]).popup({ window });
+  });
 }
 
 /** Only our own pages, and the App Store, open from the app. */
@@ -107,7 +109,7 @@ function showMain() {
     icon: page("icon.png"),
     backgroundColor: "#0f1219",
     show: false,
-    webPreferences,
+    webPreferences: webPreferences(),
   });
   guard(main);
   main.once("ready-to-show", () => main.show());
@@ -173,7 +175,7 @@ function openPrompter() {
     fullscreenable: false,
     alwaysOnTop: true,
     show: false,
-    webPreferences,
+    webPreferences: webPreferences(),
   });
   guard(prompter);
   prompter.on("moved", keepBounds);
@@ -188,7 +190,7 @@ function openPrompter() {
     clickThrough = false;
     stopSpeech();
     for (const keys of [...Object.keys(SHORTCUTS), "Alt+Shift+Y", "Alt+Shift+C"]) globalShortcut.unregister(keys);
-    showMain();
+    if (!leaving) showMain();
   });
   // Another program may hold one of these already: the buttons do the same, so a refusal needs no message.
   for (const [keys, command] of Object.entries(SHORTCUTS)) globalShortcut.register(keys, () => prompter?.webContents.send("command", command));
@@ -421,6 +423,7 @@ else {
   app.setAppUserModelId("cc.yapcam.teleprompter");
   Menu.setApplicationMenu(null);
   void app.whenReady().then(() => {
+    words = pick(tongue());
     load();
     const ours = pathToFileURL(__dirname).href;
     session.defaultSession.setPermissionRequestHandler((contents, permission, answer, details) => answer(contents?.getURL().startsWith(ours) && permission === "media" && !details.mediaTypes?.includes("video")));
@@ -431,6 +434,7 @@ else {
   });
   app.on("window-all-closed", () => app.quit());
   app.on("before-quit", () => {
+    leaving = true;
     if (kept) saveNow();
     stopSpeech();
   });

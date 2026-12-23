@@ -8,11 +8,11 @@ let open = null; // { id, title, text }
 let prefs = null;
 let access = null;
 
-const nameOf = (script) => script.title.trim() || script.text.trim().split(/\s+/).slice(0, 6).join(" ") || "New script";
+const nameOf = (script) => script.title.trim() || script.text.trim().split(/\s+/).slice(0, 6).join(" ") || t("newScript");
 function length(text) {
   const words = lib.countWords(text);
   const seconds = Math.round((words / prefs.wpm) * 60);
-  return { words, time: seconds < 60 ? `${seconds} sec` : `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, "0")} sec` };
+  return { words, time: seconds < 60 ? t("sec", { s: seconds }) : t("min", { m: Math.floor(seconds / 60), s: String(seconds % 60).padStart(2, "0") }) };
 }
 
 function drawList() {
@@ -23,7 +23,7 @@ function drawList() {
       const size = document.createElement("span");
       name.textContent = nameOf(script);
       const { words, time } = length(script.text);
-      size.textContent = words ? `${words} words, ${time}` : "Empty";
+      size.textContent = words ? t("words", { n: words, time }) : t("empty");
       button.append(name, size);
       button.setAttribute("aria-current", String(script.id === open.id));
       button.addEventListener("click", () => show(script));
@@ -33,14 +33,12 @@ function drawList() {
 }
 function drawCount() {
   const { words, time } = length($("text").value);
-  $("count").textContent = words ? `${words} words, about ${time} at ${prefs.wpm} wpm` : "";
+  $("count").textContent = words ? t("count", { n: words, time, wpm: prefs.wpm }) : "";
   $("read").disabled = $("record").disabled = !words;
 }
 function drawPlan() {
   $("plan").hidden = access.pro;
-  $("planText").textContent = access.left
-    ? `${access.left} free voice ${access.left === 1 ? "read" : "reads"} left this week. Web Pro makes them unlimited.`
-    : "Your free voice reads are used this week. Web Pro makes them unlimited.";
+  $("planText").textContent = t(access.left > 1 ? "readsLeft" : access.left ? "readLeft" : "readsUsed", { n: access.left });
 }
 
 function show(script) {
@@ -100,10 +98,12 @@ async function openFile(file) {
         row.append(button);
       }
     }
-    if (parts[0].cut) row.append("This file is very long: its first part is here.");
+    if (parts[0].cut) row.append(t("long"));
     row.hidden = !row.childNodes.length;
   } catch (error) {
-    $("parts").replaceChildren(error?.name === "ScriptFileError" ? error.message : lib.SCRIPT_FILE_PROBLEMS.broken);
+    // The reader says in English what is wrong with a file (locked, too large, a picture of text).
+    const why = error?.name === "ScriptFileError" ? error.message : lib.SCRIPT_FILE_PROBLEMS.broken;
+    $("parts").replaceChildren(document.documentElement.lang === "en" ? why : t("unreadable"));
     $("parts").hidden = false;
   }
 }
@@ -172,7 +172,7 @@ window.yapcam.onPrefs((next) => {
 
 void window.yapcam.state().then((state) => {
   ({ scripts, prefs, access } = state);
-  $("version").textContent = `Version ${state.version}`;
+  $("version").textContent = t("version", { n: state.version });
   open = scripts.find((script) => script.id === state.current) ?? scripts[0];
   show(open);
   drawPlan();

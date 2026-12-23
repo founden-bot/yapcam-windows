@@ -5,6 +5,7 @@ const tell = (channel) => (...args) => ipcRenderer.send(channel, ...args);
 const hear = (channel) => (listener) => ipcRenderer.on(channel, (_event, ...args) => listener(...args));
 
 contextBridge.exposeInMainWorld("yapcam", {
+  tongue: (process.argv.find((one) => one.startsWith("--tongue=")) ?? "--tongue=en").slice(9),
   state: ask("state"),
   saveScript: ask("script:save"),
   deleteScript: ask("script:delete"),

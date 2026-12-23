@@ -5,7 +5,7 @@ const http = require("node:http");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const MODELS = require("./models.json");
-const { pick } = require("./words.js");
+const { keyOf, pick } = require("./words.js");
 
 const SITE = "https://yapcam.cc";
 const FREE_VOICE_READS = 3; // a calendar week, as in the teleprompter dock for OBS (yapcam.cc/pricing)
@@ -338,7 +338,9 @@ async function checkPro() {
 /** After "See Web Pro" the purchase happens in the browser, so the app asks now and then until it is there. */
 let waiting = null;
 function openPro() {
-  void shell.openExternal(`${SITE}/pro/windows#${kept.pass}`);
+  // The page is in the app's own language (yapcam.cc/pro/windows/<language>, English without one).
+  const shown = keyOf(tongue());
+  void shell.openExternal(`${SITE}/pro/windows${shown === "en" ? "" : `/${shown}`}#${kept.pass}`);
   clearInterval(waiting);
   const until = Date.now() + 30 * 60_000;
   waiting = setInterval(async () => {

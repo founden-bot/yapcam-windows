@@ -443,6 +443,12 @@ async function picturesPart() {
     const count = await main.textContent("#count");
     check(`counts words in ${lang}`, Number.parseInt(count, 10) > 40, count);
     await main.screenshot({ path: `results/${lang}-main.png` });
+    await app.evaluate(({ shell }) => {
+      shell.openExternal = async (url) => void (globalThis.opened = url);
+    });
+    await main.click("#pro");
+    const to = (await until(() => app.evaluate(() => globalThis.opened))) || "";
+    check(`Web Pro opens in ${lang}`, to.startsWith(`https://yapcam.cc/pro/windows${lang === "en" ? "" : `/${lang}`}#`), to.split("#")[0]);
     // The large model is fetched once and shared by all languages here.
     const model = await main.evaluate((code) => window.yapcam.voiceModel(code), lang.slice(0, 2));
     check(`has its speech model for ${lang}`, model.ok, model);

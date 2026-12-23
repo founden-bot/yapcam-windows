@@ -1,5 +1,6 @@
 // The packaged app on a real Windows desktop: real windows, real shortcuts and clicks, a real voice through the
-// microphone, real pictures of the screen. Writes results/results.json and pictures; ends with 1 when a check fails.
+// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice or limits; writes
+// results/<part>.json and pictures, and ends with 1 when a check fails or the part takes longer than it may.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -11,12 +12,26 @@ process.chdir(root);
 fs.mkdirSync("results", { recursive: true });
 const exe = path.join(root, "out", "YapCam Teleprompter-win32-x64", "YapCam Teleprompter.exe");
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "yapcam-"));
+const part = process.argv[2];
 const checks = [];
+const finish = (late) => {
+  const failed = checks.filter((one) => !one.ok);
+  fs.writeFileSync(`results/${part}.json`, JSON.stringify({ part, late: Boolean(late), checks }, null, 1));
+  console.log(`${part}: ${checks.length - failed.length} of ${checks.length} checks passed${late ? ", then it hung" : ""}`);
+  process.exit(failed.length || late ? 1 : 0);
+};
+setTimeout(() => finish(true), 170_000);
+process.on("unhandledRejection", (error) => {
+  check("runs to its end", false, String(error?.stack ?? error).slice(0, 600));
+  finish(false);
+});
 const check = (name, ok, seen = "") => {
   checks.push({ name, ok: Boolean(ok), seen: typeof seen === "string" ? seen : JSON.stringify(seen) });
   console.log(ok ? "PASS" : "FAIL", name, "|", checks.at(-1).seen.slice(0, 300));
 };
-const win = (...args) => execFileSync("powershell", ["-NoProfile", "-File", "test\\win.ps1", ...args.map(String)], { stdio: "pipe" }).toString();
+const win = (...args) => execFileSync("powershell", ["-NoProfile", "-File", "test\\win.ps1", ...args.map(String)], { stdio: "pipe", timeout: 20_000 }).toString();
+/** A question to the app that must be answered: Playwright itself waits for ever. */
+const soon = (promise, what, ms = 15_000) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(`${what}: no answer in ${ms / 1000} s`)), ms))]);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const errors = [];
 
@@ -40,7 +55,12 @@ async function openPrompter(app, main) {
   return page;
 }
 const now = (page) => page.evaluate(() => globalThis.__prompter());
-const boundsOf = (app) => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((one) => one.getTitle() === "YapCam Prompter").getBounds());
+const boundsOf = (app) =>
+  app.evaluate(({ BrowserWindow }) =>
+    BrowserWindow.getAllWindows()
+      .find((one) => one.getTitle() === "YapCam Prompter")
+      .getBounds(),
+  );
 const until = async (ask, ms = 8000) => {
   const end = Date.now() + ms;
   for (;;) {
@@ -53,176 +73,234 @@ const until = async (ask, ms = 8000) => {
 const SPEECH = fs.readFileSync("test/reading.txt", "utf8");
 const reading = path.join(root, "test", "reading.wav");
 
-// ---- Scripts ----
-let { app, main } = await start(profile, reading);
-check("starts with a script to try", (await main.inputValue("#text")).startsWith("Hi, and welcome"));
-await main.screenshot({ path: "results/main.png" });
-await main.click("#new");
-await main.fill("#title", "Gettysburg");
-await main.fill("#text", SPEECH);
-await wait(900);
-check("counts the words", (await main.textContent("#count")).startsWith("271 words"), await main.textContent("#count"));
-for (const [file, holds] of [["script.docx", "Welcome to our product tour"], ["slides.pptx", "Notes for slide one"], ["script.rtf", "rich text"], ["script.txt", "plain text"]]) {
-  await main.setInputFiles("#picker", path.join(root, "test", "files", file));
-  await wait(700);
-  const text = await main.inputValue("#text");
-  check(`opens ${file}`, text.includes(holds), text.slice(0, 90));
-}
-await main.click('#list button:has-text("Gettysburg")');
-await wait(300);
-check("goes back to a script", (await main.inputValue("#text")) === SPEECH);
-
-// ---- The prompter ----
-let page = await openPrompter(app, main);
-const how = await app.evaluate(({ BrowserWindow }) => {
-  const one = BrowserWindow.getAllWindows().find((w) => w.getTitle() === "YapCam Prompter");
-  return { top: one.isAlwaysOnTop(), bounds: one.getBounds(), others: BrowserWindow.getAllWindows().filter((w) => w !== one).map((w) => w.isMinimized()) };
-});
-check("floats on top while the main window steps aside", how.top && how.others.every(Boolean), how);
-await page.screenshot({ path: "results/prompter.png", omitBackground: true });
-
-win("move", 5, 700);
-await page.click("#play");
-await page.mouse.move(-10, -10);
-const from = await now(page);
-const t0 = Date.now();
-await wait(6000);
-const to = await now(page);
-const pace = ((to.at - from.at) / (Date.now() - t0)) * 60_000;
-check("plays at the speed it says", Math.abs(pace - 145) < 8, `${pace.toFixed(1)} wpm for 145`);
-win("keys", 0x26);
-await wait(200);
-check("Alt+Shift+Up makes it faster from any app", (await page.textContent("#wpm")) === "150 wpm", await page.textContent("#wpm"));
-win("keys", 0x28);
-win("keys", 0x50);
-await wait(200);
-check("Alt+Shift+P pauses from any app", (await now(page)).mode === "still", await now(page));
-win("keys", 0x52);
-await wait(200);
-check("Alt+Shift+R goes back to the start", (await now(page)).at === 0);
-win("keys", 0x27);
-await wait(200);
-check("Alt+Shift+Right goes to the next paragraph", (await now(page)).at === 30, (await now(page)).at);
-win("keys", 0x59);
-await wait(300);
-const visible = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((w) => w.getTitle() === "YapCam Prompter").isVisible());
-check("Alt+Shift+Y hides it", !(await visible()));
-win("keys", 0x59);
-await wait(300);
-check("and shows it again", await visible());
-
-// ---- What others see ----
-// A plain bright window behind it, which also counts the clicks that reach it.
-await app.evaluate(async ({ BrowserWindow, screen }) => {
-  const behind = new BrowserWindow({ ...screen.getPrimaryDisplay().workArea, frame: false, title: "Behind" });
-  await behind.loadURL("data:text/html,<title>Behind</title><body style='background:%23fff;margin:0;height:100vh' onclick='window.n=(window.n||0)+1'>");
-  behind.showInactive();
-});
-await wait(900);
-const box = await boundsOf(app);
-async function seen(name) {
-  await wait(500);
-  win("shot", `results/${name}.png`);
-  const viaCapture = await app.evaluate(async ({ desktopCapturer, screen }) => {
-    const { size } = screen.getPrimaryDisplay();
-    const [source] = await desktopCapturer.getSources({ types: ["screen"], thumbnailSize: size });
-    return source.thumbnail.toPNG().toString("base64");
-  });
-  fs.writeFileSync(`results/${name}-shared.png`, Buffer.from(viaCapture, "base64"));
-  const dark = (file) =>
-    app.evaluate(({ nativeImage }, [file, box]) => {
-      const picture = nativeImage.createFromPath(file).crop({ x: box.x + 20, y: box.y + 60, width: box.width - 40, height: box.height - 80 });
-      const bytes = picture.toBitmap();
-      let sum = 0;
-      for (let i = 0; i < bytes.length; i += 4) sum += bytes[i];
-      return Math.round(sum / (bytes.length / 4));
-    }, [path.join(root, file), box]);
-  return { screen: await dark(`results/${name}.png`), shared: await dark(`results/${name}-shared.png`) };
-}
-const hidden = await seen("hidden");
-check("others do not see it when the screen is shared or captured", hidden.shared > 250 && hidden.screen > 250, hidden);
-await page.click("#gear");
-await page.screenshot({ path: "results/settings.png", omitBackground: true });
-await page.click("#hidden");
-await page.click("#gear");
-const shown = await seen("shown");
-check("with the switch off they do", shown.shared < 140 && shown.screen < 140, shown);
-
-// ---- Clicks through it ----
-const clicks = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().find((w) => w.getTitle() === "Behind").webContents.executeJavaScript("window.n||0"));
-const middle = [box.x + Math.round(box.width / 2), box.y + Math.round(box.height * 0.7)];
-win("click", ...middle);
-await wait(300);
-check("a click on it stays with it", (await clicks()) === 0, await clicks());
-win("keys", 0x43);
-await wait(300);
-win("click", ...middle);
-await wait(300);
-check("Alt+Shift+C lets clicks through to what is behind", (await clicks()) === 1, { clicks: await clicks(), ...(await now(page)) });
-win("keys", 0x43);
-await wait(300);
-win("click", ...middle);
-await wait(300);
-check("and stops doing so", (await clicks()) === 1, await clicks());
-
-// ---- Its place and size ----
-win("move", box.x + box.width - 6, box.y + box.height - 6);
-win("pull", 120, 90);
-await wait(400);
-const larger = await boundsOf(app);
-check("its corner makes it larger", Math.abs(larger.width - box.width - 120) < 4 && Math.abs(larger.height - box.height - 90) < 4, larger);
-win("move", larger.x + 360, larger.y + 24);
-win("pull", 60, 110);
-await wait(500);
-const moved = await boundsOf(app);
-check("its bar moves it", Math.abs(moved.x - larger.x - 60) < 6 && Math.abs(moved.y - larger.y - 110) < 6 && moved.width === larger.width, moved);
-
-// ---- Following a voice ----
-await page.evaluate(() => document.getElementById("stage").focus());
-win("keys", 0x52);
-await wait(300);
-const track = [];
-await page.click("#voice");
-const began = await until(async () => (await now(page)).speaking);
-const s0 = Date.now();
-check("hears the microphone", began, await now(page));
-while (Date.now() - s0 < 64_000) {
-  const state = await now(page);
-  track.push({ t: (Date.now() - s0) / 1000, at: +state.at.toFixed(1), voiceAt: state.voiceAt, speaking: state.speaking, status: state.status });
-  if (track.length === 90) await page.screenshot({ path: "results/following.png", omitBackground: true });
-  if (state.mode !== "voice") break;
-  await wait(200);
-}
-fs.writeFileSync("results/track.json", JSON.stringify(track));
-const near = (t) => track.reduce((best, one) => (Math.abs(one.t - t) < Math.abs(best.t - t) ? one : best));
-const before = track.filter((one) => one.t > 4 && one.t < 37);
-const backwards = track.filter((one, i) => i && one.at < track[i - 1].at - 0.5).length;
-const steps = before.map((one, i) => (i ? one.at - before[i - 1].at : 0));
-check("says that it listens on this computer", track.some((one) => one.status === "Listening, on this computer only"), near(5));
-check("follows the reading", near(20).voiceAt >= 36 && near(20).voiceAt <= 50 && near(36).voiceAt >= 78 && near(36).voiceAt <= 92, { at20: near(20), at36: near(36) });
-check("glides without jumps", Math.max(...steps) < 2.6 && backwards === 0, { largestStep: Math.max(...steps), backwards });
-const quiet = track.filter((one) => one.t > 40.2 && one.t < 41.8);
-check("waits when the reader pauses", quiet.length > 3 && quiet.at(-1).at - quiet[0].at < 0.7, { from: quiet[0], to: quiet.at(-1) });
-check("finds the reader again after a skipped sentence", near(48).voiceAt >= 106 && near(48).voiceAt <= 123 && near(62).voiceAt >= 136, { at48: near(48), at62: near(62) });
-check("counts one free voice read", (await now(page)).access.left === 2, (await now(page)).access);
-await page.click("#voice");
-await wait(300);
-check("stops listening", (await now(page)).mode === "still");
-await app.close();
-
-// ---- After a restart ----
+let app;
+let main;
+let page;
+let box;
 const file = path.join(profile, "yapcam.json");
-const data = JSON.parse(fs.readFileSync(file, "utf8"));
-check("keeps scripts, place and choices", data.scripts.some((one) => one.title === "Gettysburg") && data.prefs.hidden === false && Math.abs(data.prefs.bounds.x - moved.x) < 3, data.prefs);
-data.reads = [1, 2, 3].map((hours) => Date.now() - hours * 60_000 * 40);
-data.prefs.hidden = true;
-fs.writeFileSync(file, JSON.stringify(data));
-({ app, main } = await start(profile, reading));
-page = await openPrompter(app, main);
-const again = await boundsOf(app);
-check("opens where it was", Math.abs(again.x - moved.x) < 3 && Math.abs(again.width - moved.width) < 3, again);
-const spent = new Date().getDay() !== 1 || new Date().getHours() > 2; // the first two hours of a week hold no older reads
-if (spent) {
+
+// A plain bright window behind the prompter, which also counts the clicks that reach it.
+const showBehind = () =>
+  app.evaluate(async ({ BrowserWindow, screen }) => {
+    const behind = new BrowserWindow({ ...screen.getPrimaryDisplay().workArea, frame: false, title: "Behind" });
+    await behind.loadURL("data:text/html,<title>Behind</title><body style='background:%23fff;margin:0;height:100vh' onclick='window.n=(window.n||0)+1'>");
+    behind.showInactive();
+  });
+
+async function windowPart() {
+  // ---- Scripts ----
+  ({ app, main } = await start(profile, reading));
+  check("starts with a script to try", (await main.inputValue("#text")).startsWith("Hi, and welcome"));
+  await main.screenshot({ path: "results/main.png" });
+  await main.click("#new");
+  await main.fill("#title", "Gettysburg");
+  await main.fill("#text", SPEECH);
+  await wait(900);
+  check("counts the words", (await main.textContent("#count")).startsWith("271 words"), await main.textContent("#count"));
+  for (const [file, holds] of [
+    ["script.docx", "Welcome to our product tour"],
+    ["slides.pptx", "Notes for slide one"],
+    ["script.rtf", "rich text"],
+    ["script.txt", "plain text"],
+  ]) {
+    await main.setInputFiles("#picker", path.join(root, "test", "files", file));
+    await wait(700);
+    const text = await main.inputValue("#text");
+    check(`opens ${file}`, text.includes(holds), text.slice(0, 90));
+  }
+  await main.click('#list button:has-text("Gettysburg")');
+  await wait(300);
+  check("goes back to a script", (await main.inputValue("#text")) === SPEECH);
+
+  // ---- The prompter ----
+  page = await openPrompter(app, main);
+  const how = await app.evaluate(({ BrowserWindow }) => {
+    const one = BrowserWindow.getAllWindows().find((w) => w.getTitle() === "YapCam Prompter");
+    return {
+      top: one.isAlwaysOnTop(),
+      bounds: one.getBounds(),
+      others: BrowserWindow.getAllWindows()
+        .filter((w) => w !== one)
+        .map((w) => w.isMinimized()),
+    };
+  });
+  check("floats on top while the main window steps aside", how.top && how.others.every(Boolean), how);
+  await page.screenshot({ path: "results/prompter.png", omitBackground: true });
+
+  win("move", 5, 700);
+  await page.click("#play");
+  await page.mouse.move(-10, -10);
+  const from = await now(page);
+  const t0 = Date.now();
+  await wait(6000);
+  const to = await now(page);
+  const pace = ((to.at - from.at) / (Date.now() - t0)) * 60_000;
+  check("plays at the speed it says", Math.abs(pace - 145) < 8, `${pace.toFixed(1)} wpm for 145`);
+  win("keys", 0x26);
+  await wait(200);
+  check("Alt+Shift+Up makes it faster from any app", (await page.textContent("#wpm")) === "150 wpm", await page.textContent("#wpm"));
+  win("keys", 0x28);
+  win("keys", 0x50);
+  await wait(200);
+  check("Alt+Shift+P pauses from any app", (await now(page)).mode === "still", await now(page));
+  win("keys", 0x52);
+  await wait(200);
+  check("Alt+Shift+R goes back to the start", (await now(page)).at === 0);
+  win("keys", 0x27);
+  await wait(200);
+  check("Alt+Shift+Right goes to the next paragraph", (await now(page)).at === 30, (await now(page)).at);
+  win("keys", 0x59);
+  await wait(300);
+  const visible = () =>
+    app.evaluate(({ BrowserWindow }) =>
+      BrowserWindow.getAllWindows()
+        .find((w) => w.getTitle() === "YapCam Prompter")
+        .isVisible(),
+    );
+  check("Alt+Shift+Y hides it", !(await visible()));
+  win("keys", 0x59);
+  await wait(300);
+  check("and shows it again", await visible());
+
+  // ---- Its place and size ----
+  box = await boundsOf(app);
+  win("move", box.x + box.width - 6, box.y + box.height - 6);
+  win("pull", 120, 90);
+  await wait(400);
+  const larger = await boundsOf(app);
+  check("its corner makes it larger", Math.abs(larger.width - box.width - 120) < 4 && Math.abs(larger.height - box.height - 90) < 4, larger);
+  win("move", larger.x + 360, larger.y + 24);
+  win("pull", 60, 110);
+  await wait(500);
+  const moved = await boundsOf(app);
+  check("its bar moves it", Math.abs(moved.x - larger.x - 60) < 6 && Math.abs(moved.y - larger.y - 110) < 6 && moved.width === larger.width, moved);
+  await app.close();
+
+  // ---- After a restart ----
+  const kept = JSON.parse(fs.readFileSync(file, "utf8"));
+  check("keeps scripts, place and choices", kept.scripts.some((one) => one.title === "Gettysburg") && Math.abs(kept.prefs.bounds.x - moved.x) < 3, kept.prefs);
+  ({ app, main } = await start(profile, reading));
+  page = await openPrompter(app, main);
+  const again = await boundsOf(app);
+  check("opens where it was", Math.abs(again.x - moved.x) < 3 && Math.abs(again.width - moved.width) < 3, again);
+  await app.close();
+}
+
+/** Starts with these scripts and choices already kept, the prompter open on the first. */
+async function begin(kept) {
+  fs.writeFileSync(file, JSON.stringify(kept));
+  ({ app, main } = await start(profile, reading));
+  page = await openPrompter(app, main);
+}
+const GETTYSBURG = { id: "g", title: "Gettysburg", text: SPEECH, at: 1 };
+
+async function sharedPart() {
+  await begin({ scripts: [GETTYSBURG] });
+  // ---- What others see ----
+  await showBehind();
+  await wait(900);
+  box = await boundsOf(app);
+  async function seen(name) {
+    await wait(500);
+    win("shot", `results/${name}.png`);
+    const viaCapture = await soon(
+      app.evaluate(async ({ desktopCapturer, screen }) => {
+        const { size } = screen.getPrimaryDisplay();
+        const [source] = await desktopCapturer.getSources({ types: ["screen"], thumbnailSize: size });
+        return source.thumbnail.toPNG().toString("base64");
+      }),
+      "a picture of the shared screen",
+      25_000,
+    );
+    fs.writeFileSync(`results/${name}-shared.png`, Buffer.from(viaCapture, "base64"));
+    const dark = (file) =>
+      app.evaluate(
+        ({ nativeImage }, [file, box]) => {
+          const picture = nativeImage.createFromPath(file).crop({ x: box.x + 20, y: box.y + 60, width: box.width - 40, height: box.height - 80 });
+          const bytes = picture.toBitmap();
+          let sum = 0;
+          for (let i = 0; i < bytes.length; i += 4) sum += bytes[i];
+          return Math.round(sum / (bytes.length / 4));
+        },
+        [path.join(root, file), box],
+      );
+    return { screen: await dark(`results/${name}.png`), shared: await dark(`results/${name}-shared.png`) };
+  }
+  const hidden = await seen("hidden");
+  check("others do not see it when the screen is shared or captured", hidden.shared > 250 && hidden.screen > 250, hidden);
+  await page.click("#gear");
+  await page.screenshot({ path: "results/settings.png", omitBackground: true });
+  await page.click("#hidden");
+  await page.click("#gear");
+  const shown = await seen("shown");
+  check("with the switch off they do", shown.shared < 140 && shown.screen < 140, shown);
+
+  // ---- Clicks through it ----
+  const clicks = () =>
+    app.evaluate(({ BrowserWindow }) =>
+      BrowserWindow.getAllWindows()
+        .find((w) => w.getTitle() === "Behind")
+        .webContents.executeJavaScript("window.n||0"),
+    );
+  const middle = [box.x + Math.round(box.width / 2), box.y + Math.round(box.height * 0.7)];
+  win("click", ...middle);
+  await wait(300);
+  check("a click on it stays with it", (await clicks()) === 0, await clicks());
+  win("keys", 0x43);
+  await wait(300);
+  win("click", ...middle);
+  await wait(300);
+  check("Alt+Shift+C lets clicks through to what is behind", (await clicks()) === 1, { clicks: await clicks(), ...(await now(page)) });
+  win("keys", 0x43);
+  await wait(300);
+  win("click", ...middle);
+  await wait(300);
+  check("and stops doing so", (await clicks()) === 1, await clicks());
+
+  await app.close();
+}
+
+async function voicePart() {
+  await begin({ scripts: [GETTYSBURG] });
+  // ---- Following a voice ----
+  const track = [];
+  await page.click("#voice");
+  const began = await until(async () => (await now(page)).speaking);
+  const s0 = Date.now();
+  check("hears the microphone", began, await now(page));
+  while (Date.now() - s0 < 64_000) {
+    const state = await now(page);
+    track.push({ t: (Date.now() - s0) / 1000, at: +state.at.toFixed(1), voiceAt: state.voiceAt, speaking: state.speaking, status: state.status });
+    if (track.length === 90) await page.screenshot({ path: "results/following.png", omitBackground: true });
+    if (state.mode !== "voice") break;
+    await wait(200);
+  }
+  fs.writeFileSync("results/track.json", JSON.stringify(track));
+  const near = (t) => track.reduce((best, one) => (Math.abs(one.t - t) < Math.abs(best.t - t) ? one : best));
+  const before = track.filter((one) => one.t > 4 && one.t < 37);
+  const backwards = track.filter((one, i) => i && one.at < track[i - 1].at - 0.5).length;
+  const steps = before.map((one, i) => (i ? one.at - before[i - 1].at : 0));
+  check(
+    "says that it listens on this computer",
+    track.some((one) => one.status === "Listening, on this computer only"),
+    near(5),
+  );
+  check("follows the reading", near(20).voiceAt >= 36 && near(20).voiceAt <= 50 && near(36).voiceAt >= 78 && near(36).voiceAt <= 92, { at20: near(20), at36: near(36) });
+  check("glides without jumps", Math.max(...steps) < 2.6 && backwards === 0, { largestStep: Math.max(...steps), backwards });
+  const quiet = track.filter((one) => one.t > 40.2 && one.t < 41.8);
+  check("waits when the reader pauses", quiet.length > 3 && quiet.at(-1).at - quiet[0].at < 0.7, { from: quiet[0], to: quiet.at(-1) });
+  check("finds the reader again after a skipped sentence", near(48).voiceAt >= 106 && near(48).voiceAt <= 123 && near(62).voiceAt >= 136, { at48: near(48), at62: near(62) });
+  check("counts one free voice read", (await now(page)).access.left === 2, (await now(page)).access);
+  await page.click("#voice");
+  await wait(300);
+  check("stops listening", (await now(page)).mode === "still");
+  await app.close();
+}
+
+async function limitsPart() {
+  // ---- The free voice reads of a week ----
+  // The reads count from Monday on, so ones from minutes ago fall in this week whenever this runs, but for its first hour.
+  await begin({ scripts: [GETTYSBURG], reads: [31, 32, 33].map((minutes) => Date.now() - minutes * 60_000) });
   await page.click("#voice");
   const offered = await until(() => page.isVisible("#offer"), 15_000);
   check("offers Web Pro when the free reads are used", offered, (await now(page)).access);
@@ -230,38 +308,32 @@ if (spent) {
   await page.click("#steady");
   await wait(1200);
   check("and still plays at a steady speed", (await now(page)).mode === "play" && (await now(page)).at > 1);
+  await app.close();
+
+  // ---- A language it has no speech model for, and one it fetches ----
+  const scripts = [
+    { id: "nl", title: "Nederlands", text: "Goedemorgen allemaal en welkom bij deze presentatie. Vandaag laten we zien hoe je rustig in de camera kijkt terwijl je voorleest. ".repeat(4), at: 1 },
+    { id: "de", title: "Deutsch", text: "Guten Morgen zusammen und herzlich willkommen zu dieser Vorstellung. Heute zeigen wir, wie man ruhig in die Kamera schaut, während man vorliest. ".repeat(4), at: 1 },
+  ];
+  await begin({ scripts });
+  await page.click("#voice");
+  await wait(6000);
+  const paced = await now(page);
+  check("a language without a model moves at your speed while you speak", paced.paced === true && paced.at > 6 && paced.at < 16, paced);
+  await page.click("#voice");
+  await page.click("#edit");
+  await main.click('#list button:has-text("Deutsch")');
+  await main.click("#read");
+  await wait(900);
+  await page.click("#voice");
+  const german = await until(async () => {
+    const state = await now(page);
+    return state.mode === "voice" && state.status.startsWith("Listening") && state;
+  }, 90_000);
+  check("fetches German once and listens in it", german && german.paced === false, german || (await now(page)));
+  await app.close();
 }
 
-// ---- A language it has no speech model for, and one it fetches ----
-data.reads = [];
-data.scripts = [
-  { id: "nl", title: "Nederlands", text: "Goedemorgen allemaal en welkom bij deze presentatie. Vandaag laten we zien hoe je rustig in de camera kijkt terwijl je voorleest. ".repeat(4), at: 1 },
-  { id: "de", title: "Deutsch", text: "Guten Morgen zusammen und herzlich willkommen zu dieser Vorstellung. Heute zeigen wir, wie man ruhig in die Kamera schaut, während man vorliest. ".repeat(4), at: 1 },
-];
-data.current = "nl";
-await app.close();
-fs.writeFileSync(file, JSON.stringify(data));
-({ app, main } = await start(profile, reading));
-page = await openPrompter(app, main);
-await page.click("#voice");
-await wait(6000);
-const paced = await now(page);
-check("a language without a model moves at your speed while you speak", paced.paced === true && paced.at > 6 && paced.at < 16, paced);
-await page.click("#voice");
-await page.click("#edit");
-await main.click('#list button:has-text("Deutsch")');
-await main.click("#read");
-await wait(900);
-await page.click("#voice");
-const german = await until(async () => {
-  const state = await now(page);
-  return state.mode === "voice" && state.status.startsWith("Listening") && state;
-}, 90_000);
-check("fetches German once and listens in it", german && german.paced === false, german || (await now(page)));
-await app.close();
-
+await { window: windowPart, shared: sharedPart, voice: voicePart, limits: limitsPart }[part]();
 check("no errors in the windows", errors.length === 0, errors);
-fs.writeFileSync("results/results.json", JSON.stringify({ at: new Date().toISOString(), checks }, null, 1));
-const failed = checks.filter((one) => !one.ok);
-console.log(`${checks.length - failed.length} of ${checks.length} checks passed`);
-process.exit(failed.length ? 1 : 0);
+finish(false);

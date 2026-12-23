@@ -143,6 +143,13 @@ $("yes").addEventListener("click", async () => {
 $("about").addEventListener("click", () => $("info").showModal());
 $("ok").addEventListener("click", () => $("info").close());
 $("pro").addEventListener("click", () => window.yapcam.openPro());
+const answerRating = (yes) => {
+  $("rating").hidden = true;
+  window.yapcam.answerRating(yes);
+};
+$("rate").addEventListener("click", () => answerRating(true));
+$("rateApp").addEventListener("click", () => answerRating(true));
+$("notNow").addEventListener("click", () => answerRating(false));
 for (const link of document.querySelectorAll("[data-url]")) link.addEventListener("click", () => window.yapcam.open(link.dataset.url));
 
 let over = null;
@@ -164,6 +171,7 @@ window.yapcam.onPro((next) => {
   access = next;
   drawPlan();
 });
+window.yapcam.onRating((ask) => ($("rating").hidden = !ask));
 window.yapcam.onPrefs((next) => {
   prefs = next;
   drawCount();
@@ -176,5 +184,6 @@ void window.yapcam.state().then((state) => {
   open = scripts.find((script) => script.id === state.current) ?? scripts[0];
   show(open);
   drawPlan();
+  $("rating").hidden = !state.rating;
   document.documentElement.dataset.ready = "yes";
 });

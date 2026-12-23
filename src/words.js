@@ -2,6 +2,7 @@
 (() => {
   const WORDS = {
     en: {
+      rateAsk: "Has YapCam helped you read your script? A rating in the Microsoft Store helps others find it.", rate: "Rate it", rateApp: "Rate YapCam in the Microsoft Store",
       newScript: "New script", openFile: "Open a file", about: "About YapCam", seePro: "See Web Pro", title: "Title", deleteScript: "Delete this script", scripts: "Your scripts", yourScript: "Your script",
       paste: "Paste or write your script here, or drop a Word, PowerPoint or text file on this window.",
       record: "Record with my webcam", openPrompter: "Open the prompter", drop: "Drop it here to open it as a script", sure: "Delete this script?", yes: "Delete", no: "Keep it",
@@ -24,6 +25,7 @@
       welcomeText: "Hi, and welcome to YapCam.\n\nThis window floats above everything else, so put it right under your webcam and look straight at the people you are talking to.\n\nPress Follow voice and start reading out loud. The text moves as you speak, and it waits for you when you pause.\n\nIf you skip a line, or say it in your own words, it finds you again.\n\nPrefer a steady scroll? Press Play, and choose the speed that suits you.\n\nWhen you share your screen, other people do not see this window. Only you do.\n\nNow paste your own script, or open a Word or PowerPoint file, and you are ready to record.",
     },
     de: {
+      rateAsk: "Hat dir YapCam beim Vorlesen geholfen? Eine Bewertung im Microsoft Store hilft anderen, die App zu finden.", rate: "Bewerten", rateApp: "YapCam im Microsoft Store bewerten",
       newScript: "Neues Skript", openFile: "Datei öffnen", about: "Über YapCam", seePro: "Web Pro ansehen", title: "Titel", deleteScript: "Dieses Skript löschen", scripts: "Deine Skripte", yourScript: "Dein Skript",
       paste: "Füge dein Skript hier ein oder schreib es, oder zieh eine Word-, PowerPoint- oder Textdatei in dieses Fenster.",
       record: "Mit meiner Webcam aufnehmen", openPrompter: "Prompter öffnen", drop: "Hier ablegen, um es als Skript zu öffnen", sure: "Dieses Skript löschen?", yes: "Löschen", no: "Behalten",
@@ -46,6 +48,7 @@
       welcomeText: "Hallo und willkommen bei YapCam.\n\nDieses Fenster schwebt über allem anderen. Schieb es direkt unter deine Webcam und schau die Menschen an, mit denen du sprichst.\n\nDrück auf Stimme folgen und lies laut vor. Der Text läuft mit, während du sprichst, und wartet, wenn du eine Pause machst.\n\nWenn du eine Zeile überspringst oder es mit eigenen Worten sagst, findet er dich wieder.\n\nLieber ein gleichmäßiges Tempo? Drück auf Start und wähle die Geschwindigkeit, die zu dir passt.\n\nWenn du deinen Bildschirm teilst, sehen andere dieses Fenster nicht. Nur du siehst es.\n\nFüge jetzt dein eigenes Skript ein oder öffne eine Word- oder PowerPoint-Datei, und du kannst aufnehmen.",
     },
     es: {
+      rateAsk: "¿Te ha ayudado YapCam a leer tu guion? Una valoración en Microsoft Store ayuda a otros a encontrarla.", rate: "Valorar", rateApp: "Valorar YapCam en Microsoft Store",
       newScript: "Guion nuevo", openFile: "Abrir un archivo", about: "Acerca de YapCam", seePro: "Ver Web Pro", title: "Título", deleteScript: "Eliminar este guion", scripts: "Tus guiones", yourScript: "Tu guion",
       paste: "Pega o escribe aquí tu guion, o suelta en esta ventana un archivo de Word, PowerPoint o texto.",
       record: "Grabar con mi webcam", openPrompter: "Abrir el prompter", drop: "Suéltalo aquí para abrirlo como guion", sure: "¿Eliminar este guion?", yes: "Eliminar", no: "Conservar",
@@ -68,6 +71,7 @@
       welcomeText: "Hola, te damos la bienvenida a YapCam.\n\nEsta ventana flota por encima de todo lo demás. Ponla justo debajo de tu webcam y mira directamente a las personas con las que hablas.\n\nPulsa Seguir voz y empieza a leer en voz alta. El texto avanza mientras hablas y te espera cuando haces una pausa.\n\nSi te saltas una línea, o la dices con tus propias palabras, vuelve a encontrarte.\n\n¿Prefieres un ritmo constante? Pulsa Iniciar y elige la velocidad que te vaya bien.\n\nCuando compartes tu pantalla, los demás no ven esta ventana. Solo la ves tú.\n\nAhora pega tu propio guion, o abre un archivo de Word o PowerPoint, y todo está listo para grabar.",
     },
     fr: {
+      rateAsk: "YapCam vous a aidé à lire votre script ? Une note dans le Microsoft Store aide d'autres personnes à trouver l'app.", rate: "Noter", rateApp: "Noter YapCam dans le Microsoft Store",
       newScript: "Nouveau script", openFile: "Ouvrir un fichier", about: "À propos de YapCam", seePro: "Voir Web Pro", title: "Titre", deleteScript: "Supprimer ce script", scripts: "Vos scripts", yourScript: "Votre script",
       paste: "Collez ou écrivez votre script ici, ou déposez un fichier Word, PowerPoint ou texte dans cette fenêtre.",
       record: "Enregistrer avec ma webcam", openPrompter: "Ouvrir le prompteur", drop: "Déposez-le ici pour l'ouvrir comme script", sure: "Supprimer ce script ?", yes: "Supprimer", no: "Garder",

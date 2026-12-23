@@ -97,7 +97,19 @@ function place() {
   said = now;
 }
 
+let from = 0; // where this reading began
+let told = false; // this reading was counted as a script read out
+/** A script counts as read out when most of it went by in one go, whether or not its last line was reached. */
+function readOut() {
+  if (told || at - from < 40 || at < words.length * 0.7) return;
+  told = true;
+  window.yapcam.readOut();
+}
+
 function goTo(where) {
+  // What is passed over by hand was not read out.
+  from = where < from ? where : from + Math.max(0, where - at);
+  if (where < 10) told = false;
   at = Math.max(0, Math.min(words.length, where));
   voiceAt = Math.round(at);
   goal = at;
@@ -142,6 +154,10 @@ function tick(now) {
 }
 
 function setMode(next) {
+  if (mode === "still" && next !== "still") {
+    from = at;
+    if (at < 10) told = false;
+  } else if (next === "still") readOut();
   mode = next;
   window.yapcam.reading(next !== "still");
   panel.classList.toggle("reading", next !== "still");
@@ -422,7 +438,10 @@ $("voice").addEventListener("click", () => void toggleVoice());
 $("slower").addEventListener("click", commands.slower);
 $("faster").addEventListener("click", commands.faster);
 $("edit").addEventListener("click", () => window.yapcam.showMain());
-$("close").addEventListener("click", () => window.yapcam.closePrompter());
+$("close").addEventListener("click", () => {
+  readOut();
+  window.yapcam.closePrompter();
+});
 $("gear").addEventListener("click", () => {
   $("settings").hidden = !$("settings").hidden;
   $("gear").setAttribute("aria-expanded", String(!$("settings").hidden));

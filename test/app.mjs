@@ -347,6 +347,46 @@ async function limitsPart() {
   await app.close();
 }
 
+/** Asks for a rating once two scripts were read out, in the main window and only there. */
+async function ratingPart() {
+  const short = "One two three four five six seven eight nine ten. ".repeat(6).trim();
+  await begin({ scripts: [{ id: "s", title: "Short", text: short, at: 1 }], prefs: { wpm: 400 } });
+  await app.evaluate(({ shell }) => {
+    shell.openExternal = async (url) => void (globalThis.opened = url);
+  });
+  const readIt = async () => {
+    await page.click("#play");
+    await wait(1500);
+    await until(async () => (await now(page)).mode === "still", 20_000);
+    await wait(400);
+  };
+  await readIt();
+  check("does not ask for a rating after the first script", (await now(page)).at === 60 && !(await main.isVisible("#rating")), await now(page));
+  await readIt();
+  check("asks once a second one was read out", await until(() => main.isVisible("#rating")));
+  await page.click("#close");
+  await wait(900);
+  await main.screenshot({ path: "results/rating.png" });
+  await main.click("#notNow");
+  await wait(700);
+  const said = JSON.parse(fs.readFileSync(file, "utf8")).rating;
+  check("Not now puts it away", !(await main.isVisible("#rating")) && said.read === 2 && said.asked === 1 && !said.done, said);
+  await main.click("#about");
+  await main.click("#rateApp");
+  const opened = await until(() => app.evaluate(() => globalThis.opened));
+  check("Rate opens the Store's own page for it", opened === "ms-windows-store://review/?ProductId=9PP6R64C0QFC", opened);
+  await app.close();
+
+  // Two months after a Not now it asks once more; after a rating, or a second Not now, never again.
+  for (const [rating, asks] of [[{ read: 5, asked: 1, at: Date.now() - 61 * 24 * 3600_000, done: false }, true], [{ read: 9, asked: 1, at: Date.now() - 61 * 24 * 3600_000, done: true }, false]]) {
+    fs.writeFileSync(file, JSON.stringify({ scripts: [GETTYSBURG], rating }));
+    ({ app, main } = await start(profile));
+    await wait(500);
+    check(asks ? "asks again two months later" : "never after a rating", (await main.isVisible("#rating")) === asks, rating);
+    await app.close();
+  }
+}
+
 /** The app in each of its languages, at twice the usual sharpness: what the Microsoft Store's pictures are made from. */
 async function picturesPart() {
   const { WORDS } = createRequire(import.meta.url)("../src/words.js");
@@ -373,6 +413,6 @@ async function picturesPart() {
   }
 }
 
-await { window: windowPart, shared: sharedPart, voice: voicePart, limits: limitsPart, pictures: picturesPart }[part]();
+await { window: windowPart, shared: sharedPart, voice: voicePart, limits: limitsPart, rating: ratingPart, pictures: picturesPart }[part]();
 check("no errors in the windows", errors.length === 0, errors);
 finish(false);

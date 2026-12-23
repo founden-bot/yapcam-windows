@@ -22,12 +22,15 @@ contextBridge.exposeInMainWorld("yapcam", {
   voiceModel: ask("voice:model"),
   voiceStart: tell("voice:start"),
   voiceStop: tell("voice:stop"),
+  readOut: tell("read:out"),
+  answerRating: tell("rating:answer"),
   checkPro: ask("pro:check"),
   openPro: tell("pro:open"),
   onCommand: hear("command"),
   onScript: hear("script"),
   onPrefs: hear("prefs"),
   onPro: hear("pro"),
+  onRating: hear("rating"),
   onProgress: hear("voice:progress"),
 });
 

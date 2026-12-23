@@ -41,6 +41,7 @@ function load() {
     reads: Array.isArray(data.reads) ? data.reads : [],
     pass: typeof data.pass === "string" ? data.pass : crypto.randomBytes(32).toString("base64url"),
     pro: data.pro ?? { on: false, at: 0 },
+    rating: { read: 0, asked: 0, at: 0, done: false, ...data.rating },
     current: data.current ?? null,
   };
   if (!kept.scripts.length) kept.scripts.push({ id: crypto.randomUUID(), title: words.welcome, text: words.welcomeText, at: Date.now() });
@@ -328,13 +329,23 @@ function openPro() {
   }, 10_000);
 }
 
+// ---- A rating in the Microsoft Store ----
+
+const RATE_PAGE = "ms-windows-store://review/?ProductId=9PP6R64C0QFC";
+const ASK_AGAIN_MS = 60 * 24 * 3600_000;
+/** Asked for in the main window, never over a reading: after the second script read out, and once more two months later. */
+function mayAskRating() {
+  const { read, asked, at, done } = kept.rating;
+  return !done && read >= 2 && (asked === 0 || (asked === 1 && Date.now() - at > ASK_AGAIN_MS));
+}
+
 // ---- What the windows ask for ----
 
 function handle() {
   const every = (channel, ...args) => {
     for (const window of [main, prompter]) window?.webContents.send(channel, ...args);
   };
-  ipcMain.handle("state", () => ({ scripts: kept.scripts, current: currentScript().id, prefs: kept.prefs, access: access(), languages: languages(), version: app.getVersion() }));
+  ipcMain.handle("state", () => ({ scripts: kept.scripts, current: currentScript().id, prefs: kept.prefs, access: access(), languages: languages(), version: app.getVersion(), rating: mayAskRating() }));
   ipcMain.handle("script:save", (_event, { id, title, text }) => {
     let script = kept.scripts.find((one) => one.id === id);
     if (!script) {
@@ -436,6 +447,16 @@ function handle() {
   ipcMain.on("voice:stop", () => {
     clearTimeout(resting);
     resting = setTimeout(stopSpeech, 5 * 60_000);
+  });
+  ipcMain.on("read:out", () => {
+    kept.rating.read += 1;
+    save();
+    main?.webContents.send("rating", mayAskRating());
+  });
+  ipcMain.on("rating:answer", (_event, yes) => {
+    Object.assign(kept.rating, { asked: kept.rating.asked + 1, at: Date.now(), done: kept.rating.done || yes === true });
+    save();
+    if (yes === true) shell.openExternal(RATE_PAGE).catch((error) => console.error("store:", error.message));
   });
   ipcMain.handle("pro:check", checkPro);
   ipcMain.on("pro:open", openPro);

@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [window, shared, voice, limits, pictures, installed]
+        part: [window, shared, voice, limits, rating, pictures, installed]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -93,5 +93,7 @@ jobs:
         run: |
           mkdir results && cp -r all/seen-*/. results/ 2>/dev/null || true
           (cd results && zip -qr ../results.zip .)
-          gh release delete latest-build --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest-build --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "Latest build" --notes "Made from $GITHUB_SHA. The Microsoft Store package (unsigned: the Store signs it) and what the checks saw." results.zip all/app/YapCam-Teleprompter-*.msixbundle
+          # Each version keeps a release of its own, so a package on its way to the Store is never replaced by newer work.
+          bundle=$(ls all/app/YapCam-Teleprompter-*.msixbundle); tag="v$(basename "$bundle" .msixbundle | sed 's/.*-//')"
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "$tag" --notes "Made from $GITHUB_SHA. The Microsoft Store package (unsigned: the Store signs it) and what the checks saw." results.zip "$bundle"

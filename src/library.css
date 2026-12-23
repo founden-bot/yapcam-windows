@@ -16,6 +16,9 @@ main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16
 #title { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: transparent; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; outline: 0; user-select: text; }
 #text { flex: 1; min-height: 0; margin: 10px 0 14px; padding: 4px 12px 4px 0; border: 0; resize: none; outline: 0; background: transparent; font-size: 17px; line-height: 1.62; user-select: text; }
 ::placeholder { color: rgba(248, 250, 252, 0.42); }
+#rating { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 10px 10px 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+#rating p { flex: 1; margin: 0; font-size: 13.5px; }
+#rating button { flex: none; }
 footer { display: flex; align-items: center; gap: 9px; padding-top: 14px; border-top: 1px solid var(--line); }
 footer button { min-height: 38px; padding: 0 15px; }
 .space { flex: 1; }

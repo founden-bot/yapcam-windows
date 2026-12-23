@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("yapcam", {
   current: ask("prompter:current"),
   closePrompter: tell("prompter:close"),
   showMain: tell("main:show"),
+  reading: tell("prompter:reading"),
   resize: tell("prompter:resize"),
   open: tell("open"),
   voiceBegin: ask("voice:begin"),

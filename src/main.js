@@ -1,6 +1,7 @@
-const { app, BrowserWindow, MessageChannelMain, Menu, globalShortcut, ipcMain, net, screen, session, shell, utilityProcess } = require("electron");
+const { app, BrowserWindow, MessageChannelMain, Menu, globalShortcut, ipcMain, net, powerSaveBlocker, screen, session, shell, utilityProcess } = require("electron");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
+const http = require("node:http");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const MODELS = require("./models.json");
@@ -89,8 +90,22 @@ function guard(window) {
 function openOutside(url) {
   try {
     const { protocol, hostname } = new URL(url);
-    if (protocol === "https:" && ["yapcam.cc", "apps.apple.com", "github.com", "creativecommons.org"].includes(hostname)) void shell.openExternal(url);
+    if (protocol === "https:" && ["yapcam.cc", "github.com"].includes(hostname)) void (url.length > 2000 ? openLong(url) : shell.openExternal(url));
   } catch {}
+}
+
+/** Windows opens no address longer than about 2,000 characters, and a script behind the # makes it longer: the browser is
+ *  sent to this computer itself, once, which passes it on to the whole address. */
+function openLong(url) {
+  const key = crypto.randomBytes(16).toString("hex");
+  const server = http.createServer((request, response) => {
+    if (request.url !== `/${key}`) return void response.writeHead(404).end();
+    response.writeHead(302, { Location: url, "Cache-Control": "no-store", Connection: "close" }).end();
+    server.close();
+  });
+  server.maxHeadersCount = 100;
+  server.listen(0, "127.0.0.1", () => void shell.openExternal(`http://127.0.0.1:${server.address().port}/${key}`));
+  setTimeout(() => server.close(), 60_000).unref();
 }
 
 function showMain() {
@@ -187,6 +202,7 @@ function openPrompter() {
   });
   prompter.on("closed", () => {
     prompter = null;
+    stayAwake(false);
     clickThrough = false;
     stopSpeech();
     for (const keys of [...Object.keys(SHORTCUTS), "Alt+Shift+Y", "Alt+Shift+C"]) globalShortcut.unregister(keys);
@@ -211,6 +227,17 @@ function setClickThrough(on) {
 }
 
 const currentScript = () => kept.scripts.find((script) => script.id === kept.current) ?? kept.scripts[0];
+
+/** Someone who reads for ten minutes touches nothing, and Windows would turn the screen off. */
+let awake = null;
+function stayAwake(on) {
+  if (on === (awake !== null)) return;
+  if (on) awake = powerSaveBlocker.start("prevent-display-sleep");
+  else {
+    powerSaveBlocker.stop(awake);
+    awake = null;
+  }
+}
 
 // ---- Speech ----
 
@@ -343,6 +370,7 @@ function handle() {
   ipcMain.handle("prompter:current", () => ({ script: currentScript(), prefs: kept.prefs, access: access(), languages: languages() }));
   ipcMain.on("prompter:close", () => prompter?.close());
   ipcMain.on("main:show", showMain);
+  ipcMain.on("prompter:reading", (_event, on) => stayAwake(on === true));
   // A transparent window has no edges of its own to pull, so its grips send where the pointer goes.
   let pulled = null;
   ipcMain.on("prompter:resize", (_event, phase, way) => {

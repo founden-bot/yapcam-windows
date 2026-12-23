@@ -113,6 +113,18 @@ async function windowPart() {
   await wait(300);
   check("goes back to a script", (await main.inputValue("#text")) === SPEECH);
 
+  await app.evaluate(({ shell }) => {
+    shell.openExternal = async (url) => void (globalThis.opened = url);
+  });
+  await main.fill("#text", `${SPEECH}\n\n`.repeat(6));
+  await main.click("#record");
+  const local = await until(() => app.evaluate(() => globalThis.opened));
+  const passed = await fetch(local, { redirect: "manual" });
+  const whole = passed.headers.get("location") ?? "";
+  check("takes a long script to the recorder", local.length < 200 && whole.startsWith("https://yapcam.cc/teleprompter?mode=record&") && Buffer.from(whole.split("#s=")[1] ?? "", "base64url").toString().startsWith("Four score"), `${local.length} characters, then ${whole.length}`);
+  await main.fill("#text", SPEECH);
+  await wait(700);
+
   // ---- The prompter ----
   page = await openPrompter(app, main);
   const how = await app.evaluate(({ BrowserWindow }) => {

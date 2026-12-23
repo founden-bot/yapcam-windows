@@ -143,6 +143,7 @@ function tick(now) {
 
 function setMode(next) {
   mode = next;
+  window.yapcam.reading(next !== "still");
   panel.classList.toggle("reading", next !== "still");
   $("playText").textContent = t(next === "play" ? "pause" : "play");
   $("playIcon").setAttribute("d", next === "play" ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M7 4.5v15l12-7.5z");

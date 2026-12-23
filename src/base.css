@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+  --blue: #438cff;
+  --blue-strong: #2d7bf7;
+  --ink: #f8fafc;
+  --soft: rgba(248, 250, 252, 0.68);
+  --line: rgba(255, 255, 255, 0.12);
+  --field: rgba(255, 255, 255, 0.07);
+  --field-hover: rgba(255, 255, 255, 0.13);
+  --ground: #0f1219;
+  --live: #22c55e;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; color: var(--ink); font-size: 14px; line-height: 1.45; user-select: none; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--field); font-weight: 600; font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+button:hover { background: var(--field-hover); }
+button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+button.primary:hover { background: var(--blue-strong); }
+button.quiet { background: transparent; border-color: transparent; }
+button.quiet:hover { background: var(--field); }
+button.icon { width: 32px; padding: 0; flex: none; }
+button:disabled { opacity: 0.5; cursor: default; }
+svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg.solid { fill: currentColor; stroke: none; }
+select { min-height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: #1b202b; font-size: 13px; }
+input[type="range"] { accent-color: var(--blue); }
+input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); flex: none; }
+:focus-visible { outline: 2px solid #8bb8ff; outline-offset: 1px; }
+[hidden] { display: none !important; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border: 3px solid transparent; border-radius: 99px; background-clip: padding-box; }

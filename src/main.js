@@ -1,0 +1,437 @@
+const { app, BrowserWindow, MessageChannelMain, Menu, globalShortcut, ipcMain, net, screen, session, shell, utilityProcess } = require("electron");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+const MODELS = require("./models.json");
+
+const SITE = "https://yapcam.cc";
+const FREE_VOICE_READS = 3; // a calendar week, as in the teleprompter dock for OBS (yapcam.cc/pricing)
+const SAME_READ_MS = 30 * 60_000;
+const KEEP_PRO_OFFLINE_MS = 30 * 24 * 60 * 60_000;
+
+const WELCOME = {
+  title: "Welcome",
+  text:
+    "Hi, and welcome to YapCam.\n\n" +
+    "This window floats above everything else, so put it right under your webcam and look straight at the people you are talking to.\n\n" +
+    "Press Follow voice and start reading out loud. The text moves as you speak, and it waits for you when you pause.\n\n" +
+    "If you skip a line, or say it in your own words, it finds you again.\n\n" +
+    "Prefer a steady scroll? Press Play, and choose the speed that suits you.\n\n" +
+    "When you share your screen, other people do not see this window. Only you do.\n\n" +
+    "Now paste your own script, or open a Word or PowerPoint file, and you are ready to record.",
+};
+
+// ---- What is kept, in one file on this computer ----
+
+const DEFAULT_PREFS = { wpm: 145, fontSize: 30, opacity: 0.82, mirror: false, hidden: true, language: "auto", bounds: null };
+let kept = null;
+let keptFile = null;
+
+function load() {
+  keptFile = path.join(app.getPath("userData"), "yapcam.json");
+  let data = {};
+  try {
+    data = JSON.parse(fs.readFileSync(keptFile, "utf8"));
+  } catch (error) {
+    // A file that is there and does not read is set aside, never written over: it holds someone's scripts.
+    if (error.code !== "ENOENT") {
+      try {
+        fs.renameSync(keptFile, `${keptFile}.${Date.now()}.unread`);
+      } catch {}
+    }
+  }
+  kept = {
+    scripts: Array.isArray(data.scripts) ? data.scripts : [],
+    prefs: { ...DEFAULT_PREFS, ...data.prefs },
+    reads: Array.isArray(data.reads) ? data.reads : [],
+    pass: typeof data.pass === "string" ? data.pass : crypto.randomBytes(32).toString("base64url"),
+    pro: data.pro ?? { on: false, at: 0 },
+    current: data.current ?? null,
+  };
+  if (!kept.scripts.length) kept.scripts.push({ id: crypto.randomUUID(), ...WELCOME, at: Date.now() });
+  save();
+}
+
+let saving = null;
+function saveNow() {
+  clearTimeout(saving);
+  saving = null;
+  const next = `${keptFile}.new`;
+  fs.writeFileSync(next, JSON.stringify(kept, null, 1));
+  fs.renameSync(next, keptFile);
+}
+function save() {
+  if (!saving) saving = setTimeout(saveNow, 300);
+}
+
+// ---- Windows ----
+
+let main = null;
+let prompter = null;
+let clickThrough = false;
+
+const page = (name) => path.join(__dirname, name);
+const webPreferences = { preload: page("preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false };
+
+function guard(window) {
+  const own = window.webContents;
+  own.setWindowOpenHandler(({ url }) => {
+    openOutside(url);
+    return { action: "deny" };
+  });
+  own.on("will-navigate", (event) => event.preventDefault());
+}
+
+/** Only our own pages, and the App Store, open from the app. */
+function openOutside(url) {
+  try {
+    const { protocol, hostname } = new URL(url);
+    if (protocol === "https:" && ["yapcam.cc", "apps.apple.com", "github.com", "creativecommons.org"].includes(hostname)) void shell.openExternal(url);
+  } catch {}
+}
+
+function showMain() {
+  if (main) {
+    if (main.isMinimized()) main.restore();
+    main.show();
+    main.focus();
+    return;
+  }
+  main = new BrowserWindow({
+    width: 1080,
+    height: 720,
+    minWidth: 640,
+    minHeight: 480,
+    title: "YapCam Teleprompter",
+    icon: page("icon.png"),
+    backgroundColor: "#0f1219",
+    show: false,
+    webPreferences,
+  });
+  guard(main);
+  main.once("ready-to-show", () => main.show());
+  main.on("closed", () => {
+    main = null;
+  });
+  void main.loadFile(page("library.html"));
+}
+
+function placeFor(display) {
+  const area = display.workArea;
+  const width = Math.min(760, area.width - 40);
+  return { x: Math.round(area.x + (area.width - width) / 2), y: area.y + 8, width, height: Math.min(320, area.height - 40) };
+}
+
+/** Where the prompter was last, unless that screen is gone. */
+function prompterBounds() {
+  const was = kept.prefs.bounds;
+  if (was) {
+    const area = screen.getDisplayMatching(was).workArea;
+    const seen = Math.min(was.x + was.width, area.x + area.width) - Math.max(was.x, area.x);
+    const top = was.y >= area.y - 10 && was.y < area.y + area.height - 60;
+    if (seen > 160 && top) return was;
+  }
+  return placeFor(main ? screen.getDisplayMatching(main.getBounds()) : screen.getPrimaryDisplay());
+}
+
+function keepBounds() {
+  if (!prompter) return;
+  kept.prefs.bounds = prompter.getBounds();
+  save();
+}
+
+const SHORTCUTS = {
+  "Alt+Shift+P": "play",
+  "Alt+Shift+V": "voice",
+  "Alt+Shift+Up": "faster",
+  "Alt+Shift+Down": "slower",
+  "Alt+Shift+Left": "back",
+  "Alt+Shift+Right": "ahead",
+  "Alt+Shift+R": "top",
+};
+
+function openPrompter() {
+  if (prompter) {
+    prompter.webContents.send("script", currentScript());
+    prompter.show();
+    prompter.focus();
+    return;
+  }
+  prompter = new BrowserWindow({
+    ...prompterBounds(),
+    minWidth: 380,
+    minHeight: 170,
+    title: "YapCam Prompter",
+    icon: page("icon.png"),
+    frame: false,
+    transparent: true,
+    backgroundColor: "#00000000",
+    hasShadow: false,
+    resizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    alwaysOnTop: true,
+    show: false,
+    webPreferences,
+  });
+  guard(prompter);
+  prompter.on("moved", keepBounds);
+  prompter.setAlwaysOnTop(true, "screen-saver");
+  prompter.setContentProtection(kept.prefs.hidden);
+  prompter.once("ready-to-show", () => {
+    prompter.show();
+    prompter.focus();
+  });
+  prompter.on("closed", () => {
+    prompter = null;
+    clickThrough = false;
+    stopSpeech();
+    for (const keys of [...Object.keys(SHORTCUTS), "Alt+Shift+Y", "Alt+Shift+C"]) globalShortcut.unregister(keys);
+    showMain();
+  });
+  // Another program may hold one of these already: the buttons do the same, so a refusal needs no message.
+  for (const [keys, command] of Object.entries(SHORTCUTS)) globalShortcut.register(keys, () => prompter?.webContents.send("command", command));
+  globalShortcut.register("Alt+Shift+Y", () => {
+    if (!prompter) return;
+    if (prompter.isVisible()) prompter.hide();
+    else prompter.showInactive();
+  });
+  globalShortcut.register("Alt+Shift+C", () => setClickThrough(!clickThrough));
+  void prompter.loadFile(page("prompter.html"));
+}
+
+function setClickThrough(on) {
+  if (!prompter) return;
+  clickThrough = on;
+  prompter.setIgnoreMouseEvents(on, { forward: true });
+  prompter.webContents.send("command", on ? "through" : "solid");
+}
+
+const currentScript = () => kept.scripts.find((script) => script.id === kept.current) ?? kept.scripts[0];
+
+// ---- Speech ----
+
+let speech = null;
+let resting = null;
+function stopSpeech() {
+  speech?.kill();
+  speech = null;
+}
+
+const bundled = (lang) => path.join(app.isPackaged ? process.resourcesPath : path.join(__dirname, ".."), "models", lang);
+const downloaded = (lang) => path.join(app.getPath("userData"), "models", lang);
+
+function modelDir(lang) {
+  const files = MODELS.languages[lang]?.files;
+  if (!files) return null;
+  for (const dir of [bundled(lang), downloaded(lang)]) {
+    if (files.every((file) => fs.existsSync(path.join(dir, file.name)))) return dir;
+  }
+  return null;
+}
+
+const fetching = new Map();
+async function fetchModel(lang) {
+  const { files } = MODELS.languages[lang];
+  const dir = downloaded(lang);
+  fs.mkdirSync(dir, { recursive: true });
+  const total = files.reduce((sum, file) => sum + file.size, 0);
+  let done = 0;
+  for (const file of files) {
+    const target = path.join(dir, file.name);
+    const response = await net.fetch(`${MODELS.base}/${lang}-${file.name}`);
+    if (!response.ok || !response.body) throw new Error(`${response.status} for ${lang}-${file.name}`);
+    const hash = crypto.createHash("sha256");
+    const out = fs.createWriteStream(`${target}.part`);
+    for await (const chunk of response.body) {
+      hash.update(chunk);
+      if (!out.write(chunk)) await new Promise((resolve) => out.once("drain", resolve));
+      done += chunk.length;
+      prompter?.webContents.send("voice:progress", lang, Math.min(1, done / total));
+    }
+    await new Promise((resolve, reject) => out.end((error) => (error ? reject(error) : resolve())));
+    if (hash.digest("hex") !== file.sha256) {
+      fs.rmSync(`${target}.part`, { force: true });
+      throw new Error(`${lang}-${file.name} did not arrive whole`);
+    }
+    fs.renameSync(`${target}.part`, target);
+  }
+}
+
+// ---- Free voice reads and Web Pro ----
+
+function weekStart(now = new Date()) {
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  day.setDate(day.getDate() - ((day.getDay() + 6) % 7));
+  return day.getTime();
+}
+const readsLeft = () => Math.max(0, FREE_VOICE_READS - kept.reads.filter((at) => at >= weekStart()).length);
+/** One free read is half an hour of takes: stopping and starting again within it costs nothing. */
+const sameRead = () => kept.reads.some((at) => Date.now() - at < SAME_READ_MS);
+const isPro = () => kept.pro.on && Date.now() - kept.pro.at < KEEP_PRO_OFFLINE_MS;
+const access = () => ({ pro: isPro(), left: sameRead() ? Math.max(1, readsLeft()) : readsLeft(), free: FREE_VOICE_READS });
+
+async function checkPro() {
+  try {
+    const response = await net.fetch(`${SITE}/api/web-pro/status`, { headers: { "x-yapcam-dock": kept.pass }, cache: "no-store", signal: AbortSignal.timeout(10_000) });
+    const answer = await response.json();
+    if (!response.ok || answer.error) throw new Error("no answer");
+    const was = isPro();
+    kept.pro = { on: answer.pro === true, at: Date.now() };
+    save();
+    if (was !== isPro()) for (const window of [main, prompter]) window?.webContents.send("pro", access());
+  } catch {
+    // Offline, or the site did not answer: what was known before holds for a while.
+  }
+  return access();
+}
+
+/** After "See Web Pro" the purchase happens in the browser, so the app asks now and then until it is there. */
+let waiting = null;
+function openPro() {
+  void shell.openExternal(`${SITE}/pro/windows#${kept.pass}`);
+  clearInterval(waiting);
+  const until = Date.now() + 30 * 60_000;
+  waiting = setInterval(async () => {
+    const { pro } = await checkPro();
+    if (pro || Date.now() > until) clearInterval(waiting);
+  }, 10_000);
+}
+
+// ---- What the windows ask for ----
+
+function handle() {
+  const every = (channel, ...args) => {
+    for (const window of [main, prompter]) window?.webContents.send(channel, ...args);
+  };
+  ipcMain.handle("state", () => ({ scripts: kept.scripts, current: currentScript().id, prefs: kept.prefs, access: access(), languages: languages(), version: app.getVersion() }));
+  ipcMain.handle("script:save", (_event, { id, title, text }) => {
+    let script = kept.scripts.find((one) => one.id === id);
+    if (!script) {
+      script = { id: crypto.randomUUID() };
+      kept.scripts.unshift(script);
+    }
+    Object.assign(script, { title: String(title ?? "").slice(0, 200), text: String(text ?? "").slice(0, 400_000), at: Date.now() });
+    kept.current = script.id;
+    save();
+    prompter?.webContents.send("script", script);
+    return script;
+  });
+  ipcMain.handle("script:delete", (_event, id) => {
+    kept.scripts = kept.scripts.filter((script) => script.id !== id);
+    if (!kept.scripts.length) kept.scripts.push({ id: crypto.randomUUID(), title: "", text: "", at: Date.now() });
+    if (kept.current === id) kept.current = kept.scripts[0].id;
+    save();
+    return kept.scripts;
+  });
+  ipcMain.handle("prefs", (_event, change) => {
+    for (const key of ["wpm", "fontSize", "opacity", "mirror", "hidden", "language"]) if (typeof change?.[key] === typeof DEFAULT_PREFS[key]) kept.prefs[key] = change[key];
+    prompter?.setContentProtection(kept.prefs.hidden);
+    save();
+    every("prefs", kept.prefs);
+    return kept.prefs;
+  });
+  ipcMain.handle("prompter:open", (_event, id) => {
+    if (kept.scripts.some((script) => script.id === id)) kept.current = id;
+    save();
+    openPrompter();
+    main?.minimize();
+  });
+  ipcMain.handle("prompter:current", () => ({ script: currentScript(), prefs: kept.prefs, access: access(), languages: languages() }));
+  ipcMain.on("prompter:close", () => prompter?.close());
+  ipcMain.on("main:show", showMain);
+  // A transparent window has no edges of its own to pull, so its grips send where the pointer goes.
+  let pulled = null;
+  ipcMain.on("prompter:resize", (_event, phase, way) => {
+    if (!prompter) return;
+    const now = screen.getCursorScreenPoint();
+    if (phase === "start") pulled = { was: prompter.getBounds(), from: now };
+    else if (pulled) {
+      const { was, from } = pulled;
+      prompter.setBounds({
+        ...was,
+        width: way.includes("x") ? Math.max(380, was.width + now.x - from.x) : was.width,
+        height: way.includes("y") ? Math.max(170, was.height + now.y - from.y) : was.height,
+      });
+      if (phase === "end") {
+        pulled = null;
+        keepBounds();
+      }
+    }
+  });
+  ipcMain.on("open", (_event, url) => openOutside(url));
+
+  ipcMain.handle("voice:begin", async () => {
+    if (!isPro() && access().left === 0) await checkPro();
+    return access();
+  });
+  ipcMain.handle("voice:used", () => {
+    if (!isPro() && !sameRead()) {
+      kept.reads = [...kept.reads.filter((at) => at >= weekStart()), Date.now()];
+      save();
+      every("pro", access());
+    }
+    return access();
+  });
+  ipcMain.handle("voice:model", async (_event, lang) => {
+    if (!MODELS.languages[lang]) return { ok: false };
+    if (!modelDir(lang)) {
+      if (!fetching.has(lang)) fetching.set(lang, fetchModel(lang).finally(() => fetching.delete(lang)));
+      try {
+        await fetching.get(lang);
+      } catch (error) {
+        console.error("speech model:", error.message);
+        return { ok: false, failed: true };
+      }
+    }
+    return { ok: true };
+  });
+  ipcMain.on("voice:start", (event, lang) => {
+    const dir = modelDir(lang);
+    if (!dir) return;
+    clearTimeout(resting);
+    if (!speech) {
+      speech = utilityProcess.fork(page("speech.js"), [], { serviceName: "YapCam speech" });
+      const own = speech;
+      own.on("exit", () => {
+        if (speech === own) speech = null;
+      });
+    }
+    const { port1, port2 } = new MessageChannelMain();
+    speech.postMessage({ type: "start", dir }, [port1]);
+    event.sender.postMessage("voice:port", null, [port2]);
+  });
+  // The speech process goes a while after the last word: a new take starts at once, and an idle app holds no model.
+  ipcMain.on("voice:stop", () => {
+    clearTimeout(resting);
+    resting = setTimeout(stopSpeech, 5 * 60_000);
+  });
+  ipcMain.handle("pro:check", checkPro);
+  ipcMain.on("pro:open", openPro);
+}
+
+const languages = () => Object.entries(MODELS.languages).map(([code, { name, files }]) => ({ code, name, ready: modelDir(code) !== null, size: files.reduce((sum, file) => sum + file.size, 0) }));
+
+// ---- Start ----
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on("second-instance", () => (prompter ? prompter.show() : showMain()));
+  app.setAppUserModelId("cc.yapcam.teleprompter");
+  Menu.setApplicationMenu(null);
+  void app.whenReady().then(() => {
+    load();
+    const ours = pathToFileURL(__dirname).href;
+    session.defaultSession.setPermissionRequestHandler((contents, permission, answer, details) => answer(contents?.getURL().startsWith(ours) && permission === "media" && !details.mediaTypes?.includes("video")));
+    session.defaultSession.setPermissionCheckHandler((_contents, permission, origin) => permission === "media" && origin.startsWith("file:"));
+    handle();
+    showMain();
+    if (kept.pro.on || kept.pro.at > 0) void checkPro();
+  });
+  app.on("window-all-closed", () => app.quit());
+  app.on("before-quit", () => {
+    if (kept) saveNow();
+    stopSpeech();
+  });
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src blob:" />
+<title>YapCam Prompter</title>
+<link rel="stylesheet" href="base.css" />
+<link rel="stylesheet" href="prompter.css" />
+</head>
+<body>
+<div id="panel">
+  <header id="bar">
+    <button id="play" aria-keyshortcuts="Alt+Shift+P"><svg class="solid" viewBox="0 0 24 24"><path id="playIcon" d="M7 4.5v15l12-7.5z"/></svg><span id="playText">Play</span></button>
+    <button id="voice" class="primary" aria-pressed="false" aria-keyshortcuts="Alt+Shift+V"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="voiceText">Follow voice</span></button>
+    <span id="status" role="status"></span>
+    <span class="space"></span>
+    <span id="speed"><button id="slower" class="quiet icon" aria-label="Slower"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="wpm"></span><button id="faster" class="quiet icon" aria-label="Faster"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></span>
+    <button id="gear" class="quiet icon" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <button id="edit" class="quiet icon" aria-label="Edit the script"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button>
+    <button id="close" class="quiet icon" aria-label="Close the prompter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <main id="stage" tabindex="0" aria-label="Your script"><div id="mark"></div><div id="flip"><div id="text"></div></div></main>
+  <section id="settings" hidden aria-label="Settings">
+    <label><span>Text size</span><input id="size" type="range" min="18" max="72" step="1" /></label>
+    <label><span>Background</span><input id="opacity" type="range" min="0" max="100" step="1" /></label>
+    <label><span>Voice language</span><select id="language"></select></label>
+    <label class="check"><input id="hidden" type="checkbox" /><span>Hide this window when I share my screen</span></label>
+    <label class="check"><input id="mirror" type="checkbox" /><span>Mirror the text, for a glass teleprompter</span></label>
+    <p>Work from any app: <b>Alt+Shift+P</b> play, <b>V</b> follow voice, <b>↑ ↓</b> speed, <b>← →</b> paragraph, <b>R</b> start again, <b>Y</b> show or hide, <b>C</b> click through this window.</p>
+  </section>
+  <section id="offer" hidden aria-label="YapCam Web Pro">
+    <h2>Your three free voice reads this week are used</h2>
+    <p>Web Pro lets the script follow your voice as often as you like, here and on yapcam.cc. Three new free reads are ready on Monday, and Play stays free.</p>
+    <div class="row"><button id="buy" class="primary">See Web Pro</button><button id="steady">Play at a steady speed</button><button id="later" class="quiet">Not now</button></div>
+    <p id="waiting" hidden>This window unlocks by itself once your Web Pro is on.</p>
+  </section>
+  <i class="grip right" data-way="x"></i><i class="grip bottom" data-way="y"></i><i class="grip corner" data-way="xy"></i>
+</div>
+<script src="lib.js"></script>
+<script src="prompter.js"></script>
+</body>
+</html>

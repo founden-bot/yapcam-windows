@@ -1,0 +1,180 @@
+/* The main window: the scripts on this computer, one of them open to write in. */
+const lib = globalThis.YapCamLib;
+const $ = (id) => document.getElementById(id);
+const FROM = "utm_source=windows-app&utm_medium=microsoft-store";
+
+let scripts = [];
+let open = null; // { id, title, text }
+let prefs = null;
+let access = null;
+
+const nameOf = (script) => script.title.trim() || script.text.trim().split(/\s+/).slice(0, 6).join(" ") || "New script";
+function length(text) {
+  const words = lib.countWords(text);
+  const seconds = Math.round((words / prefs.wpm) * 60);
+  return { words, time: seconds < 60 ? `${seconds} sec` : `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, "0")} sec` };
+}
+
+function drawList() {
+  $("list").replaceChildren(
+    ...scripts.map((script) => {
+      const button = document.createElement("button");
+      const name = document.createElement("b");
+      const size = document.createElement("span");
+      name.textContent = nameOf(script);
+      const { words, time } = length(script.text);
+      size.textContent = words ? `${words} words, ${time}` : "Empty";
+      button.append(name, size);
+      button.setAttribute("aria-current", String(script.id === open.id));
+      button.addEventListener("click", () => show(script));
+      return button;
+    }),
+  );
+}
+function drawCount() {
+  const { words, time } = length($("text").value);
+  $("count").textContent = words ? `${words} words, about ${time} at ${prefs.wpm} wpm` : "";
+  $("read").disabled = $("record").disabled = !words;
+}
+function drawPlan() {
+  $("plan").hidden = access.pro;
+  $("planText").textContent = access.left
+    ? `${access.left} free voice ${access.left === 1 ? "read" : "reads"} left this week. Web Pro makes them unlimited.`
+    : "Your free voice reads are used this week. Web Pro makes them unlimited.";
+}
+
+function show(script) {
+  void keepNow();
+  open = script;
+  $("title").value = script.title;
+  $("text").value = script.text;
+  $("text").scrollTop = 0;
+  $("parts").hidden = true;
+  drawList();
+  drawCount();
+}
+
+let keeping = null;
+async function keepNow() {
+  clearTimeout(keeping);
+  if (keeping === null) return;
+  keeping = null;
+  const script = open;
+  Object.assign(script, { title: $("title").value, text: $("text").value });
+  const saved = await window.yapcam.saveScript({ id: script.id, title: script.title, text: script.text });
+  script.id = saved.id;
+  drawList();
+}
+function edited() {
+  clearTimeout(keeping);
+  keeping = setTimeout(() => void keepNow(), 500);
+  drawCount();
+}
+
+async function add(title = "", text = "") {
+  await keepNow();
+  const script = await window.yapcam.saveScript({ title, text });
+  scripts.unshift(script);
+  show(script);
+}
+
+async function openFile(file) {
+  if (!file) return;
+  try {
+    const { title, parts } = await lib.readScriptFile(file);
+    await add(title, parts[0].text);
+    const row = $("parts");
+    row.replaceChildren();
+    const use = (part, button) => {
+      $("text").value = part.text;
+      $("text").scrollTop = 0;
+      for (const one of row.querySelectorAll("button")) one.setAttribute("aria-pressed", String(one === button));
+      edited();
+    };
+    if (parts.length > 1) {
+      for (const part of parts) {
+        const button = document.createElement("button");
+        button.textContent = part.label;
+        button.setAttribute("aria-pressed", String(part === parts[0]));
+        button.addEventListener("click", () => use(part, button));
+        row.append(button);
+      }
+    }
+    if (parts[0].cut) row.append("This file is very long: its first part is here.");
+    row.hidden = !row.childNodes.length;
+  } catch (error) {
+    $("parts").replaceChildren(error?.name === "ScriptFileError" ? error.message : lib.SCRIPT_FILE_PROBLEMS.broken);
+    $("parts").hidden = false;
+  }
+}
+
+$("title").addEventListener("input", edited);
+$("text").addEventListener("input", edited);
+$("new").addEventListener("click", async () => {
+  await add();
+  $("text").focus();
+});
+$("picker").accept = lib.SCRIPT_FILE_ACCEPT;
+$("file").addEventListener("click", () => $("picker").click());
+$("picker").addEventListener("change", () => {
+  void openFile($("picker").files[0]);
+  $("picker").value = "";
+});
+$("read").addEventListener("click", async () => {
+  if (keeping === null) keeping = 0; // What is on the page now is what is read.
+  await keepNow();
+  await window.yapcam.openPrompter(open.id);
+});
+$("record").addEventListener("click", () => {
+  const text = $("text").value.trim();
+  // The script travels behind the # of the address, which a browser never sends to a server.
+  const script = text.length <= lib.MAX_FRAGMENT_CHARS ? `#s=${lib.scriptToFragment(text)}` : "";
+  window.yapcam.open(`https://yapcam.cc/teleprompter?mode=record&${FROM}${script}`);
+});
+$("delete").addEventListener("click", () => $("sure").showModal());
+$("no").addEventListener("click", () => $("sure").close());
+$("yes").addEventListener("click", async () => {
+  $("sure").close();
+  clearTimeout(keeping);
+  keeping = null;
+  scripts = await window.yapcam.deleteScript(open.id);
+  show(scripts[0]);
+});
+$("about").addEventListener("click", () => $("info").showModal());
+$("ok").addEventListener("click", () => $("info").close());
+$("pro").addEventListener("click", () => window.yapcam.openPro());
+for (const link of document.querySelectorAll("[data-url]")) link.addEventListener("click", () => window.yapcam.open(link.dataset.url));
+
+let over = null;
+document.addEventListener("dragover", (event) => {
+  if (!event.dataTransfer?.types.includes("Files")) return;
+  event.preventDefault();
+  $("drop").hidden = false;
+  clearTimeout(over);
+  over = setTimeout(() => ($("drop").hidden = true), 250);
+});
+document.addEventListener("drop", (event) => {
+  if (!event.dataTransfer?.files.length) return;
+  event.preventDefault();
+  $("drop").hidden = true;
+  void openFile(event.dataTransfer.files[0]);
+});
+window.addEventListener("blur", () => void keepNow());
+window.yapcam.onPro((next) => {
+  access = next;
+  drawPlan();
+});
+window.yapcam.onPrefs((next) => {
+  prefs = next;
+  drawCount();
+  drawList();
+});
+
+void window.yapcam.state().then((state) => {
+  ({ scripts, prefs, access } = state);
+  $("version").textContent = `Version ${state.version}`;
+  open = scripts.find((script) => script.id === state.current) ?? scripts[0];
+  show(open);
+  drawPlan();
+  document.documentElement.dataset.ready = "yes";
+});

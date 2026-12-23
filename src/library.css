@@ -1,0 +1,34 @@
+body { display: flex; background: var(--ground); }
+aside { width: 252px; flex: none; display: flex; flex-direction: column; gap: 6px; padding: 16px 12px 12px; background: #0b0e14; border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 9px; padding: 0 6px 12px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+aside > button { justify-content: flex-start; min-height: 36px; }
+#list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+#list button { display: block; flex: none; width: 100%; min-height: 0; padding: 9px 10px; text-align: left; border-color: transparent; background: transparent; }
+#list button:hover { background: var(--field); }
+#list button[aria-current="true"] { background: rgba(67, 140, 255, 0.2); }
+#list b, #list span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+#list span { font-weight: 400; font-size: 12px; color: var(--soft); }
+#plan { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); }
+#plan p { margin: 0 0 9px; font-size: 12.5px; color: var(--soft); }
+#plan button { width: 100%; }
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 16px 20px 16px 24px; }
+.head { display: flex; align-items: center; gap: 8px; }
+#title { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: transparent; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; outline: 0; user-select: text; }
+#text { flex: 1; min-height: 0; margin: 10px 0 14px; padding: 4px 12px 4px 0; border: 0; resize: none; outline: 0; background: transparent; font-size: 17px; line-height: 1.62; user-select: text; }
+::placeholder { color: rgba(248, 250, 252, 0.42); }
+footer { display: flex; align-items: center; gap: 9px; padding-top: 14px; border-top: 1px solid var(--line); }
+footer button { min-height: 38px; padding: 0 15px; }
+.space { flex: 1; }
+#count { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
+#parts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--soft); }
+#parts button[aria-pressed="true"] { border-color: var(--blue); }
+#drop { position: fixed; inset: 10px; z-index: 5; display: grid; place-items: center; border: 2px dashed var(--blue); border-radius: 16px; background: rgba(15, 18, 25, 0.9); font-size: 19px; font-weight: 600; pointer-events: none; }
+dialog { max-width: 430px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: #171c27; color: var(--ink); }
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog h2 { margin: 0 0 4px; font-size: 18px; }
+dialog p { margin: 0 0 12px; color: var(--soft); user-select: text; }
+#sure p { color: var(--ink); font-size: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button.link { display: inline; min-height: 0; padding: 0; margin-right: 10px; border: 0; background: none; color: #8bb8ff; font-weight: 600; white-space: normal; text-align: left; }
+button.link:hover { text-decoration: underline; }
+@media (max-width: 760px) { aside { width: 196px; } #count { display: none; } }

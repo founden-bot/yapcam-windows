@@ -1,0 +1,63 @@
+name: Build and check on Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-en-${{ hashFiles('src/models.json') }}
+      - run: npm install --no-audit --no-fund
+      - run: npm run model
+      - run: npm run pack
+      - run: powershell -File scripts/msix.ps1
+      - name: A desktop of ordinary size
+        shell: powershell
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force; Start-Sleep 2
+        continue-on-error: true
+      - name: Speech models for the app to fetch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view models-1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            node scripts/model.mjs en de es fr
+            mkdir -p out/models && for l in en de es fr; do for f in models/$l/*; do cp "$f" "out/models/$l-$(basename "$f")"; done; done
+            gh release create models-1 --repo "$GITHUB_REPOSITORY" --title "Speech models" --notes "Kroko community models by Banafo (CC BY-SA), as converted for sherpa-onnx. The app fetches a language from here the first time it is used. Unchanged files; see NOTICE.md." out/models/*
+            rm -rf models/de models/es models/fr
+          fi
+      - name: The app
+        id: app
+        run: node test/app.mjs
+        continue-on-error: true
+      - name: Installed from its package
+        id: installed
+        shell: powershell
+        run: powershell -File test/installed.ps1 *>&1 | Tee-Object results\installed.txt; if (-not (Select-String -Quiet "INSTALLED OK" results\installed.txt)) { exit 1 }
+        continue-on-error: true
+      - name: Keep what was made
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p results && (cd results && 7z a -tzip ../results.zip . >/dev/null)
+          gh release delete latest-build --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest-build --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "Latest build" --notes "Made from $GITHUB_SHA. The Microsoft Store package (unsigned: the Store signs it) and what the checks saw." results.zip out/YapCam-Teleprompter-*.msixbundle
+      - name: Say whether it passed
+        if: steps.app.outcome != 'success' || steps.installed.outcome != 'success'
+        run: exit 1

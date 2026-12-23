@@ -1,0 +1,106 @@
+{
+ "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-1",
+ "source": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-<language>-kroko-2025-08-06/resolve/main",
+ "languages": {
+  "en": {
+   "name": "English",
+   "files": [
+    {
+     "name": "encoder.onnx",
+     "size": 70092599,
+     "sha256": "d4881c57449d581e0770fd53fa66c2fdc6cd167d92ece7c715e603defc96d9d4"
+    },
+    {
+     "name": "decoder.onnx",
+     "size": 617488,
+     "sha256": "455ba38466fce8d5a57e7db68a323b684079ca4d9e1dd93a740d9b2429aae3b1"
+    },
+    {
+     "name": "joiner.onnx",
+     "size": 336817,
+     "sha256": "d406f616736350e2a7df3e39398b78eb2fc1a2ca6973a19d3853fa3227e25b52"
+    },
+    {
+     "name": "tokens.txt",
+     "size": 6310,
+     "sha256": "396dbeb5f4858875690716084f54e90d339679d0ba3e6b5b584f3d7589254d2d"
+    }
+   ]
+  },
+  "de": {
+   "name": "German",
+   "files": [
+    {
+     "name": "encoder.onnx",
+     "size": 70091557,
+     "sha256": "6e83993d6967ec7a3498b055b7e85ace85b5d64d1b1e8773cb29a43a11f5edb5"
+    },
+    {
+     "name": "decoder.onnx",
+     "size": 617489,
+     "sha256": "94a29592b403c53fa2231b478637da1ab4abcef7f5e46e432098416a4a3ed562"
+    },
+    {
+     "name": "joiner.onnx",
+     "size": 336817,
+     "sha256": "28356bff070aea51ab1d725a3278e81d19f9300f860d3248a7014292264df15a"
+    },
+    {
+     "name": "tokens.txt",
+     "size": 5606,
+     "sha256": "86e8370994ff2c01149ba8c4f8709aa93cdc18914b27a717e291e96faf39a6eb"
+    }
+   ]
+  },
+  "es": {
+   "name": "Spanish",
+   "files": [
+    {
+     "name": "encoder.onnx",
+     "size": 154878102,
+     "sha256": "2d9f5ef87d1a5257f8a6687e21501c56f3aa2fcbfcfab9364dcc4ce4e06ae81b"
+    },
+    {
+     "name": "decoder.onnx",
+     "size": 617488,
+     "sha256": "d4ce176b94b25f7acc88717bc3f704fcf5d6e131aaac2e0cabab3885541181ee"
+    },
+    {
+     "name": "joiner.onnx",
+     "size": 336817,
+     "sha256": "dae35df88d676e320fcdb99217328e66dcf722bf11b0f2459e14ddb5b982ded5"
+    },
+    {
+     "name": "tokens.txt",
+     "size": 6385,
+     "sha256": "1be5e0a58e05d06d327df4c6b7b5e4f8aba01da6981eb016fcaceafc6a56680f"
+    }
+   ]
+  },
+  "fr": {
+   "name": "French",
+   "files": [
+    {
+     "name": "encoder.onnx",
+     "size": 70092599,
+     "sha256": "e02facae1daf6f1f13da67ea3ace7c722516d0868d1768d78c0580bc22cc0c5b"
+    },
+    {
+     "name": "decoder.onnx",
+     "size": 617488,
+     "sha256": "6aed547570e3ab5afc05429a017cedd3a056c16df3baa5703f02461cefa25bac"
+    },
+    {
+     "name": "joiner.onnx",
+     "size": 336817,
+     "sha256": "a51eec759bcdcaae2614686fa2a8b57417b2d420dd55a5a5558b388d35a9b2b6"
+    },
+    {
+     "name": "tokens.txt",
+     "size": 5415,
+     "sha256": "fedfb9c844bfb2bf14171f8184863e3d617b815a8667bdd9fc9a3149fde73298"
+    }
+   ]
+  }
+ }
+}

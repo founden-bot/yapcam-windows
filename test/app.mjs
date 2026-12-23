@@ -1,5 +1,5 @@
 // The packaged app on a real Windows desktop: real windows, real shortcuts and clicks, a real voice through the
-// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice or limits; writes
+// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice, language, limits, rating or pictures-1 to 3; writes
 // results/<part>.json and pictures, and ends with 1 when a check fails or the part takes longer than it may.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -14,6 +14,7 @@ fs.mkdirSync("results", { recursive: true });
 const exe = path.join(root, "out", "YapCam Teleprompter-win32-x64", "YapCam Teleprompter.exe");
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "yapcam-"));
 const part = process.argv[2];
+const [what, share] = part.split("-");
 const checks = [];
 const finish = (late) => {
   const failed = checks.filter((one) => !one.ok);
@@ -310,6 +311,46 @@ async function voicePart() {
   await app.close();
 }
 
+/** Dutch, one of the languages that share the large model: read out while it arrives, and followed once it is here. */
+async function languagePart() {
+  const { text, ends } = JSON.parse(fs.readFileSync("test/dutch.json", "utf8"));
+  const dutch = path.join(root, "test", "dutch.wav");
+  fs.writeFileSync(file, JSON.stringify({ scripts: [{ id: "nl", title: "Nederlands", text, at: 1 }] }));
+  ({ app, main } = await start(profile, dutch));
+  page = await openPrompter(app, main);
+  await page.click("#voice");
+  const first = await until(async () => {
+    const state = await now(page);
+    return state.paced && state.at > 3 && state;
+  }, 15_000);
+  check("moves at the reader's speed while the language arrives", first && first.status.includes("of 682 MB"), first || (await now(page)));
+  await page.screenshot({ path: "results/arriving.png", omitBackground: true });
+  const came = await until(async () => {
+    const state = await now(page);
+    return state.paced === false && state.status.startsWith("Listening") && state;
+  }, 75_000);
+  check("then listens, without a click", came, came || (await now(page)));
+  await app.close();
+
+  ({ app, main } = await start(profile, dutch));
+  page = await openPrompter(app, main);
+  await page.click("#voice");
+  await until(async () => (await now(page)).speaking);
+  const s0 = Date.now();
+  const track = [];
+  while (Date.now() - s0 < 40_000) {
+    const state = await now(page);
+    track.push({ t: (Date.now() - s0) / 1000, at: +state.at.toFixed(1), voiceAt: state.voiceAt, status: state.status, paced: state.paced });
+    if (state.mode !== "voice") break;
+    await wait(200);
+  }
+  fs.writeFileSync("results/dutch-track.json", JSON.stringify(track));
+  const seen = ends.slice(0, -1).map(({ t, words }) => ({ words, at: track.reduce((best, one) => (Math.abs(one.t - t - 1.4) < Math.abs(best.t - t - 1.4) ? one : best)).voiceAt }));
+  check("follows a Dutch reader sentence by sentence", seen.every(({ words, at }) => at > words - 7 && at < words + 7), seen);
+  check("and reaches the end with them", track.at(-1).at >= ends.at(-1).words - 3 && track.every((one) => one.paced === false), track.at(-1));
+  await app.close();
+}
+
 async function limitsPart() {
   // ---- The free voice reads of a week ----
   // The reads count from Monday on, so ones from minutes ago fall in this week whenever this runs, but for its first hour.
@@ -325,7 +366,7 @@ async function limitsPart() {
 
   // ---- A language it has no speech model for, and one it fetches ----
   const scripts = [
-    { id: "nl", title: "Nederlands", text: "Goedemorgen allemaal en welkom bij deze presentatie. Vandaag laten we zien hoe je rustig in de camera kijkt terwijl je voorleest. ".repeat(4), at: 1 },
+    { id: "id", title: "Bahasa Indonesia", text: "Selamat pagi semuanya dan selamat datang di presentasi ini. Hari ini kami akan menunjukkan cara melihat ke kamera dengan tenang sambil membaca. ".repeat(4), at: 1 },
     { id: "de", title: "Deutsch", text: "Guten Morgen zusammen und herzlich willkommen zu dieser Vorstellung. Heute zeigen wir, wie man ruhig in die Kamera schaut, während man vorliest. ".repeat(4), at: 1 },
   ];
   await begin({ scripts });
@@ -391,12 +432,18 @@ async function ratingPart() {
 async function picturesPart() {
   const { WORDS } = createRequire(import.meta.url)("../src/words.js");
   const scripts = JSON.parse(fs.readFileSync("test/picture-scripts.json", "utf8"));
-  for (const lang of Object.keys(WORDS)) {
+  const models = path.join(profile, "models");
+  fs.mkdirSync(models);
+  for (const lang of Object.keys(WORDS).filter((_, i) => i % 3 === Number(share) - 1)) {
     const own = fs.mkdtempSync(path.join(os.tmpdir(), "yapcam-"));
+    fs.symlinkSync(models, path.join(own, "models"), "junction");
     fs.writeFileSync(path.join(own, "yapcam.json"), JSON.stringify({ scripts: scripts[lang].map((one, i) => ({ id: String(i), at: 1, ...one })), prefs: { bounds: { x: 500, y: 40, width: 820, height: 330 }, fontSize: 32 } }));
     ({ app, main } = await start(own, reading, [`--tongue=${lang}`, "--force-device-scale-factor=2"]));
     check(`speaks ${lang}`, (await main.textContent("#read")).trim() === WORDS[lang].openPrompter, await main.textContent("#read"));
     await main.screenshot({ path: `results/${lang}-main.png` });
+    // The large model is fetched once and shared by all languages here.
+    const model = await main.evaluate((code) => window.yapcam.voiceModel(code), lang.slice(0, 2));
+    check(`has its speech model for ${lang}`, model.ok, model);
     page = await openPrompter(app, main);
     await page.screenshot({ path: `results/${lang}-prompter.png`, omitBackground: true });
     await page.click("#gear");
@@ -413,6 +460,6 @@ async function picturesPart() {
   }
 }
 
-await { window: windowPart, shared: sharedPart, voice: voicePart, limits: limitsPart, rating: ratingPart, pictures: picturesPart }[part]();
+await { window: windowPart, shared: sharedPart, voice: voicePart, language: languagePart, limits: limitsPart, rating: ratingPart, pictures: picturesPart }[what]();
 check("no errors in the windows", errors.length === 0, errors);
 finish(false);

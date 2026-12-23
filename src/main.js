@@ -252,40 +252,58 @@ function stopSpeech() {
 const bundled = (lang) => path.join(app.isPackaged ? process.resourcesPath : path.join(__dirname, ".."), "models", lang);
 const downloaded = (lang) => path.join(app.getPath("userData"), "models", lang);
 
+/** Where the model a language is heard with is, or null while it is not here. Many languages share one large model. */
 function modelDir(lang) {
-  const files = MODELS.languages[lang]?.files;
-  if (!files) return null;
-  for (const dir of [bundled(lang), downloaded(lang)]) {
-    if (files.every((file) => fs.existsSync(path.join(dir, file.name)))) return dir;
-  }
-  return null;
+  const model = MODELS.languages[lang];
+  if (!model) return null;
+  return [bundled(model), downloaded(model)].find((dir) => MODELS.models[model].files.every((file) => fs.existsSync(path.join(dir, file.name)))) ?? null;
 }
 
 const fetching = new Map();
-async function fetchModel(lang) {
-  const { files } = MODELS.languages[lang];
-  const dir = downloaded(lang);
+async function fetchModel(model) {
+  const { base, files } = MODELS.models[model];
+  const dir = downloaded(model);
   fs.mkdirSync(dir, { recursive: true });
   const total = files.reduce((sum, file) => sum + file.size, 0);
   let done = 0;
+  let told = -1;
+  const tell = (bytes) => {
+    done += bytes;
+    const percent = Math.min(100, Math.floor((done / total) * 100));
+    if (percent !== told) prompter?.webContents.send("voice:progress", model, (told = percent));
+  };
   for (const file of files) {
     const target = path.join(dir, file.name);
-    const response = await net.fetch(`${MODELS.base}/${lang}-${file.name}`);
-    if (!response.ok || !response.body) throw new Error(`${response.status} for ${lang}-${file.name}`);
+    if (fs.existsSync(target)) {
+      tell(file.size);
+      continue;
+    }
+    // A download that was cut off, by closing the app for example, goes on where it stopped.
+    const part = `${target}.part`;
+    const had = fs.existsSync(part) ? fs.statSync(part).size : 0;
+    const response = await net.fetch(`${base}/${model}-${file.name}`, had ? { headers: { Range: `bytes=${had}-` } } : {});
+    const more = response.status === 206;
+    if (!response.ok || !response.body) {
+      fs.rmSync(part, { force: true });
+      throw new Error(`${response.status} for ${model}-${file.name}`);
+    }
     const hash = crypto.createHash("sha256");
-    const out = fs.createWriteStream(`${target}.part`);
+    if (more) {
+      for await (const chunk of fs.createReadStream(part)) hash.update(chunk);
+      tell(had);
+    }
+    const out = fs.createWriteStream(part, { flags: more ? "a" : "w" });
     for await (const chunk of response.body) {
       hash.update(chunk);
       if (!out.write(chunk)) await new Promise((resolve) => out.once("drain", resolve));
-      done += chunk.length;
-      prompter?.webContents.send("voice:progress", lang, Math.min(1, done / total));
+      tell(chunk.length);
     }
     await new Promise((resolve, reject) => out.end((error) => (error ? reject(error) : resolve())));
     if (hash.digest("hex") !== file.sha256) {
-      fs.rmSync(`${target}.part`, { force: true });
-      throw new Error(`${lang}-${file.name} did not arrive whole`);
+      fs.rmSync(part, { force: true });
+      throw new Error(`${model}-${file.name} did not arrive whole`);
     }
-    fs.renameSync(`${target}.part`, target);
+    fs.renameSync(part, target);
   }
 }
 
@@ -416,11 +434,12 @@ function handle() {
     return access();
   });
   ipcMain.handle("voice:model", async (_event, lang) => {
-    if (!MODELS.languages[lang]) return { ok: false };
+    const model = MODELS.languages[lang];
+    if (!model) return { ok: false };
     if (!modelDir(lang)) {
-      if (!fetching.has(lang)) fetching.set(lang, fetchModel(lang).finally(() => fetching.delete(lang)));
+      if (!fetching.has(model)) fetching.set(model, fetchModel(model).finally(() => fetching.delete(model)));
       try {
-        await fetching.get(lang);
+        await fetching.get(model);
       } catch (error) {
         console.error("speech model:", error.message);
         return { ok: false, failed: true };
@@ -440,7 +459,7 @@ function handle() {
       });
     }
     const { port1, port2 } = new MessageChannelMain();
-    speech.postMessage({ type: "start", dir }, [port1]);
+    speech.postMessage({ type: "start", dir, language: MODELS.languages[lang] === "many" ? lang : null }, [port1]);
     event.sender.postMessage("voice:port", null, [port2]);
   });
   // The speech process goes a while after the last word: a new take starts at once, and an idle app holds no model.
@@ -462,7 +481,7 @@ function handle() {
   ipcMain.on("pro:open", openPro);
 }
 
-const languages = () => Object.entries(MODELS.languages).map(([code, { name, files }]) => ({ code, name, ready: modelDir(code) !== null, size: files.reduce((sum, file) => sum + file.size, 0) }));
+const languages = () => Object.entries(MODELS.languages).map(([code, model]) => ({ code, model, ready: modelDir(code) !== null, size: MODELS.models[model].files.reduce((sum, file) => sum + file.size, 0) }));
 
 // ---- Start ----
 

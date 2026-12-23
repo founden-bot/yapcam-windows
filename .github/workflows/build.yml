@@ -42,6 +42,11 @@ jobs:
             mkdir -p out/models && for l in en de es fr; do for f in models/$l/*; do cp "$f" "out/models/$l-$(basename "$f")"; done; done
             gh release create models-1 --repo "$GITHUB_REPOSITORY" --title "Speech models" --notes "Kroko community models by Banafo (CC BY-SA), as converted for sherpa-onnx. The app fetches a language from here the first time it is used. Unchanged files; see NOTICE.md." out/models/*
           fi
+          if ! gh release view models-2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            node scripts/model.mjs many
+            mkdir -p out/many && for f in models/many/*; do mv "$f" "out/many/many-$(basename "$f")"; done; cp licenses/OpenMDW-1.1.txt NOTICE.md out/many/
+            gh release create models-2 --repo "$GITHUB_REPOSITORY" --title "Speech model for many languages" --notes "NVIDIA Nemotron 3.5 ASR streaming 0.6b by NVIDIA Corporation, under the OpenMDW License Agreement 1.1 (OpenMDW-1.1.txt), as converted for sherpa-onnx. The app fetches it from here the first time a language without a model of its own is used. Unchanged files; see NOTICE.md." out/many/*
+          fi
 
   check:
     needs: build
@@ -50,7 +55,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [window, shared, voice, limits, rating, pictures, installed]
+        part: [window, shared, voice, language, limits, rating, pictures-1, pictures-2, pictures-3, installed]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

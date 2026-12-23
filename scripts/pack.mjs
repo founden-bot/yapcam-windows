@@ -5,8 +5,8 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const { version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-const KEEP = ["/package.json", "/src", "/node_modules", "/LICENSE.txt", "/NOTICE.md"];
-const DEV = ["electron", "playwright-core", "esbuild", "franc-min", "@electron", ".bin"];
+const KEEP = ["/package.json", "/src", "/node_modules", "/LICENSE.txt", "/NOTICE.md", "/licenses"];
+const DEV = ["electron", "playwright-core", "esbuild", "franc", "opencc-js", "@electron", ".bin"];
 
 const [app] = await packager({
   dir: root,

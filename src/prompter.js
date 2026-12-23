@@ -37,7 +37,7 @@ function render() {
         el.textContent = word;
         p.append(el);
         if (space) p.append(" ");
-        words.push({ text: word, key: lib.normalizeWord(word), el });
+        words.push({ text: word, key: lib.wordKey(word), el });
       }
     }
     text.append(p);
@@ -207,7 +207,7 @@ function wordsPerSecond() {
 }
 
 function heard(words_) {
-  const next = lib.followVoice([...kept, ...lib.spokenWords(words_)], words, voiceAt, loose ? 60 : undefined);
+  const next = lib.followVoice([...kept, ...lib.heardKeys(words_)], words, voiceAt, loose ? 60 : undefined);
   if (next === null) return;
   const now = performance.now();
   heardAt = now;
@@ -227,10 +227,16 @@ function heard(words_) {
   }
 }
 
+const ownLanguage = ((code) => (["no", "nn"].includes(code) ? "nb" : code))(window.yapcam.tongue.toLowerCase().split("-")[0]);
+const tooSlow = new Set(); // models this computer cannot keep up with, until the prompter is opened again
+let fetched = 0; // percent
+const learningText = ({ size }) => t("learning", { n: fetched, mb: Math.round(size / 1e6) });
+const arrived = (model) => languages.filter((one) => one.model === model).forEach((one) => (one.ready = true));
+
 /** The language to listen in: the one chosen, the one the script is written in, or this computer's. */
 function voiceLanguage() {
   if (prefs.language !== "auto") return prefs.language;
-  return lib.languageOf(script.text) ?? window.yapcam.tongue.slice(0, 2);
+  return lib.languageOf(script.text, ownLanguage) ?? ownLanguage;
 }
 
 async function toggleVoice() {
@@ -253,12 +259,14 @@ async function toggleVoice() {
   }
   const lang = voiceLanguage();
   const known = languages.find((one) => one.code === lang);
-  let paced = !known;
-  if (known && !known.ready) {
+  // The large model takes minutes to fetch, so nobody waits for it: the text moves at their speed until it is here.
+  const learning = known && !known.ready && known.size > 300e6;
+  let paced = !known || learning || tooSlow.has(known.model);
+  if (known && !known.ready && !learning) {
     say(t("fetching", { language: languageName(lang), n: 0 }));
     const got = await window.yapcam.voiceModel(lang);
     if (mine !== attempt) return;
-    if (got.ok) known.ready = true;
+    if (got.ok) arrived(known.model);
     else paced = true;
   }
   let microphone;
@@ -273,7 +281,13 @@ async function toggleVoice() {
     return;
   }
   if (at >= words.length) goTo(0);
-  await listen(microphone, lang, paced, known && paced);
+  await listen(microphone, lang, paced, learning ? learningText(known) : !paced ? t("preparing") : t(!known ? "paced" : tooSlow.has(known.model) ? "slowPc" : "pacedOffline"));
+  if (!learning) return;
+  const got = await window.yapcam.voiceModel(lang);
+  if (got.ok) arrived(known.model);
+  if (mine !== attempt) return;
+  if (got.ok) window.yapcam.voiceStart(lang);
+  else say(t("pacedOffline"));
 }
 
 const WORKLET = `registerProcessor("ears", class extends AudioWorkletProcessor {
@@ -287,7 +301,7 @@ const WORKLET = `registerProcessor("ears", class extends AudioWorkletProcessor {
   }
 });`;
 
-async function listen(microphone, lang, paced, noModel) {
+async function listen(microphone, lang, paced, status) {
   const mine = attempt;
   const context = new AudioContext({ sampleRate: 16000 });
   const gate = new lib.SpeechGate();
@@ -298,13 +312,28 @@ async function listen(microphone, lang, paced, noModel) {
     port = event.ports[0];
     port.onmessage = ({ data }) => {
       if (mine !== attempt) return;
-      if (data.type === "ready") say(t("here"));
+      if (data.type === "ready") {
+        if (listening.paced) {
+          // The model came while they were reading: from here on it listens.
+          listening.paced = false;
+          voiceAt = Math.round(at);
+          goal = at;
+          heardAt = performance.now();
+          loose = true;
+        }
+        say(t("here"));
+      }
       else if (data.type === "words") heard(data.text);
       else if (data.type === "end") kept = [];
       else if (data.type === "failed") {
         console.error("speech:", data.message);
         listening.paced = true;
         say(t("paced"));
+      } else if (data.type === "slow" && !listening.paced) {
+        tooSlow.add(languages.find((one) => one.code === lang).model);
+        listening.paced = true;
+        window.yapcam.voiceStop();
+        say(t("slowPc"));
       }
     };
   };
@@ -327,7 +356,7 @@ async function listen(microphone, lang, paced, noModel) {
   kept = [];
   pace.length = 0;
   speaking = false;
-  say(t(paced ? (noModel ? "pacedOffline" : "paced") : "preparing"));
+  say(status);
   setMode("voice");
   const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" }));
   await context.audioWorklet.addModule(url);
@@ -518,14 +547,22 @@ window.yapcam.onPro((next) => {
     say(t("proOn"));
   }
 });
-window.yapcam.onProgress((lang, part) => {
-  if (mode === "still") say(t("fetching", { language: languageName(lang), n: Math.round(part * 100) }));
+window.yapcam.onProgress((model, percent) => {
+  fetched = percent;
+  const one = languages.find((other) => other.code === voiceLanguage());
+  if (one?.model !== model || one.ready) return;
+  if (listening?.paced) say(learningText(one));
+  else if (mode === "still" && one.size <= 300e6) say(t("fetching", { language: languageName(one.code), n: percent }));
 });
 
 void window.yapcam.current().then((state) => {
   ({ script, prefs, access, languages } = state);
   const choose = $("language");
-  for (const [value, label] of [["auto", t("scriptLanguage")], ...languages.map(({ code, ready, size }) => [code, ready ? languageName(code) : t("once", { language: languageName(code), n: Math.round(size / 1e6) })]), ["none", t("otherLanguage")]]) choose.append(new Option(label, value));
+  for (const [value, label] of [
+    ["auto", t("scriptLanguage")],
+    ...languages.map(({ code, ready, size }) => [code, ready ? languageName(code) : t("once", { language: languageName(code), n: Math.round(size / 1e6) })]).sort(([, a], [, b]) => a.localeCompare(b, document.documentElement.lang)),
+    ["none", t("otherLanguage")],
+  ]) choose.append(new Option(label, value));
   render();
   apply();
   goTo(0);

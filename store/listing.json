@@ -1,6 +1,6 @@
 {
   "product": "9PP6R64C0QFC",
-  "version": "2.0.0.0",
+  "version": "2.0.1.0",
   "name": "YapCam Teleprompter",
   "category": "Productivity",
   "price": "Free",
@@ -29,7 +29,7 @@
         "floating teleprompter",
         "webcam teleprompter",
         "invisible teleprompter",
-        "autocue prompter",
+        "teleprompter app",
         "speaker notes",
         "webcam script"
       ],
@@ -60,7 +60,7 @@
         "Teleprompter Stimme",
         "Teleprompter Webcam",
         "Prompter",
-        "Autocue",
+        "Teleprompter App",
         "Sprechernotizen"
       ],
       "captions": [

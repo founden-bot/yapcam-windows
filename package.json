@@ -1,7 +1,7 @@
 {
   "name": "yapcam-teleprompter",
   "productName": "YapCam Teleprompter",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "A floating teleprompter for Windows that follows your voice on your own computer.",
   "author": "O-mega Enterprise, Inc.",
   "homepage": "https://yapcam.cc",
@@ -21,7 +21,8 @@
     "@electron/packager": "20.3.1",
     "electron": "45.8.2",
     "esbuild": "0.28.0",
-    "franc-min": "6.2.0",
+    "franc": "^6.2.0",
+    "opencc-js": "^1.4.2",
     "playwright-core": "1.66.1"
   }
 }

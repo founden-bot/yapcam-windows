@@ -18,6 +18,17 @@
     <Resource Language="de-de" />
     <Resource Language="es-es" />
     <Resource Language="fr-fr" />
+    <Resource Language="it-it" />
+    <Resource Language="pt-br" />
+    <Resource Language="nl-nl" />
+    <Resource Language="sv-se" />
+    <Resource Language="da-dk" />
+    <Resource Language="nb-no" />
+    <Resource Language="pl-pl" />
+    <Resource Language="tr-tr" />
+    <Resource Language="ja-jp" />
+    <Resource Language="ko-kr" />
+    <Resource Language="zh-hant" />
     <Resource uap:Scale="100" />
     <Resource uap:Scale="200" />
     <Resource uap:Scale="400" />

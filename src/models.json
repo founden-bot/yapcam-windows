@@ -1,9 +1,8 @@
 {
- "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-1",
- "source": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-<language>-kroko-2025-08-06/resolve/main",
- "languages": {
+ "models": {
   "en": {
-   "name": "English",
+   "source": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06/resolve/main",
+   "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-1",
    "files": [
     {
      "name": "encoder.onnx",
@@ -28,7 +27,8 @@
    ]
   },
   "de": {
-   "name": "German",
+   "source": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/main",
+   "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-1",
    "files": [
     {
      "name": "encoder.onnx",
@@ -53,7 +53,8 @@
    ]
   },
   "es": {
-   "name": "Spanish",
+   "source": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/main",
+   "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-1",
    "files": [
     {
      "name": "encoder.onnx",
@@ -78,7 +79,8 @@
    ]
   },
   "fr": {
-   "name": "French",
+   "source": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-fr-kroko-2025-08-06/resolve/main",
+   "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-1",
    "files": [
     {
      "name": "encoder.onnx",
@@ -101,6 +103,67 @@
      "sha256": "fedfb9c844bfb2bf14171f8184863e3d617b815a8667bdd9fc9a3149fde73298"
     }
    ]
+  },
+  "many": {
+   "source": "https://huggingface.co/csukuangfj2/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11/resolve/main",
+   "base": "https://github.com/founden-bot/yapcam-windows/releases/download/models-2",
+   "files": [
+    {
+     "name": "encoder.int8.onnx",
+     "size": 657601403,
+     "sha256": "012e9321373af99021415e0b0eb3ec827b4be3153be6f30d9b448fe65e896e68"
+    },
+    {
+     "name": "decoder.int8.onnx",
+     "size": 14978075,
+     "sha256": "19f9c98fc6d0a2c33a65a43b36fdb2e914c26c0aa9764be3aebc502a1e982fb0"
+    },
+    {
+     "name": "joiner.int8.onnx",
+     "size": 9504438,
+     "sha256": "4101c7c679a0bc30483794b27a059e34e79232aa2068d78d51231a22c8b0d7ce"
+    },
+    {
+     "name": "tokens.txt",
+     "size": 131440,
+     "sha256": "729cc103155bafa785f9cd45746cd41cabe97eab7182fc04d594129587958f8a"
+    }
+   ]
   }
+ },
+ "languages": {
+  "en": "en",
+  "de": "de",
+  "es": "es",
+  "fr": "fr",
+  "it": "many",
+  "pt": "many",
+  "nl": "many",
+  "sv": "many",
+  "da": "many",
+  "fi": "many",
+  "pl": "many",
+  "cs": "many",
+  "tr": "many",
+  "ja": "many",
+  "ko": "many",
+  "zh": "many",
+  "uk": "many",
+  "ro": "many",
+  "hu": "many",
+  "ar": "many",
+  "nb": "many",
+  "hi": "many",
+  "vi": "many",
+  "he": "many",
+  "ru": "many",
+  "el": "many",
+  "bg": "many",
+  "sk": "many",
+  "hr": "many",
+  "et": "many",
+  "lt": "many",
+  "lv": "many",
+  "sl": "many"
  }
 }

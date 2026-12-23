@@ -1,4 +1,4 @@
-const { app, BrowserWindow, MessageChannelMain, Menu, globalShortcut, ipcMain, net, powerSaveBlocker, screen, session, shell, utilityProcess } = require("electron");
+const { app, BrowserWindow, MessageChannelMain, Menu, globalShortcut, ipcMain, nativeTheme, net, powerSaveBlocker, screen, session, shell, utilityProcess } = require("electron");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const http = require("node:http");
@@ -450,6 +450,7 @@ else {
   app.on("second-instance", () => (prompter ? prompter.show() : showMain()));
   app.setAppUserModelId("cc.yapcam.teleprompter");
   Menu.setApplicationMenu(null);
+  nativeTheme.themeSource = "dark"; // the title bar and the right-click menu too
   void app.whenReady().then(() => {
     words = pick(tongue());
     load();

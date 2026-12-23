@@ -441,7 +441,7 @@ async function picturesPart() {
     ({ app, main } = await start(own, reading, [`--tongue=${lang}`, "--force-device-scale-factor=2"]));
     check(`speaks ${lang}`, (await main.textContent("#read")).trim() === WORDS[lang].openPrompter, await main.textContent("#read"));
     const count = await main.textContent("#count");
-    check(`counts words in ${lang}`, Number.parseInt(count, 10) > 40, count);
+    check(`counts words in ${lang}`, Number(/\d+/.exec(count)?.[0]) > 40, count);
     await main.screenshot({ path: `results/${lang}-main.png` });
     await app.evaluate(({ shell }) => {
       shell.openExternal = async (url) => void (globalThis.opened = url);

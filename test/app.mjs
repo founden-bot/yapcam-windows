@@ -1,5 +1,5 @@
 // The packaged app on a real Windows desktop: real windows, real shortcuts and clicks, a real voice through the
-// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice, language, limits, rating or pictures-1 to 3; writes
+// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice, language, limits, rating or pictures-1 to 5; writes
 // results/<part>.json and pictures, and ends with 1 when a check fails or the part takes longer than it may.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -434,7 +434,7 @@ async function picturesPart() {
   const scripts = JSON.parse(fs.readFileSync("test/picture-scripts.json", "utf8"));
   const models = path.join(profile, "models");
   fs.mkdirSync(models);
-  for (const lang of Object.keys(WORDS).filter((_, i) => i % 3 === Number(share) - 1)) {
+  for (const lang of Object.keys(WORDS).filter((_, i) => i % 5 === Number(share) - 1)) {
     const own = fs.mkdtempSync(path.join(os.tmpdir(), "yapcam-"));
     fs.symlinkSync(models, path.join(own, "models"), "junction");
     fs.writeFileSync(path.join(own, "yapcam.json"), JSON.stringify({ scripts: scripts[lang].map((one, i) => ({ id: String(i), at: 1, ...one })), prefs: { bounds: { x: 500, y: 40, width: 820, height: 330 }, fontSize: 32 } }));

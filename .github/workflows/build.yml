@@ -55,7 +55,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [window, shared, voice, language, limits, rating, pictures-1, pictures-2, pictures-3, installed]
+        part: [window, shared, voice, language, limits, rating, pictures-1, pictures-2, pictures-3, pictures-4, pictures-5, installed]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

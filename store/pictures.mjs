@@ -13,6 +13,8 @@ const SIDES = {
   it: ["Quello che vedi tu", "Quello che vedono gli altri"], pt: ["O que você vê", "O que os outros veem"], nl: ["Wat jij ziet", "Wat de anderen zien"], sv: ["Det du ser", "Det de andra ser"],
   da: ["Det, du ser", "Det, de andre ser"], nb: ["Det du ser", "Det de andre ser"], pl: ["Co widzisz Ty", "Co widzą inni"], tr: ["Senin gördüğün", "Başkalarının gördüğü"],
   ja: ["あなたに見える画面", "相手に見える画面"], ko: ["내가 보는 화면", "상대방이 보는 화면"], "zh-hant": ["你看到的畫面", "其他人看到的畫面"],
+  uk: ["Що бачите ви", "Що бачать інші"], cs: ["Co vidíte vy", "Co vidí ostatní"], fi: ["Mitä sinä näet", "Mitä muut näkevät"], hu: ["Amit te látsz", "Amit a többiek látnak"], ro: ["Ce vezi tu", "Ce văd ceilalți"],
+  el: ["Τι βλέπετε εσείς", "Τι βλέπουν οι άλλοι"], vi: ["Bạn nhìn thấy", "Người khác nhìn thấy"], sk: ["Čo vidíte vy", "Čo vidia ostatní"], hr: ["Što vidite vi", "Što vide drugi"],
 };
 
 const call = `<div class="call"><img class="blur" src="${person}"><img src="${person}"></div>`;

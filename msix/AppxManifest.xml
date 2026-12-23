@@ -29,6 +29,15 @@
     <Resource Language="ja-jp" />
     <Resource Language="ko-kr" />
     <Resource Language="zh-hant" />
+    <Resource Language="uk-ua" />
+    <Resource Language="cs-cz" />
+    <Resource Language="fi-fi" />
+    <Resource Language="hu-hu" />
+    <Resource Language="ro-ro" />
+    <Resource Language="el-gr" />
+    <Resource Language="vi-vn" />
+    <Resource Language="sk-sk" />
+    <Resource Language="hr-hr" />
     <Resource uap:Scale="100" />
     <Resource uap:Scale="200" />
     <Resource uap:Scale="400" />

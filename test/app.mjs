@@ -440,6 +440,8 @@ async function picturesPart() {
     fs.writeFileSync(path.join(own, "yapcam.json"), JSON.stringify({ scripts: scripts[lang].map((one, i) => ({ id: String(i), at: 1, ...one })), prefs: { bounds: { x: 500, y: 40, width: 820, height: 330 }, fontSize: 32 } }));
     ({ app, main } = await start(own, reading, [`--tongue=${lang}`, "--force-device-scale-factor=2"]));
     check(`speaks ${lang}`, (await main.textContent("#read")).trim() === WORDS[lang].openPrompter, await main.textContent("#read"));
+    const count = await main.textContent("#count");
+    check(`counts words in ${lang}`, Number.parseInt(count, 10) > 40, count);
     await main.screenshot({ path: `results/${lang}-main.png` });
     // The large model is fetched once and shared by all languages here.
     const model = await main.evaluate((code) => window.yapcam.voiceModel(code), lang.slice(0, 2));

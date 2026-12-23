@@ -26,7 +26,7 @@
       welcomeText: "Hi, and welcome to YapCam.\n\nThis window floats above everything else, so put it right under your webcam and look straight at the people you are talking to.\n\nPress Follow voice and start reading out loud. The text moves as you speak, and it waits for you when you pause.\n\nIf you skip a line, or say it in your own words, it finds you again.\n\nPrefer a steady scroll? Press Play, and choose the speed that suits you.\n\nWhen you share your screen, other people do not see this window. Only you do.\n\nNow paste your own script, or open a Word or PowerPoint file, and you are ready to record.",
     },
     de: {
-      learning: "Spracherkennung wird geladen: {n} % von {mb} MB. Bis dahin läuft der Text in deinem Tempo, solange du sprichst", slowPc: "Dieser Computer ist zum Zuhören zu langsam: läuft in deinem Tempo, solange du sprichst",
+      learning: "Spracherkennung wird geladen: {n} % von {mb} MB. Bis dahin läuft der Text in deinem Tempo", slowPc: "Dieser Computer ist zum Zuhören zu langsam: läuft in deinem Tempo, solange du sprichst",
       rateAsk: "Hat dir YapCam beim Vorlesen geholfen? Eine Bewertung im Microsoft Store hilft anderen, die App zu finden.", rate: "Bewerten", rateApp: "YapCam im Microsoft Store bewerten",
       newScript: "Neues Skript", openFile: "Datei öffnen", about: "Über YapCam", seePro: "Web Pro ansehen", title: "Titel", deleteScript: "Dieses Skript löschen", scripts: "Deine Skripte", yourScript: "Dein Skript",
       paste: "Füge dein Skript hier ein oder schreib es, oder zieh eine Word-, PowerPoint- oder Textdatei in dieses Fenster.",
@@ -50,7 +50,7 @@
       welcomeText: "Hallo und willkommen bei YapCam.\n\nDieses Fenster schwebt über allem anderen. Schieb es direkt unter deine Webcam und schau die Menschen an, mit denen du sprichst.\n\nDrück auf Stimme folgen und lies laut vor. Der Text läuft mit, während du sprichst, und wartet, wenn du eine Pause machst.\n\nWenn du eine Zeile überspringst oder es mit eigenen Worten sagst, findet er dich wieder.\n\nLieber ein gleichmäßiges Tempo? Drück auf Start und wähle die Geschwindigkeit, die zu dir passt.\n\nWenn du deinen Bildschirm teilst, sehen andere dieses Fenster nicht. Nur du siehst es.\n\nFüge jetzt dein eigenes Skript ein oder öffne eine Word- oder PowerPoint-Datei, und du kannst aufnehmen.",
     },
     es: {
-      learning: "Descargando el reconocimiento de voz: {n} % de {mb} MB. Hasta entonces avanza a tu velocidad mientras hablas", slowPc: "Este ordenador es demasiado lento para escuchar: avanza a tu velocidad mientras hablas",
+      learning: "Descargando el reconocimiento de voz: {n} % de {mb} MB. Hasta entonces avanza a tu velocidad", slowPc: "Este ordenador es demasiado lento para escuchar: avanza a tu velocidad mientras hablas",
       rateAsk: "¿Te ha ayudado YapCam a leer tu guion? Una valoración en Microsoft Store ayuda a otros a encontrarla.", rate: "Valorar", rateApp: "Valorar YapCam en Microsoft Store",
       newScript: "Guion nuevo", openFile: "Abrir un archivo", about: "Acerca de YapCam", seePro: "Ver Web Pro", title: "Título", deleteScript: "Eliminar este guion", scripts: "Tus guiones", yourScript: "Tu guion",
       paste: "Pega o escribe aquí tu guion, o suelta en esta ventana un archivo de Word, PowerPoint o texto.",
@@ -74,7 +74,7 @@
       welcomeText: "Hola, te damos la bienvenida a YapCam.\n\nEsta ventana flota por encima de todo lo demás. Ponla justo debajo de tu webcam y mira directamente a las personas con las que hablas.\n\nPulsa Seguir voz y empieza a leer en voz alta. El texto avanza mientras hablas y te espera cuando haces una pausa.\n\nSi te saltas una línea, o la dices con tus propias palabras, vuelve a encontrarte.\n\n¿Prefieres un ritmo constante? Pulsa Iniciar y elige la velocidad que te vaya bien.\n\nCuando compartes tu pantalla, los demás no ven esta ventana. Solo la ves tú.\n\nAhora pega tu propio guion, o abre un archivo de Word o PowerPoint, y todo está listo para grabar.",
     },
     fr: {
-      learning: "Téléchargement de la reconnaissance vocale : {n} % de {mb} Mo. En attendant, le texte avance à votre vitesse pendant que vous parlez", slowPc: "Cet ordinateur est trop lent pour écouter : le texte avance à votre vitesse pendant que vous parlez",
+      learning: "Téléchargement de la reconnaissance vocale : {n} % de {mb} Mo. D'ici là, le texte avance à votre vitesse", slowPc: "Cet ordinateur est trop lent pour écouter : le texte avance à votre vitesse pendant que vous parlez",
       rateAsk: "YapCam vous a aidé à lire votre script ? Une note dans le Microsoft Store aide d'autres personnes à trouver l'app.", rate: "Noter", rateApp: "Noter YapCam dans le Microsoft Store",
       newScript: "Nouveau script", openFile: "Ouvrir un fichier", about: "À propos de YapCam", seePro: "Voir Web Pro", title: "Titre", deleteScript: "Supprimer ce script", scripts: "Vos scripts", yourScript: "Votre script",
       paste: "Collez ou écrivez votre script ici, ou déposez un fichier Word, PowerPoint ou texte dans cette fenêtre.",
@@ -171,7 +171,7 @@
     },
     sv: {
       rateAsk: "Har YapCam hjälpt dig att läsa ditt manus? Ett betyg i Microsoft Store hjälper andra att hitta appen.", rate: "Betygsätt", rateApp: "Betygsätt YapCam i Microsoft Store",
-      learning: "Hämtar taligenkänningen: {n} % av {mb} MB. Till dess går texten i din hastighet medan du talar", slowPc: "Den här datorn är för långsam för att lyssna: går i din hastighet medan du talar",
+      learning: "Hämtar taligenkänningen: {n} % av {mb} MB. Till dess går texten i din hastighet medan du talar", slowPc: "Den här datorn är för långsam för att lyssna: går i din hastighet medan du talar",
       newScript: "Nytt manus", openFile: "Öppna en fil", about: "Om YapCam", seePro: "Se Web Pro", title: "Titel", deleteScript: "Ta bort det här manuset", scripts: "Dina manus", yourScript: "Ditt manus",
       paste: "Klistra in eller skriv ditt manus här, eller släpp en Word-, PowerPoint- eller textfil i fönstret.",
       record: "Spela in med webbkameran", openPrompter: "Öppna promptern", drop: "Släpp här för att öppna som manus", sure: "Ta bort det här manuset?", yes: "Ta bort", no: "Behåll",
@@ -195,7 +195,7 @@
     },
     da: {
       rateAsk: "Har YapCam hjulpet dig med at læse dit manuskript op? En bedømmelse i Microsoft Store hjælper andre med at finde appen.", rate: "Bedøm", rateApp: "Bedøm YapCam i Microsoft Store",
-      learning: "Henter talegenkendelsen: {n} % af {mb} MB. Indtil da følger teksten din hastighed, mens du taler", slowPc: "Denne computer er for langsom til at lytte med: følger din hastighed, mens du taler",
+      learning: "Henter talegenkendelsen: {n} % af {mb} MB. Indtil da følger teksten din hastighed, mens du taler", slowPc: "Denne computer er for langsom til at lytte med: følger din hastighed, mens du taler",
       newScript: "Nyt manuskript", openFile: "Åbn en fil", about: "Om YapCam", seePro: "Se Web Pro", title: "Titel", deleteScript: "Slet dette manuskript", scripts: "Dine manuskripter", yourScript: "Dit manuskript",
       paste: "Indsæt eller skriv dit manuskript her, eller træk en Word-, PowerPoint- eller tekstfil ind i vinduet.",
       record: "Optag med mit webcam", openPrompter: "Åbn prompteren", drop: "Slip her for at åbne som manuskript", sure: "Slet dette manuskript?", yes: "Slet", no: "Behold",
@@ -219,7 +219,7 @@
     },
     nb: {
       rateAsk: "Har YapCam hjulpet deg med å lese manuset ditt? En vurdering i Microsoft Store hjelper andre med å finne appen.", rate: "Vurder", rateApp: "Vurder YapCam i Microsoft Store",
-      learning: "Henter talegjenkjenningen: {n} % av {mb} MB. Til da går teksten i din hastighet mens du snakker", slowPc: "Denne datamaskinen er for treg til å lytte: går i din hastighet mens du snakker",
+      learning: "Henter talegjenkjenningen: {n} % av {mb} MB. Til da går teksten i din hastighet mens du snakker", slowPc: "Denne datamaskinen er for treg til å lytte: går i din hastighet mens du snakker",
       newScript: "Nytt manus", openFile: "Åpne en fil", about: "Om YapCam", seePro: "Se Web Pro", title: "Tittel", deleteScript: "Slett dette manuset", scripts: "Manusene dine", yourScript: "Manuset ditt",
       paste: "Lim inn eller skriv manuset ditt her, eller slipp en Word-, PowerPoint- eller tekstfil i vinduet.",
       record: "Ta opp med webkameraet", openPrompter: "Åpne prompteren", drop: "Slipp her for å åpne som manus", sure: "Slette dette manuset?", yes: "Slett", no: "Behold",

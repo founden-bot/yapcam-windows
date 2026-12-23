@@ -138,9 +138,6 @@ var YapCamLib = (() => {
   var SPEAKING_WPM = 150;
   var MIN_WPM = 60;
   var MAX_WPM = 260;
-  function countWords(script2) {
-    return script2.split(/\s+/).filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
-  }
   function scriptToFragment(script2) {
     let binary = "";
     new TextEncoder().encode(script2).forEach((byte) => {
@@ -1202,6 +1199,7 @@ var YapCamLib = (() => {
   var plain = (word) => word.replace(new RegExp("\\p{Script=Han}", "gu"), (sign) => simple.get(sign) ?? sign);
   var wordKey = (word) => plain(normalizeWord(word));
   var heardKeys = (words) => spokenWords(words).map(plain);
+  var countWords = (text) => text.split(/\n+/).flatMap(splitWords).filter((word) => /[\p{L}\p{N}]/u.test(word.text)).length;
   var CODES = {
     eng: "en",
     sco: "en",

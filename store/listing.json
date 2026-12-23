@@ -1,136 +1,477 @@
 {
-  "product": "9PP6R64C0QFC",
-  "version": "2.0.1.0",
-  "name": "YapCam Teleprompter",
-  "category": "Productivity",
-  "price": "Free",
-  "website": "https://yapcam.cc/teleprompter-for/windows",
-  "support": "https://yapcam.cc/support",
-  "privacy": "https://yapcam.cc/legal/privacy",
-  "copyright": "© 2026 O-mega Enterprise, Inc.",
-  "certification": "Version 2.0 replaces the earlier hosted web app with a native desktop app under the same package identity.\n\nHow to test: start the app, press Open the prompter, then Play. The prompter floats above other windows. Press Follow voice, allow the microphone and read the text out loud: it moves as you speak. English works offline; German, Spanish and French each download one speech model (about 71 MB, Spanish 156 MB) the first time. No account is needed.\n\nThe prompter window is left out of screen captures by default (SetWindowDisplayAffinity), so that the people a user shares their screen with do not see the script. To capture it, open the settings in the prompter's bar and untick Hide this window when I share my screen.\n\nrunFullTrust: this is a packaged Win32 (Electron) app. It needs full trust for its always-on-top window, global keyboard shortcuts and on-device speech recognition (ONNX Runtime). microphone: used only while Follow voice is on, and processed on the device.\n\nPurchases: a steady scroll is free without limit, and Follow voice is free three times a week. YapCam Web Pro removes that limit. It is an optional subscription or one-time purchase made in the browser on yapcam.cc, through Stripe.",
-  "languages": {
-    "en-us": {
-      "short": "A teleprompter that floats above every window and follows your voice, on your own PC.",
-      "description": "YapCam Teleprompter floats your script above every other window, right under your webcam, and moves it as you speak. Use it in a Zoom or Teams call, a webinar, a screen recording or a video, and keep your eyes on the people you are talking to.\n\nIT FOLLOWS YOUR VOICE, ON YOUR OWN PC\nPress Follow voice and start reading. The text moves while you talk, waits when you pause, and finds you again when you skip a line or say it in your own words. The speech recognition runs on your computer, so no sound and no words are sent anywhere. English is built in and works without a connection. German, Spanish and French are downloaded once, when you first use them. In any other language, the script moves at your speed while you speak.\n\nONLY YOU SEE IT\nWhen you share your screen or record it, the prompter stays out of the picture. Prefer to show it? One switch does that.\n\nOPENS THE SCRIPT YOU ALREADY HAVE\nOpen a Word, PowerPoint, OpenDocument, RTF or text file, or drop it on the window. PowerPoint files bring their speaker notes, slide by slide.\n\nMADE FOR TALKING TO A CAMERA\n- Put the window anywhere, make it any size, and choose how see-through it is.\n- Let clicks pass through it to the app behind.\n- Work it from any app with keyboard shortcuts, or with a presentation remote.\n- Set the speed in words per minute, and see how long your script takes.\n- Mirror the text for a glass teleprompter.\n- Send your script to the YapCam recorder in your browser to film yourself with your webcam.\n\nFREE, WITH NO ACCOUNT\nScrolling at a steady speed is free, as often as you like. Follow voice is free three times a week, for half an hour each time. YapCam Web Pro makes it unlimited, in this app and on yapcam.cc.\n\nYapCam is also a camera app for iPhone and iPad.",
-      "news": "A new app, built for Windows.\n- Your script floats above every other window, right under your webcam.\n- Follow voice now listens on your own computer. Nothing you say is sent anywhere.\n- The prompter stays out of the picture when you share your screen.\n- Open Word, PowerPoint, OpenDocument, RTF and text files.\n- Keyboard shortcuts that work from any app.\n- In English, German, Spanish and French.",
-      "features": [
-        "Floats above every other window, under your webcam",
-        "Follows your voice, with speech recognition on your own PC",
-        "Not seen by others when you share your screen",
-        "Opens Word, PowerPoint, OpenDocument, RTF and text files",
-        "Keyboard shortcuts that work from any app",
-        "Clicks can pass through to the app behind",
-        "Speed in words per minute, text size, background and mirror",
-        "No account needed"
-      ],
-      "keywords": [
-        "voice teleprompter",
-        "floating teleprompter",
-        "webcam teleprompter",
-        "invisible teleprompter",
-        "teleprompter app",
-        "speaker notes",
-        "webcam script"
-      ],
-      "captions": [
-        "Your script floats right under your webcam",
-        "It follows your voice, on your own PC",
-        "Only you see it when you share your screen",
-        "Opens Word and PowerPoint files",
-        "Set it up the way you read"
-      ]
-    },
-    "de-de": {
-      "short": "Ein Teleprompter, der über jedem Fenster schwebt und deiner Stimme folgt, auf deinem eigenen PC.",
-      "description": "YapCam Teleprompter lässt dein Skript über allen anderen Fenstern schweben, direkt unter deiner Webcam, und bewegt es, während du sprichst. Nutze ihn in einem Zoom- oder Teams-Gespräch, im Webinar, bei einer Bildschirmaufnahme oder im Video, und schau dabei die Menschen an, mit denen du sprichst.\n\nER FOLGT DEINER STIMME, AUF DEINEM EIGENEN PC\nDrück auf Stimme folgen und lies los. Der Text läuft mit, während du sprichst, wartet bei Pausen und findet dich wieder, wenn du eine Zeile überspringst oder es mit eigenen Worten sagst. Die Spracherkennung läuft auf deinem Computer: Kein Ton und kein Wort wird irgendwohin gesendet. Englisch ist eingebaut und funktioniert ohne Verbindung. Deutsch, Spanisch und Französisch werden beim ersten Mal einmalig geladen. In jeder anderen Sprache läuft das Skript in deinem Tempo, solange du sprichst.\n\nNUR DU SIEHST IHN\nWenn du deinen Bildschirm teilst oder aufnimmst, bleibt der Prompter außen vor. Du willst ihn zeigen? Dafür gibt es einen Schalter.\n\nÖFFNET DAS SKRIPT, DAS DU SCHON HAST\nÖffne eine Word-, PowerPoint-, OpenDocument-, RTF- oder Textdatei, oder zieh sie auf das Fenster. PowerPoint-Dateien bringen ihre Notizen mit, Folie für Folie.\n\nGEMACHT FÜR ALLE, DIE IN EINE KAMERA SPRECHEN\n- Schieb das Fenster an jede Stelle, in jeder Größe, und wähle, wie durchsichtig es ist.\n- Lass Klicks durch das Fenster hindurch zur App dahinter.\n- Bediene es aus jeder App mit Tastenkürzeln oder mit einem Presenter.\n- Stell das Tempo in Wörtern pro Minute ein und sieh, wie lange dein Skript dauert.\n- Spiegle den Text für einen Teleprompter mit Glas.\n- Schick dein Skript an den YapCam-Rekorder im Browser und filme dich mit deiner Webcam.\n\nKOSTENLOS UND OHNE KONTO\nDas Scrollen mit festem Tempo ist kostenlos, so oft du willst. Stimme folgen ist dreimal pro Woche kostenlos, jeweils eine halbe Stunde. Mit YapCam Web Pro ist es unbegrenzt, in dieser App und auf yapcam.cc.\n\nYapCam gibt es auch als Kamera-App für iPhone und iPad.",
-      "news": "Eine neue App, gebaut für Windows.\n- Dein Skript schwebt über allen anderen Fenstern, direkt unter deiner Webcam.\n- Stimme folgen hört jetzt auf deinem eigenen Computer zu. Nichts, was du sagst, wird irgendwohin gesendet.\n- Beim Teilen des Bildschirms bleibt der Prompter unsichtbar.\n- Öffnet Word-, PowerPoint-, OpenDocument-, RTF- und Textdateien.\n- Tastenkürzel, die aus jeder App funktionieren.\n- Auf Deutsch, Englisch, Spanisch und Französisch.",
-      "features": [
-        "Schwebt über allen anderen Fenstern, unter deiner Webcam",
-        "Folgt deiner Stimme, mit Spracherkennung auf deinem eigenen PC",
-        "Für andere unsichtbar, wenn du deinen Bildschirm teilst",
-        "Öffnet Word-, PowerPoint-, OpenDocument-, RTF- und Textdateien",
-        "Tastenkürzel, die aus jeder App funktionieren",
-        "Klicks gehen auf Wunsch durch zur App dahinter",
-        "Tempo in Wörtern pro Minute, Textgröße, Hintergrund und Spiegeln",
-        "Kein Konto nötig"
-      ],
-      "keywords": [
-        "Teleprompter",
-        "Teleprompter Stimme",
-        "Teleprompter Webcam",
-        "Prompter",
-        "Teleprompter App",
-        "Sprechernotizen"
-      ],
-      "captions": [
-        "Dein Skript schwebt direkt unter deiner Webcam",
-        "Es folgt deiner Stimme, auf deinem eigenen PC",
-        "Nur du siehst es, wenn du den Bildschirm teilst",
-        "Öffnet Word- und PowerPoint-Dateien",
-        "Stell es so ein, wie du liest"
-      ]
-    },
-    "es-es": {
-      "short": "Un teleprompter que flota sobre todas las ventanas y sigue tu voz, en tu propio PC.",
-      "description": "YapCam Teleprompter mantiene tu guion flotando por encima de todas las ventanas, justo debajo de tu webcam, y lo mueve mientras hablas. Úsalo en una llamada de Zoom o Teams, un webinar, una grabación de pantalla o un vídeo, sin dejar de mirar a las personas con las que hablas.\n\nSIGUE TU VOZ, EN TU PROPIO PC\nPulsa Seguir voz y empieza a leer. El texto avanza mientras hablas, espera cuando haces una pausa y vuelve a encontrarte si te saltas una línea o la dices con tus propias palabras. El reconocimiento de voz funciona en tu ordenador: no se envía ningún sonido ni ninguna palabra. El inglés viene incluido y funciona sin conexión. El español, el alemán y el francés se descargan una sola vez, la primera vez que los usas. En cualquier otro idioma, el guion avanza a tu velocidad mientras hablas.\n\nSOLO LO VES TÚ\nCuando compartes o grabas tu pantalla, el prompter no aparece. ¿Prefieres mostrarlo? Basta con un interruptor.\n\nABRE EL GUION QUE YA TIENES\nAbre un archivo de Word, PowerPoint, OpenDocument, RTF o texto, o suéltalo en la ventana. Los archivos de PowerPoint traen sus notas, diapositiva a diapositiva.\n\nHECHO PARA HABLAR A CÁMARA\n- Coloca la ventana donde quieras, con el tamaño y la transparencia que prefieras.\n- Deja que los clics pasen a la app que hay detrás.\n- Contrólalo desde cualquier app con atajos de teclado, o con un mando de presentaciones.\n- Ajusta la velocidad en palabras por minuto y mira cuánto dura tu guion.\n- Pon el texto en espejo para un teleprompter de cristal.\n- Envía tu guion al grabador de YapCam en tu navegador y grábate con tu webcam.\n\nGRATIS Y SIN CUENTA\nEl desplazamiento a velocidad constante es gratis, siempre que quieras. Seguir voz es gratis tres veces por semana, media hora cada vez. YapCam Web Pro lo hace ilimitado, en esta app y en yapcam.cc.\n\nYapCam también es una app de cámara para iPhone y iPad.",
-      "news": "Una app nueva, hecha para Windows.\n- Tu guion flota por encima de todas las ventanas, justo debajo de tu webcam.\n- Seguir voz ahora escucha en tu propio ordenador. Nada de lo que dices se envía a ningún sitio.\n- El prompter no aparece cuando compartes tu pantalla.\n- Abre archivos de Word, PowerPoint, OpenDocument, RTF y texto.\n- Atajos de teclado que funcionan desde cualquier app.\n- En español, inglés, alemán y francés.",
-      "features": [
-        "Flota por encima de todas las ventanas, debajo de tu webcam",
-        "Sigue tu voz, con reconocimiento de voz en tu propio PC",
-        "Los demás no lo ven cuando compartes tu pantalla",
-        "Abre archivos de Word, PowerPoint, OpenDocument, RTF y texto",
-        "Atajos de teclado que funcionan desde cualquier app",
-        "Los clics pueden pasar a la app que hay detrás",
-        "Velocidad en palabras por minuto, tamaño, fondo y espejo",
-        "No necesita cuenta"
-      ],
-      "keywords": [
-        "teleprompter",
-        "teleprompter con voz",
-        "teleprompter flotante",
-        "teleprompter webcam",
-        "apuntador",
-        "notas del orador",
-        "guion webcam"
-      ],
-      "captions": [
-        "Tu guion flota justo debajo de tu webcam",
-        "Sigue tu voz, en tu propio PC",
-        "Solo lo ves tú al compartir la pantalla",
-        "Abre archivos de Word y PowerPoint",
-        "Ajústalo a tu forma de leer"
-      ]
-    },
-    "fr-fr": {
-      "short": "Un prompteur qui flotte au-dessus de toutes les fenêtres et suit votre voix, sur votre propre PC.",
-      "description": "YapCam Teleprompter fait flotter votre script au-dessus de toutes les fenêtres, juste sous votre webcam, et le fait avancer pendant que vous parlez. Utilisez-le dans un appel Zoom ou Teams, un webinaire, un enregistrement d'écran ou une vidéo, sans quitter des yeux les personnes à qui vous parlez.\n\nIL SUIT VOTRE VOIX, SUR VOTRE PROPRE PC\nCliquez sur Suivre la voix et commencez à lire. Le texte avance pendant que vous parlez, attend quand vous faites une pause et vous retrouve quand vous sautez une ligne ou que vous la dites avec vos propres mots. La reconnaissance vocale fonctionne sur votre ordinateur : aucun son ni aucun mot n'est envoyé. L'anglais est intégré et fonctionne sans connexion. Le français, l'allemand et l'espagnol sont téléchargés une seule fois, à la première utilisation. Dans toute autre langue, le script avance à votre vitesse pendant que vous parlez.\n\nVOUS SEUL LE VOYEZ\nQuand vous partagez ou enregistrez votre écran, le prompteur n'apparaît pas. Vous préférez le montrer ? Un interrupteur suffit.\n\nIL OUVRE LE SCRIPT QUE VOUS AVEZ DÉJÀ\nOuvrez un fichier Word, PowerPoint, OpenDocument, RTF ou texte, ou déposez-le dans la fenêtre. Les fichiers PowerPoint apportent leurs notes, diapositive par diapositive.\n\nFAIT POUR PARLER À UNE CAMÉRA\n- Placez la fenêtre où vous voulez, à la taille et à la transparence de votre choix.\n- Laissez les clics passer vers l'app située derrière.\n- Pilotez-le depuis toute app avec des raccourcis clavier, ou avec une télécommande de présentation.\n- Réglez la vitesse en mots par minute et voyez combien de temps dure votre script.\n- Affichez le texte en miroir pour un prompteur à vitre.\n- Envoyez votre script à l'enregistreur YapCam dans votre navigateur et filmez-vous avec votre webcam.\n\nGRATUIT ET SANS COMPTE\nLe défilement à vitesse constante est gratuit, aussi souvent que vous voulez. Suivre la voix est gratuit trois fois par semaine, une demi-heure à chaque fois. YapCam Web Pro le rend illimité, dans cette app et sur yapcam.cc.\n\nYapCam est aussi une app caméra pour iPhone et iPad.",
-      "news": "Une nouvelle app, conçue pour Windows.\n- Votre script flotte au-dessus de toutes les fenêtres, juste sous votre webcam.\n- Suivre la voix écoute maintenant sur votre propre ordinateur. Rien de ce que vous dites n'est envoyé.\n- Le prompteur n'apparaît pas quand vous partagez votre écran.\n- Ouvre les fichiers Word, PowerPoint, OpenDocument, RTF et texte.\n- Des raccourcis clavier qui fonctionnent depuis toute app.\n- En français, anglais, allemand et espagnol.",
-      "features": [
-        "Flotte au-dessus de toutes les fenêtres, sous votre webcam",
-        "Suit votre voix, avec la reconnaissance vocale sur votre propre PC",
-        "Invisible pour les autres quand vous partagez votre écran",
-        "Ouvre les fichiers Word, PowerPoint, OpenDocument, RTF et texte",
-        "Des raccourcis clavier qui fonctionnent depuis toute app",
-        "Les clics peuvent passer vers l'app située derrière",
-        "Vitesse en mots par minute, taille, arrière-plan et miroir",
-        "Sans compte"
-      ],
-      "keywords": [
-        "prompteur",
-        "téléprompteur",
-        "teleprompter",
-        "prompteur vocal",
-        "prompteur webcam",
-        "notes orateur"
-      ],
-      "captions": [
-        "Votre script flotte juste sous votre webcam",
-        "Il suit votre voix, sur votre propre PC",
-        "Vous seul le voyez en partage d'écran",
-        "Ouvre les fichiers Word et PowerPoint",
-        "Réglez-le selon votre façon de lire"
-      ]
-    }
+ "product": "9PP6R64C0QFC",
+ "version": "2.1.0.0",
+ "name": "YapCam Teleprompter",
+ "category": "Productivity",
+ "price": "Free",
+ "website": "https://yapcam.cc/teleprompter-for/windows",
+ "support": "https://yapcam.cc/support",
+ "privacy": "https://yapcam.cc/legal/privacy",
+ "copyright": "© 2026 O-mega Enterprise, Inc.",
+ "certification": "Version 2.0 replaces the earlier hosted web app with a native desktop app under the same package identity.\n\nHow to test: start the app, press Open the prompter, then Play. The prompter floats above other windows. Press Follow voice, allow the microphone and read the text out loud: it moves as you speak. English works offline; German, Spanish and French each download one speech model (about 71 MB, Spanish 156 MB) the first time, and the other 29 languages share one model of 682 MB. While it downloads, the text moves at the set speed as long as the user speaks. No account is needed.\n\nThe prompter window is left out of screen captures by default (SetWindowDisplayAffinity), so that the people a user shares their screen with do not see the script. To capture it, open the settings in the prompter's bar and untick Hide this window when I share my screen.\n\nrunFullTrust: this is a packaged Win32 (Electron) app. It needs full trust for its always-on-top window, global keyboard shortcuts and on-device speech recognition (ONNX Runtime). microphone: used only while Follow voice is on, and processed on the device.\n\nPurchases: a steady scroll is free without limit, and Follow voice is free three times a week. YapCam Web Pro removes that limit. It is an optional subscription or one-time purchase made in the browser on yapcam.cc, through Stripe.",
+ "languages": {
+  "en-us": {
+   "short": "A teleprompter that floats above every window and follows your voice, on your own PC.",
+   "description": "YapCam Teleprompter floats your script above every other window, right under your webcam, and moves it as you speak. Use it in a Zoom or Teams call, a webinar, a screen recording or a video, and keep your eyes on the people you are talking to.\n\nIT FOLLOWS YOUR VOICE, ON YOUR OWN PC\nPress Follow voice and start reading. The text moves while you talk, waits when you pause, and finds you again when you skip a line or say it in your own words. The speech recognition runs on your computer, so no sound and no words are sent anywhere. It follows 33 languages. English is built in. The others are downloaded once, when you first use them (71 MB for German and French, 156 MB for Spanish, 682 MB for all the rest together), and then work without a connection. Until the download is there, and in any other language, the script moves at your speed while you speak.\n\nONLY YOU SEE IT\nWhen you share your screen or record it, the prompter stays out of the picture. Prefer to show it? One switch does that.\n\nOPENS THE SCRIPT YOU ALREADY HAVE\nOpen a Word, PowerPoint, OpenDocument, RTF or text file, or drop it on the window. PowerPoint files bring their speaker notes, slide by slide.\n\nMADE FOR TALKING TO A CAMERA\n- Put the window anywhere, make it any size, and choose how see-through it is.\n- Let clicks pass through it to the app behind.\n- Work it from any app with keyboard shortcuts, or with a presentation remote.\n- Set the speed in words per minute, and see how long your script takes.\n- Mirror the text for a glass teleprompter.\n- Send your script to the YapCam recorder in your browser to film yourself with your webcam.\n\nFREE, WITH NO ACCOUNT\nScrolling at a steady speed is free, as often as you like. Follow voice is free three times a week, for half an hour each time. YapCam Web Pro makes it unlimited, in this app and on yapcam.cc.\n\nYapCam is also a camera app for iPhone and iPad.",
+   "news": "What is new in 2.1\n- Follow voice now understands 33 languages, still on your own computer: Italian, Portuguese, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Czech, Turkish, Japanese, Korean, Chinese, Arabic, Hindi, Vietnamese and more.\n- The app itself now speaks 15 languages.\n- The app tells which language your script is written in, also in long scripts.\n- Messages in the prompter's bar are no longer cut off.",
+   "features": [
+    "Floats above every other window, under your webcam",
+    "Follows your voice, with speech recognition on your own PC",
+    "Not seen by others when you share your screen",
+    "Opens Word, PowerPoint, OpenDocument, RTF and text files",
+    "Keyboard shortcuts that work from any app",
+    "Clicks can pass through to the app behind",
+    "Speed in words per minute, text size, background and mirror",
+    "No account needed"
+   ],
+   "keywords": [
+    "voice teleprompter",
+    "floating teleprompter",
+    "webcam teleprompter",
+    "invisible teleprompter",
+    "teleprompter app",
+    "speaker notes",
+    "webcam script"
+   ],
+   "captions": [
+    "Your script floats right under your webcam",
+    "It follows your voice, on your own PC",
+    "Only you see it when you share your screen",
+    "Opens Word and PowerPoint files",
+    "Set it up the way you read"
+   ]
+  },
+  "de-de": {
+   "short": "Ein Teleprompter, der über jedem Fenster schwebt und deiner Stimme folgt, auf deinem eigenen PC.",
+   "description": "YapCam Teleprompter lässt dein Skript über allen anderen Fenstern schweben, direkt unter deiner Webcam, und bewegt es, während du sprichst. Nutze ihn in einem Zoom- oder Teams-Gespräch, im Webinar, bei einer Bildschirmaufnahme oder im Video, und schau dabei die Menschen an, mit denen du sprichst.\n\nER FOLGT DEINER STIMME, AUF DEINEM EIGENEN PC\nDrück auf Stimme folgen und lies los. Der Text läuft mit, während du sprichst, wartet bei Pausen und findet dich wieder, wenn du eine Zeile überspringst oder es mit eigenen Worten sagst. Die Spracherkennung läuft auf deinem Computer: Kein Ton und kein Wort wird irgendwohin gesendet. Sie versteht 33 Sprachen. Englisch ist eingebaut. Die anderen werden beim ersten Mal einmalig geladen (71 MB für Deutsch und für Französisch, 156 MB für Spanisch, 682 MB für alle übrigen zusammen) und funktionieren danach ohne Verbindung. Bis der Download da ist, und in jeder anderen Sprache, läuft das Skript in deinem Tempo, solange du sprichst.\n\nNUR DU SIEHST IHN\nWenn du deinen Bildschirm teilst oder aufnimmst, bleibt der Prompter außen vor. Du willst ihn zeigen? Dafür gibt es einen Schalter.\n\nÖFFNET DAS SKRIPT, DAS DU SCHON HAST\nÖffne eine Word-, PowerPoint-, OpenDocument-, RTF- oder Textdatei, oder zieh sie auf das Fenster. PowerPoint-Dateien bringen ihre Notizen mit, Folie für Folie.\n\nGEMACHT FÜR ALLE, DIE IN EINE KAMERA SPRECHEN\n- Schieb das Fenster an jede Stelle, in jeder Größe, und wähle, wie durchsichtig es ist.\n- Lass Klicks durch das Fenster hindurch zur App dahinter.\n- Bediene es aus jeder App mit Tastenkürzeln oder mit einem Presenter.\n- Stell das Tempo in Wörtern pro Minute ein und sieh, wie lange dein Skript dauert.\n- Spiegle den Text für einen Teleprompter mit Glas.\n- Schick dein Skript an den YapCam-Rekorder im Browser und filme dich mit deiner Webcam.\n\nKOSTENLOS UND OHNE KONTO\nDas Scrollen mit festem Tempo ist kostenlos, so oft du willst. Stimme folgen ist dreimal pro Woche kostenlos, jeweils eine halbe Stunde. Mit YapCam Web Pro ist es unbegrenzt, in dieser App und auf yapcam.cc.\n\nYapCam gibt es auch als Kamera-App für iPhone und iPad.",
+   "news": "Neu in 2.1\n- Stimme folgen versteht jetzt 33 Sprachen, weiterhin auf deinem eigenen Computer: Italienisch, Portugiesisch, Niederländisch, Schwedisch, Dänisch, Norwegisch, Finnisch, Polnisch, Tschechisch, Türkisch, Japanisch, Koreanisch, Chinesisch, Arabisch, Hindi, Vietnamesisch und weitere.\n- Die App selbst gibt es jetzt in 15 Sprachen.\n- Die Sprache deines Skripts wird auch bei langen Skripten richtig erkannt.\n- Hinweise in der Leiste des Prompters werden nicht mehr abgeschnitten.",
+   "features": [
+    "Schwebt über allen anderen Fenstern, unter deiner Webcam",
+    "Folgt deiner Stimme, mit Spracherkennung auf deinem eigenen PC",
+    "Für andere unsichtbar, wenn du deinen Bildschirm teilst",
+    "Öffnet Word-, PowerPoint-, OpenDocument-, RTF- und Textdateien",
+    "Tastenkürzel, die aus jeder App funktionieren",
+    "Klicks gehen auf Wunsch durch zur App dahinter",
+    "Tempo in Wörtern pro Minute, Textgröße, Hintergrund und Spiegeln",
+    "Kein Konto nötig"
+   ],
+   "keywords": [
+    "Teleprompter",
+    "Teleprompter Stimme",
+    "Teleprompter Webcam",
+    "Prompter",
+    "Teleprompter App",
+    "Sprechernotizen"
+   ],
+   "captions": [
+    "Dein Skript schwebt direkt unter deiner Webcam",
+    "Es folgt deiner Stimme, auf deinem eigenen PC",
+    "Nur du siehst es, wenn du den Bildschirm teilst",
+    "Öffnet Word- und PowerPoint-Dateien",
+    "Stell es so ein, wie du liest"
+   ]
+  },
+  "es-es": {
+   "short": "Un teleprompter que flota sobre todas las ventanas y sigue tu voz, en tu propio PC.",
+   "description": "YapCam Teleprompter mantiene tu guion flotando por encima de todas las ventanas, justo debajo de tu webcam, y lo mueve mientras hablas. Úsalo en una llamada de Zoom o Teams, un webinar, una grabación de pantalla o un vídeo, sin dejar de mirar a las personas con las que hablas.\n\nSIGUE TU VOZ, EN TU PROPIO PC\nPulsa Seguir voz y empieza a leer. El texto avanza mientras hablas, espera cuando haces una pausa y vuelve a encontrarte si te saltas una línea o la dices con tus propias palabras. El reconocimiento de voz funciona en tu ordenador: no se envía ningún sonido ni ninguna palabra. Entiende 33 idiomas. El inglés viene incluido. Los demás se descargan una sola vez, la primera vez que los usas (156 MB el español, 71 MB el alemán y 71 MB el francés, 682 MB todos los demás juntos), y después funcionan sin conexión. Hasta que termine la descarga, y en cualquier otro idioma, el guion avanza a tu velocidad mientras hablas.\n\nSOLO LO VES TÚ\nCuando compartes o grabas tu pantalla, el prompter no aparece. ¿Prefieres mostrarlo? Basta con un interruptor.\n\nABRE EL GUION QUE YA TIENES\nAbre un archivo de Word, PowerPoint, OpenDocument, RTF o texto, o suéltalo en la ventana. Los archivos de PowerPoint traen sus notas, diapositiva a diapositiva.\n\nHECHO PARA HABLAR A CÁMARA\n- Coloca la ventana donde quieras, con el tamaño y la transparencia que prefieras.\n- Deja que los clics pasen a la app que hay detrás.\n- Contrólalo desde cualquier app con atajos de teclado, o con un mando de presentaciones.\n- Ajusta la velocidad en palabras por minuto y mira cuánto dura tu guion.\n- Pon el texto en espejo para un teleprompter de cristal.\n- Envía tu guion al grabador de YapCam en tu navegador y grábate con tu webcam.\n\nGRATIS Y SIN CUENTA\nEl desplazamiento a velocidad constante es gratis, siempre que quieras. Seguir voz es gratis tres veces por semana, media hora cada vez. YapCam Web Pro lo hace ilimitado, en esta app y en yapcam.cc.\n\nYapCam también es una app de cámara para iPhone y iPad.",
+   "news": "Novedades de la versión 2.1\n- Seguir voz entiende ahora 33 idiomas, siempre en tu propio ordenador: italiano, portugués, neerlandés, sueco, danés, noruego, finés, polaco, checo, turco, japonés, coreano, chino, árabe, hindi, vietnamita y más.\n- La app está ahora en 15 idiomas.\n- Reconoce en qué idioma está escrito tu guion, también si es largo.\n- Los avisos de la barra del prompter ya no se cortan.",
+   "features": [
+    "Flota por encima de todas las ventanas, debajo de tu webcam",
+    "Sigue tu voz, con reconocimiento de voz en tu propio PC",
+    "Los demás no lo ven cuando compartes tu pantalla",
+    "Abre archivos de Word, PowerPoint, OpenDocument, RTF y texto",
+    "Atajos de teclado que funcionan desde cualquier app",
+    "Los clics pueden pasar a la app que hay detrás",
+    "Velocidad en palabras por minuto, tamaño, fondo y espejo",
+    "No necesita cuenta"
+   ],
+   "keywords": [
+    "teleprompter",
+    "teleprompter con voz",
+    "teleprompter flotante",
+    "teleprompter webcam",
+    "apuntador",
+    "notas del orador",
+    "guion webcam"
+   ],
+   "captions": [
+    "Tu guion flota justo debajo de tu webcam",
+    "Sigue tu voz, en tu propio PC",
+    "Solo lo ves tú al compartir la pantalla",
+    "Abre archivos de Word y PowerPoint",
+    "Ajústalo a tu forma de leer"
+   ]
+  },
+  "fr-fr": {
+   "short": "Un prompteur qui flotte au-dessus de toutes les fenêtres et suit votre voix, sur votre propre PC.",
+   "description": "YapCam Teleprompter fait flotter votre script au-dessus de toutes les fenêtres, juste sous votre webcam, et le fait avancer pendant que vous parlez. Utilisez-le dans un appel Zoom ou Teams, un webinaire, un enregistrement d'écran ou une vidéo, sans quitter des yeux les personnes à qui vous parlez.\n\nIL SUIT VOTRE VOIX, SUR VOTRE PROPRE PC\nCliquez sur Suivre la voix et commencez à lire. Le texte avance pendant que vous parlez, attend quand vous faites une pause et vous retrouve quand vous sautez une ligne ou que vous la dites avec vos propres mots. La reconnaissance vocale fonctionne sur votre ordinateur : aucun son ni aucun mot n'est envoyé. Elle comprend 33 langues. L'anglais est intégré. Les autres sont téléchargées une seule fois, à la première utilisation (71 Mo pour le français et pour l'allemand, 156 Mo pour l'espagnol, 682 Mo pour toutes les autres ensemble), et fonctionnent ensuite sans connexion. En attendant la fin du téléchargement, et dans toute autre langue, le script avance à votre vitesse pendant que vous parlez.\n\nVOUS SEUL LE VOYEZ\nQuand vous partagez ou enregistrez votre écran, le prompteur n'apparaît pas. Vous préférez le montrer ? Un interrupteur suffit.\n\nIL OUVRE LE SCRIPT QUE VOUS AVEZ DÉJÀ\nOuvrez un fichier Word, PowerPoint, OpenDocument, RTF ou texte, ou déposez-le dans la fenêtre. Les fichiers PowerPoint apportent leurs notes, diapositive par diapositive.\n\nFAIT POUR PARLER À UNE CAMÉRA\n- Placez la fenêtre où vous voulez, à la taille et à la transparence de votre choix.\n- Laissez les clics passer vers l'app située derrière.\n- Pilotez-le depuis toute app avec des raccourcis clavier, ou avec une télécommande de présentation.\n- Réglez la vitesse en mots par minute et voyez combien de temps dure votre script.\n- Affichez le texte en miroir pour un prompteur à vitre.\n- Envoyez votre script à l'enregistreur YapCam dans votre navigateur et filmez-vous avec votre webcam.\n\nGRATUIT ET SANS COMPTE\nLe défilement à vitesse constante est gratuit, aussi souvent que vous voulez. Suivre la voix est gratuit trois fois par semaine, une demi-heure à chaque fois. YapCam Web Pro le rend illimité, dans cette app et sur yapcam.cc.\n\nYapCam est aussi une app caméra pour iPhone et iPad.",
+   "news": "Nouveautés de la version 2.1\n- Suivre la voix comprend maintenant 33 langues, toujours sur votre propre ordinateur : italien, portugais, néerlandais, suédois, danois, norvégien, finnois, polonais, tchèque, turc, japonais, coréen, chinois, arabe, hindi, vietnamien et d'autres.\n- L'app est maintenant disponible en 15 langues.\n- La langue de votre script est reconnue, même dans un long script.\n- Les messages dans la barre du prompteur ne sont plus coupés.",
+   "features": [
+    "Flotte au-dessus de toutes les fenêtres, sous votre webcam",
+    "Suit votre voix, avec la reconnaissance vocale sur votre propre PC",
+    "Invisible pour les autres quand vous partagez votre écran",
+    "Ouvre les fichiers Word, PowerPoint, OpenDocument, RTF et texte",
+    "Des raccourcis clavier qui fonctionnent depuis toute app",
+    "Les clics peuvent passer vers l'app située derrière",
+    "Vitesse en mots par minute, taille, arrière-plan et miroir",
+    "Sans compte"
+   ],
+   "keywords": [
+    "prompteur",
+    "téléprompteur",
+    "teleprompter",
+    "prompteur vocal",
+    "prompteur webcam",
+    "notes orateur"
+   ],
+   "captions": [
+    "Votre script flotte juste sous votre webcam",
+    "Il suit votre voix, sur votre propre PC",
+    "Vous seul le voyez en partage d'écran",
+    "Ouvre les fichiers Word et PowerPoint",
+    "Réglez-le selon votre façon de lire"
+   ]
+  },
+  "it-it": {
+   "short": "Un teleprompter che resta sopra ogni finestra e segue la tua voce, sul tuo PC.",
+   "description": "YapCam Teleprompter tiene il tuo testo sopra tutte le altre finestre, proprio sotto la webcam, e lo fa scorrere mentre parli. Usalo in una chiamata Zoom o Teams, in un webinar, in una registrazione dello schermo o in un video, e continua a guardare le persone a cui ti rivolgi.\n\nSEGUE LA TUA VOCE, SUL TUO PC\nPremi Segui voce e inizia a leggere. Il testo si muove mentre parli, aspetta quando fai una pausa e ti ritrova quando salti una riga o la dici con parole tue. Il riconoscimento vocale funziona sul tuo computer: nessun suono e nessuna parola vengono inviati altrove. Capisce 33 lingue. L'inglese è già incluso. L'italiano e le altre lingue si scaricano una sola volta, al primo utilizzo (682 MB per 29 lingue insieme), e poi funzionano senza connessione. Finché il download non è finito, e in qualsiasi altra lingua, il testo si muove alla tua velocità mentre parli.\n\nLO VEDI SOLO TU\nQuando condividi o registri lo schermo, il gobbo resta fuori dall'immagine. Vuoi mostrarlo? Basta un interruttore.\n\nAPRE IL TESTO CHE HAI GIÀ\nApri un file Word, PowerPoint, OpenDocument, RTF o di testo, oppure trascinalo sulla finestra. I file PowerPoint portano con sé le note del relatore, diapositiva per diapositiva.\n\nFATTO PER CHI PARLA IN CAMERA\n- Metti la finestra dove vuoi, della misura che vuoi, e scegli quanto è trasparente.\n- Lascia passare i clic all'app che sta dietro.\n- Comandalo da qualsiasi app con le scorciatoie da tastiera o con un telecomando per presentazioni.\n- Imposta la velocità in parole al minuto e vedi quanto dura il tuo testo.\n- Rifletti il testo per un gobbo con vetro.\n- Manda il testo al registratore YapCam nel browser e filmati con la webcam.\n\nGRATIS E SENZA ACCOUNT\nLo scorrimento a velocità costante è gratis, tutte le volte che vuoi. Segui voce è gratis tre volte a settimana, per mezz'ora ogni volta. YapCam Web Pro lo rende illimitato, in questa app e su yapcam.cc.\n\nYapCam è anche un'app fotocamera per iPhone e iPad.",
+   "news": "Novità della versione 2.1\n- L'app è ora in italiano.\n- Segui voce capisce 33 lingue, italiano compreso, sempre sul tuo computer.\n- Riconosce in che lingua è scritto il tuo testo.",
+   "features": [
+    "Resta sopra tutte le finestre, sotto la webcam",
+    "Segue la tua voce, con il riconoscimento vocale sul tuo PC",
+    "Invisibile agli altri quando condividi lo schermo",
+    "Apre file Word, PowerPoint, OpenDocument, RTF e di testo",
+    "Scorciatoie da tastiera che funzionano da qualsiasi app",
+    "I clic possono passare all'app che sta dietro",
+    "Velocità in parole al minuto, dimensione del testo, sfondo e specchio",
+    "Nessun account necessario"
+   ],
+   "keywords": [
+    "teleprompter italiano",
+    "gobbo elettronico",
+    "gobbo digitale",
+    "teleprompter voce",
+    "teleprompter webcam",
+    "prompter",
+    "note del relatore"
+   ],
+   "captions": [
+    "Il tuo testo, proprio sotto la webcam",
+    "Segue la tua voce, sul tuo PC",
+    "Lo vedi solo tu quando condividi lo schermo",
+    "Apre file Word e PowerPoint",
+    "Regolalo come leggi tu"
+   ]
+  },
+  "pt-br": {
+   "short": "Um teleprompter que fica acima de todas as janelas e segue a sua voz, no seu próprio PC.",
+   "description": "O YapCam Teleprompter mantém o seu roteiro acima de todas as outras janelas, logo abaixo da webcam, e o faz andar enquanto você fala. Use em uma chamada no Zoom ou no Teams, em um webinar, em uma gravação de tela ou em um vídeo, sem tirar os olhos das pessoas com quem está falando.\n\nSEGUE A SUA VOZ, NO SEU PRÓPRIO PC\nClique em Seguir voz e comece a ler. O texto anda enquanto você fala, espera quando você faz uma pausa e encontra você de novo quando pula uma linha ou fala com as suas próprias palavras. O reconhecimento de voz funciona no seu computador: nenhum som e nenhuma palavra são enviados. Entende 33 idiomas. O inglês já vem incluído. O português e os outros são baixados uma única vez, no primeiro uso (682 MB para 29 idiomas juntos), e depois funcionam sem conexão. Até o download terminar, e em qualquer outro idioma, o roteiro anda na sua velocidade enquanto você fala.\n\nSÓ VOCÊ VÊ\nQuando você compartilha ou grava a tela, o teleprompter fica fora da imagem. Quer mostrar? Basta um botão.\n\nABRE O ROTEIRO QUE VOCÊ JÁ TEM\nAbra um arquivo do Word, PowerPoint, OpenDocument, RTF ou de texto, ou arraste-o para a janela. Os arquivos do PowerPoint trazem as anotações do apresentador, slide por slide.\n\nFEITO PARA QUEM FALA PARA A CÂMERA\n- Coloque a janela onde quiser, no tamanho que quiser, e escolha a transparência.\n- Deixe os cliques passarem para o app que está atrás.\n- Controle de qualquer app com atalhos de teclado ou com um passador de slides.\n- Defina a velocidade em palavras por minuto e veja quanto tempo dura o seu roteiro.\n- Espelhe o texto para um teleprompter com vidro.\n- Envie o roteiro para o gravador do YapCam no navegador e grave-se com a webcam.\n\nGRÁTIS E SEM CONTA\nRolar em velocidade constante é grátis, quantas vezes você quiser. Seguir voz é grátis três vezes por semana, por meia hora de cada vez. O YapCam Web Pro deixa isso ilimitado, neste app e no yapcam.cc.\n\nO YapCam também é um app de câmera para iPhone e iPad.",
+   "news": "Novidades da versão 2.1\n- O app agora está em português.\n- Seguir voz entende 33 idiomas, incluindo português, sempre no seu computador.\n- Reconhece em que idioma o seu roteiro está escrito.",
+   "features": [
+    "Fica acima de todas as janelas, abaixo da webcam",
+    "Segue a sua voz, com reconhecimento de voz no seu próprio PC",
+    "Os outros não veem quando você compartilha a tela",
+    "Abre arquivos do Word, PowerPoint, OpenDocument, RTF e texto",
+    "Atalhos de teclado que funcionam em qualquer app",
+    "Os cliques podem passar para o app que está atrás",
+    "Velocidade em palavras por minuto, tamanho do texto, fundo e espelho",
+    "Não precisa de conta"
+   ],
+   "keywords": [
+    "teleprompter grátis",
+    "teleprompter português",
+    "teleprompter por voz",
+    "teleprompter webcam",
+    "teleprompter para PC",
+    "leitor de roteiro",
+    "anotações do apresentador"
+   ],
+   "captions": [
+    "Seu roteiro logo abaixo da webcam",
+    "Segue a sua voz, no seu próprio PC",
+    "Só você vê quando compartilha a tela",
+    "Abre arquivos do Word e do PowerPoint",
+    "Ajuste do jeito que você lê"
+   ]
+  },
+  "nl-nl": {
+   "short": "Een autocue die boven elk venster zweeft en je stem volgt, op je eigen pc.",
+   "description": "YapCam Teleprompter laat je script boven alle andere vensters zweven, vlak onder je webcam, en laat het meelopen terwijl je praat. Gebruik hem in een Zoom- of Teams-gesprek, een webinar, een schermopname of een video, en blijf de mensen aankijken met wie je praat.\n\nHIJ VOLGT JE STEM, OP JE EIGEN PC\nKlik op Stem volgen en begin met lezen. De tekst loopt mee terwijl je praat, wacht als je even stopt en vindt je terug als je een regel overslaat of het in je eigen woorden zegt. De spraakherkenning werkt op je eigen computer: er wordt geen geluid en geen woord verstuurd. Hij verstaat 33 talen. Engels zit erin. Nederlands en de andere talen worden één keer opgehaald, bij het eerste gebruik (682 MB voor 29 talen samen), en werken daarna zonder verbinding. Tot het zover is, en in elke andere taal, loopt het script op jouw snelheid zolang je praat.\n\nALLEEN JIJ ZIET HEM\nDeel of neem je je scherm op, dan blijft de autocue buiten beeld. Wil je hem wel laten zien? Daar is één schakelaar voor.\n\nOPENT HET SCRIPT DAT JE AL HEBT\nOpen een Word-, PowerPoint-, OpenDocument-, RTF- of tekstbestand, of sleep het naar het venster. PowerPoint-bestanden nemen hun sprekersnotities mee, dia voor dia.\n\nGEMAAKT OM TEGEN EEN CAMERA TE PRATEN\n- Zet het venster waar je wilt, in elk formaat, en kies hoe doorzichtig het is.\n- Laat klikken doorgaan naar de app erachter.\n- Bedien hem vanuit elke app met sneltoetsen of met een presenter.\n- Stel de snelheid in woorden per minuut in en zie hoe lang je script duurt.\n- Spiegel de tekst voor een autocue met glas.\n- Stuur je script naar de YapCam-recorder in je browser en film jezelf met je webcam.\n\nGRATIS EN ZONDER ACCOUNT\nScrollen op een vaste snelheid is gratis, zo vaak als je wilt. Stem volgen is drie keer per week gratis, telkens een half uur. Met YapCam Web Pro is het onbeperkt, in deze app en op yapcam.cc.\n\nYapCam is er ook als camera-app voor iPhone en iPad.",
+   "news": "Nieuw in 2.1\n- De app is er nu in het Nederlands.\n- Stem volgen verstaat 33 talen, ook Nederlands, nog altijd op je eigen computer.\n- De app herkent in welke taal je script is geschreven.",
+   "features": [
+    "Zweeft boven alle vensters, onder je webcam",
+    "Volgt je stem, met spraakherkenning op je eigen pc",
+    "Onzichtbaar voor anderen als je je scherm deelt",
+    "Opent Word-, PowerPoint-, OpenDocument-, RTF- en tekstbestanden",
+    "Sneltoetsen die vanuit elke app werken",
+    "Klikken kunnen doorgaan naar de app erachter",
+    "Snelheid in woorden per minuut, tekstgrootte, achtergrond en spiegelen",
+    "Geen account nodig"
+   ],
+   "keywords": [
+    "teleprompter",
+    "teleprompter Nederlands",
+    "teleprompter gratis",
+    "teleprompter webcam",
+    "teleprompter stem",
+    "voorleesapp video",
+    "sprekersnotities"
+   ],
+   "captions": [
+    "Je script zweeft vlak onder je webcam",
+    "Het volgt je stem, op je eigen pc",
+    "Alleen jij ziet het als je je scherm deelt",
+    "Opent Word- en PowerPoint-bestanden",
+    "Stel het in zoals jij leest"
+   ]
+  },
+  "sv-se": {
+   "short": "En teleprompter som ligger ovanpå alla fönster och följer din röst, på din egen dator.",
+   "description": "YapCam Teleprompter håller ditt manus ovanpå alla andra fönster, precis under webbkameran, och flyttar det medan du talar. Använd den i ett Zoom- eller Teams-samtal, ett webbinarium, en skärminspelning eller en video, och håll blicken på dem du talar med.\n\nDEN FÖLJER DIN RÖST, PÅ DIN EGEN DATOR\nKlicka på Följ rösten och börja läsa. Texten rör sig medan du talar, väntar när du gör en paus och hittar dig igen när du hoppar över en rad eller säger den med egna ord. Taligenkänningen körs på din dator: inget ljud och inga ord skickas någonstans. Den förstår 33 språk. Engelska är inbyggt. Svenska och de andra språken hämtas en enda gång, första gången du använder dem (682 MB för 29 språk tillsammans), och fungerar sedan utan anslutning. Tills hämtningen är klar, och på alla andra språk, går manuset i din hastighet medan du talar.\n\nBARA DU SER DEN\nNär du delar eller spelar in skärmen syns prompten inte i bilden. Vill du visa den? Det räcker med ett reglage.\n\nÖPPNAR MANUSET DU REDAN HAR\nÖppna en Word-, PowerPoint-, OpenDocument-, RTF- eller textfil, eller släpp den på fönstret. PowerPoint-filer tar med sina talaranteckningar, bild för bild.\n\nGJORD FÖR DIG SOM TALAR TILL EN KAMERA\n- Lägg fönstret var du vill, i valfri storlek, och välj hur genomskinligt det är.\n- Låt klick gå igenom till appen bakom.\n- Styr den från alla appar med kortkommandon eller med en presentationsfjärr.\n- Ställ in hastigheten i ord per minut och se hur lång tid manuset tar.\n- Spegelvänd texten för en teleprompter med glas.\n- Skicka manuset till YapCams inspelare i webbläsaren och filma dig med webbkameran.\n\nGRATIS OCH UTAN KONTO\nAtt rulla i jämn hastighet är gratis, så ofta du vill. Följ rösten är gratis tre gånger i veckan, en halvtimme åt gången. YapCam Web Pro gör det obegränsat, i den här appen och på yapcam.cc.\n\nYapCam finns också som kameraapp för iPhone och iPad.",
+   "news": "Nytt i 2.1\n- Appen finns nu på svenska.\n- Följ rösten förstår 33 språk, även svenska, fortfarande på din egen dator.\n- Appen känner igen vilket språk manuset är skrivet på.",
+   "features": [
+    "Ligger ovanpå alla fönster, under webbkameran",
+    "Följer din röst, med taligenkänning på din egen dator",
+    "Syns inte för andra när du delar skärmen",
+    "Öppnar Word-, PowerPoint-, OpenDocument-, RTF- och textfiler",
+    "Kortkommandon som fungerar från alla appar",
+    "Klick kan gå igenom till appen bakom",
+    "Hastighet i ord per minut, textstorlek, bakgrund och spegelvändning",
+    "Inget konto behövs"
+   ],
+   "keywords": [
+    "teleprompter",
+    "teleprompter svenska",
+    "teleprompter gratis",
+    "teleprompter webbkamera",
+    "textprompter",
+    "manus video",
+    "talaranteckningar"
+   ],
+   "captions": [
+    "Ditt manus precis under webbkameran",
+    "Det följer din röst, på din egen dator",
+    "Bara du ser det när du delar skärmen",
+    "Öppnar Word- och PowerPoint-filer",
+    "Ställ in det så som du läser"
+   ]
+  },
+  "da-dk": {
+   "short": "En teleprompter, der ligger oven på alle vinduer og følger din stemme, på din egen pc.",
+   "description": "YapCam Teleprompter holder dit manuskript oven på alle andre vinduer, lige under dit webcam, og flytter det, mens du taler. Brug den i et Zoom- eller Teams-opkald, et webinar, en skærmoptagelse eller en video, og hold blikket på dem, du taler med.\n\nDEN FØLGER DIN STEMME, PÅ DIN EGEN PC\nKlik på Følg stemmen, og begynd at læse. Teksten flytter sig, mens du taler, venter, når du holder en pause, og finder dig igen, når du springer en linje over eller siger den med dine egne ord. Talegenkendelsen kører på din computer: ingen lyd og ingen ord sendes nogen steder hen. Den forstår 33 sprog. Engelsk er indbygget. Dansk og de andre sprog hentes én gang, første gang du bruger dem (682 MB for 29 sprog tilsammen), og virker derefter uden forbindelse. Indtil det er hentet, og på alle andre sprog, følger manuskriptet din hastighed, mens du taler.\n\nKUN DU SER DEN\nNår du deler eller optager din skærm, er prompteren ikke med i billedet. Vil du vise den? Det klarer én kontakt.\n\nÅBNER DET MANUSKRIPT, DU ALLEREDE HAR\nÅbn en Word-, PowerPoint-, OpenDocument-, RTF- eller tekstfil, eller slip den på vinduet. PowerPoint-filer tager deres talernoter med, slide for slide.\n\nLAVET TIL DIG, DER TALER TIL ET KAMERA\n- Placer vinduet, hvor du vil, i enhver størrelse, og vælg, hvor gennemsigtigt det er.\n- Lad klik gå igennem til appen bagved.\n- Styr den fra enhver app med tastaturgenveje eller med en presenter.\n- Indstil hastigheden i ord pr. minut, og se, hvor lang tid dit manuskript tager.\n- Spejlvend teksten til en teleprompter med glas.\n- Send manuskriptet til YapCams optager i browseren, og film dig selv med dit webcam.\n\nGRATIS OG UDEN KONTO\nAt rulle med fast hastighed er gratis, så ofte du vil. Følg stemmen er gratis tre gange om ugen, en halv time ad gangen. YapCam Web Pro gør det ubegrænset, i denne app og på yapcam.cc.\n\nYapCam er også en kamera-app til iPhone og iPad.",
+   "news": "Nyt i 2.1\n- Appen er nu på dansk.\n- Følg stemmen forstår 33 sprog, også dansk, stadig på din egen computer.\n- Appen genkender, hvilket sprog dit manuskript er skrevet på.",
+   "features": [
+    "Ligger oven på alle vinduer, under dit webcam",
+    "Følger din stemme, med talegenkendelse på din egen pc",
+    "Usynlig for andre, når du deler din skærm",
+    "Åbner Word-, PowerPoint-, OpenDocument-, RTF- og tekstfiler",
+    "Tastaturgenveje, der virker fra enhver app",
+    "Klik kan gå igennem til appen bagved",
+    "Hastighed i ord pr. minut, tekststørrelse, baggrund og spejlvending",
+    "Ingen konto nødvendig"
+   ],
+   "keywords": [
+    "teleprompter",
+    "teleprompter dansk",
+    "teleprompter gratis",
+    "teleprompter webcam",
+    "tekstprompter",
+    "manuskript video",
+    "talernoter"
+   ],
+   "captions": [
+    "Dit manuskript lige under dit webcam",
+    "Det følger din stemme, på din egen pc",
+    "Kun du ser det, når du deler skærmen",
+    "Åbner Word- og PowerPoint-filer",
+    "Indstil det, som du læser"
+   ]
+  },
+  "nb-no": {
+   "short": "En teleprompter som ligger over alle vinduer og følger stemmen din, på din egen PC.",
+   "description": "YapCam Teleprompter holder manuset ditt over alle andre vinduer, rett under webkameraet, og flytter det mens du snakker. Bruk den i en Zoom- eller Teams-samtale, et webinar, et skjermopptak eller en video, og hold blikket på dem du snakker med.\n\nDEN FØLGER STEMMEN DIN, PÅ DIN EGEN PC\nKlikk på Følg stemmen og begynn å lese. Teksten flytter seg mens du snakker, venter når du tar en pause, og finner deg igjen når du hopper over en linje eller sier den med egne ord. Talegjenkjenningen kjører på datamaskinen din: ingen lyd og ingen ord sendes noe sted. Den forstår 33 språk. Engelsk er innebygd. Norsk og de andre språkene hentes én gang, første gang du bruker dem (682 MB for 29 språk til sammen), og virker deretter uten tilkobling. Til det er hentet, og på alle andre språk, går manuset i din hastighet mens du snakker.\n\nBARE DU SER DEN\nNår du deler eller tar opp skjermen, er prompteren ikke med i bildet. Vil du vise den? Det holder med én bryter.\n\nÅPNER MANUSET DU ALLEREDE HAR\nÅpne en Word-, PowerPoint-, OpenDocument-, RTF- eller tekstfil, eller slipp den på vinduet. PowerPoint-filer tar med seg foredragsnotatene, lysbilde for lysbilde.\n\nLAGET FOR DEG SOM SNAKKER TIL ET KAMERA\n- Plasser vinduet der du vil, i hvilken som helst størrelse, og velg hvor gjennomsiktig det er.\n- La klikk gå gjennom til appen bak.\n- Styr den fra alle apper med hurtigtaster eller med en presentasjonsfjernkontroll.\n- Still inn hastigheten i ord per minutt og se hvor lang tid manuset tar.\n- Speilvend teksten for en teleprompter med glass.\n- Send manuset til YapCam-opptakeren i nettleseren og film deg selv med webkameraet.\n\nGRATIS OG UTEN KONTO\nÅ rulle med jevn hastighet er gratis, så ofte du vil. Følg stemmen er gratis tre ganger i uken, en halv time om gangen. YapCam Web Pro gjør det ubegrenset, i denne appen og på yapcam.cc.\n\nYapCam er også en kamera-app for iPhone og iPad.",
+   "news": "Nytt i 2.1\n- Appen er nå på norsk.\n- Følg stemmen forstår 33 språk, også norsk, fortsatt på din egen datamaskin.\n- Appen kjenner igjen hvilket språk manuset er skrevet på.",
+   "features": [
+    "Ligger over alle vinduer, under webkameraet",
+    "Følger stemmen din, med talegjenkjenning på din egen PC",
+    "Usynlig for andre når du deler skjermen",
+    "Åpner Word-, PowerPoint-, OpenDocument-, RTF- og tekstfiler",
+    "Hurtigtaster som virker fra alle apper",
+    "Klikk kan gå gjennom til appen bak",
+    "Hastighet i ord per minutt, tekststørrelse, bakgrunn og speilvending",
+    "Ingen konto nødvendig"
+   ],
+   "keywords": [
+    "teleprompter",
+    "teleprompter norsk",
+    "teleprompter gratis",
+    "teleprompter webkamera",
+    "tekstprompter",
+    "manus video",
+    "foredragsnotater"
+   ],
+   "captions": [
+    "Manuset ditt rett under webkameraet",
+    "Det følger stemmen din, på din egen PC",
+    "Bare du ser det når du deler skjermen",
+    "Åpner Word- og PowerPoint-filer",
+    "Still det inn slik du leser"
+   ]
+  },
+  "pl-pl": {
+   "short": "Prompter, który unosi się nad każdym oknem i podąża za Twoim głosem, na Twoim komputerze.",
+   "description": "YapCam Teleprompter trzyma Twój tekst nad wszystkimi innymi oknami, tuż pod kamerą internetową, i przesuwa go, gdy mówisz. Używaj go podczas rozmowy w Zoomie lub Teams, na webinarze, przy nagrywaniu ekranu albo filmu i patrz na osoby, do których mówisz.\n\nPODĄŻA ZA TWOIM GŁOSEM, NA TWOIM KOMPUTERZE\nKliknij Za głosem i zacznij czytać. Tekst przesuwa się, gdy mówisz, czeka, gdy robisz przerwę, i odnajduje Cię, gdy pominiesz linijkę albo powiesz ją własnymi słowami. Rozpoznawanie mowy działa na Twoim komputerze: żaden dźwięk ani słowo nie są nigdzie wysyłane. Rozumie 33 języki. Angielski jest wbudowany. Polski i pozostałe języki pobierają się tylko raz, przy pierwszym użyciu (682 MB dla 29 języków razem), a potem działają bez połączenia. Do końca pobierania, a także w każdym innym języku, tekst przesuwa się w Twoim tempie, gdy mówisz.\n\nWIDZISZ GO TYLKO TY\nGdy udostępniasz lub nagrywasz ekran, prompter nie pojawia się w obrazie. Chcesz go pokazać? Wystarczy jeden przełącznik.\n\nOTWIERA TEKST, KTÓRY JUŻ MASZ\nOtwórz plik Word, PowerPoint, OpenDocument, RTF lub tekstowy albo upuść go na okno. Z plików PowerPoint wczytują się też notatki prelegenta, slajd po slajdzie.\n\nSTWORZONY DO MÓWIENIA DO KAMERY\n- Ustaw okno w dowolnym miejscu i rozmiarze i wybierz jego przezroczystość.\n- Pozwól, by kliknięcia trafiały do aplikacji pod spodem.\n- Steruj nim z każdej aplikacji skrótami klawiszowymi lub pilotem do prezentacji.\n- Ustaw prędkość w słowach na minutę i sprawdź, ile potrwa Twój tekst.\n- Odbij tekst lustrzanie do promptera z szybą.\n- Wyślij tekst do rejestratora YapCam w przeglądarce i nagraj się kamerą internetową.\n\nZA DARMO I BEZ KONTA\nPrzewijanie ze stałą prędkością jest darmowe, tak często, jak chcesz. Podążanie za głosem jest darmowe trzy razy w tygodniu, za każdym razem przez pół godziny. YapCam Web Pro znosi ten limit, w tej aplikacji i na yapcam.cc.\n\nYapCam to także aplikacja aparatu na iPhone'a i iPada.",
+   "news": "Nowości w wersji 2.1\n- Aplikacja jest teraz po polsku.\n- Podążanie za głosem rozumie 33 języki, w tym polski, nadal na Twoim komputerze.\n- Aplikacja rozpoznaje, w jakim języku napisany jest Twój tekst.",
+   "features": [
+    "Unosi się nad wszystkimi oknami, pod kamerą",
+    "Podąża za Twoim głosem, z rozpoznawaniem mowy na Twoim komputerze",
+    "Niewidoczny dla innych, gdy udostępniasz ekran",
+    "Otwiera pliki Word, PowerPoint, OpenDocument, RTF i tekstowe",
+    "Skróty klawiszowe działające z każdej aplikacji",
+    "Kliknięcia mogą trafiać do aplikacji pod spodem",
+    "Prędkość w słowach na minutę, rozmiar tekstu, tło i odbicie lustrzane",
+    "Bez zakładania konta"
+   ],
+   "keywords": [
+    "prompter",
+    "teleprompter",
+    "teleprompter po polsku",
+    "prompter głosowy",
+    "prompter do kamery",
+    "sufler",
+    "notatki prelegenta"
+   ],
+   "captions": [
+    "Twój tekst tuż pod kamerą internetową",
+    "Podąża za Twoim głosem, na Twoim komputerze",
+    "Widzisz go tylko Ty, gdy udostępniasz ekran",
+    "Otwiera pliki Word i PowerPoint",
+    "Ustaw go tak, jak czytasz"
+   ]
+  },
+  "tr-tr": {
+   "short": "Her pencerenin üstünde duran ve sesini takip eden bir teleprompter, kendi bilgisayarında.",
+   "description": "YapCam Teleprompter metnini tüm pencerelerin üstünde, web kameranın hemen altında tutar ve sen konuştukça ilerletir. Zoom veya Teams görüşmesinde, web seminerinde, ekran kaydında ya da videoda kullan ve gözünü konuştuğun kişilerden ayırma.\n\nSESİNİ TAKİP EDER, KENDİ BİLGİSAYARINDA\nSesi takip et'e tıkla ve okumaya başla. Metin sen konuştukça ilerler, durduğunda bekler ve bir satırı atladığında ya da kendi sözcüklerinle söylediğinde seni yeniden bulur. Konuşma tanıma bilgisayarında çalışır: hiçbir ses ve hiçbir sözcük başka bir yere gönderilmez. 33 dili anlar. İngilizce hazır gelir. Türkçe ve diğer diller ilk kullanımda yalnızca bir kez indirilir (29 dil birlikte 682 MB) ve sonra bağlantı olmadan çalışır. İndirme bitene kadar ve diğer tüm dillerde metin, sen konuştukça senin hızında ilerler.\n\nYALNIZCA SEN GÖRÜRSÜN\nEkranını paylaştığında veya kaydettiğinde prompter görüntüye girmez. Göstermek mi istiyorsun? Tek bir anahtar yeter.\n\nELİNDEKİ METNİ AÇAR\nBir Word, PowerPoint, OpenDocument, RTF veya metin dosyası aç ya da pencereye bırak. PowerPoint dosyaları konuşmacı notlarını slayt slayt getirir.\n\nKAMERAYA KONUŞANLAR İÇİN\n- Pencereyi istediğin yere, istediğin boyutta koy ve saydamlığını seç.\n- Tıklamaların arkadaki uygulamaya geçmesine izin ver.\n- Klavye kısayollarıyla veya sunum kumandasıyla her uygulamadan yönet.\n- Hızı dakikadaki sözcük sayısıyla ayarla ve metninin ne kadar süreceğini gör.\n- Camlı prompter için metni aynala.\n- Metnini tarayıcıdaki YapCam kaydedicisine gönder ve kendini web kameranla çek.\n\nÜCRETSİZ VE HESAPSIZ\nSabit hızda kaydırma istediğin kadar ücretsizdir. Sesi takip et haftada üç kez, her seferinde yarım saat ücretsizdir. YapCam Web Pro bunu bu uygulamada ve yapcam.cc'de sınırsız yapar.\n\nYapCam, iPhone ve iPad için de bir kamera uygulamasıdır.",
+   "news": "2.1 sürümündeki yenilikler\n- Uygulama artık Türkçe.\n- Sesi takip et, Türkçe dahil 33 dili anlıyor, yine kendi bilgisayarında.\n- Uygulama metninin hangi dilde yazıldığını tanır.",
+   "features": [
+    "Tüm pencerelerin üstünde, web kameranın altında durur",
+    "Kendi bilgisayarındaki konuşma tanımayla sesini takip eder",
+    "Ekranını paylaştığında başkaları görmez",
+    "Word, PowerPoint, OpenDocument, RTF ve metin dosyalarını açar",
+    "Her uygulamadan çalışan klavye kısayolları",
+    "Tıklamalar arkadaki uygulamaya geçebilir",
+    "Dakikadaki sözcük hızı, metin boyutu, arka plan ve aynalama",
+    "Hesap gerekmez"
+   ],
+   "keywords": [
+    "prompter",
+    "teleprompter",
+    "Türkçe teleprompter",
+    "ücretsiz teleprompter",
+    "sesli prompter",
+    "web kamera prompter",
+    "konuşmacı notları"
+   ],
+   "captions": [
+    "Metnin web kameranın hemen altında",
+    "Sesini takip eder, kendi bilgisayarında",
+    "Ekranını paylaşırken yalnızca sen görürsün",
+    "Word ve PowerPoint dosyalarını açar",
+    "Okuduğun gibi ayarla"
+   ]
+  },
+  "ja-jp": {
+   "short": "すべてのウィンドウの上に浮かび、あなたの声に合わせて進むテレプロンプター。音声認識はパソコンの中だけで動きます。",
+   "description": "YapCam Teleprompterは、台本をほかのすべてのウィンドウの上、Webカメラのすぐ下に表示し、話すのに合わせて進めます。ZoomやTeamsの通話、ウェビナー、画面録画、動画撮影で、相手の目を見たまま話せます。\n\n声に合わせて進む。処理はパソコンの中だけ\n「声に合わせる」を押して読み始めてください。話すと文章が進み、間を取ると待ち、行を飛ばしたり自分の言葉で言い換えたりしても、また見つけてくれます。音声認識はこのパソコンの中で動くので、音声も言葉もどこにも送信されません。33の言語に対応しています。英語は最初から入っています。日本語とその他の言語は、初めて使うときに一度だけダウンロードします（29言語まとめて682 MB）。そのあとは接続なしで使えます。ダウンロードが終わるまでと、その他の言語では、話している間、設定した速さで台本が進みます。\n\n見えるのはあなただけ\n画面を共有したり録画したりしても、プロンプターは映りません。見せたいときは、スイッチひとつで切り替えられます。\n\n手元の台本をそのまま開ける\nWord、PowerPoint、OpenDocument、RTF、テキストのファイルを開くか、ウィンドウにドロップしてください。PowerPointのファイルは、発表者ノートもスライドごとに読み込みます。\n\nカメラに向かって話す人のために\n- ウィンドウは好きな場所、好きな大きさに。透明度も選べます。\n- クリックを後ろのアプリに通せます。\n- どのアプリからでも、ショートカットキーやプレゼン用リモコンで操作できます。\n- 速さを1分あたりの語数で決め、台本の長さを確認できます。\n- ハーフミラー式プロンプター用に文字を左右反転できます。\n- 台本をブラウザのYapCamレコーダーに送り、Webカメラで自分を撮影できます。\n\n無料、アカウント不要\n一定の速さでのスクロールは、何度でも無料です。「声に合わせる」は週に3回、1回30分まで無料です。YapCam Web Proなら、このアプリでもyapcam.ccでも無制限で使えます。\n\nYapCamには、iPhoneとiPad用のカメラアプリもあります。",
+   "news": "バージョン2.1の新機能\n- アプリが日本語になりました。\n- 「声に合わせる」が日本語を含む33の言語に対応しました。処理は引き続きこのパソコンの中だけで行われます。\n- 台本がどの言語で書かれているかを自動で判別します。",
+   "features": [
+    "すべてのウィンドウの上、Webカメラのすぐ下に表示",
+    "パソコン内の音声認識で、声に合わせて進む",
+    "画面共有中、ほかの人には見えない",
+    "Word、PowerPoint、OpenDocument、RTF、テキストに対応",
+    "どのアプリからでも使えるショートカットキー",
+    "クリックを後ろのアプリに通せる",
+    "速さ、文字の大きさ、背景、左右反転を調整",
+    "アカウント不要"
+   ],
+   "keywords": [
+    "テレプロンプター",
+    "プロンプター",
+    "カンペ",
+    "台本 読み上げ",
+    "原稿 表示",
+    "音声認識 プロンプター",
+    "発表者ノート"
+   ],
+   "captions": [
+    "台本をWebカメラのすぐ下に表示",
+    "声に合わせて進む。処理はパソコンの中だけ",
+    "画面共有中も、見えるのはあなただけ",
+    "WordやPowerPointのファイルを開ける",
+    "読みやすいように調整できる"
+   ]
+  },
+  "ko-kr": {
+   "short": "모든 창 위에 떠서 내 목소리를 따라가는 텔레프롬프터. 음성 인식은 내 PC에서만 작동합니다.",
+   "description": "YapCam Teleprompter는 대본을 다른 모든 창 위, 웹캠 바로 아래에 띄우고 말하는 대로 움직입니다. Zoom이나 Teams 통화, 웨비나, 화면 녹화, 영상 촬영에서 상대방의 눈을 보며 이야기하세요.\n\n내 PC에서 목소리를 따라갑니다\n목소리 따라가기를 누르고 읽기 시작하세요. 말하면 글이 움직이고, 멈추면 기다리며, 한 줄을 건너뛰거나 다른 말로 바꿔 말해도 다시 찾아냅니다. 음성 인식은 이 컴퓨터에서 작동하므로 소리도 말도 어디로도 전송되지 않습니다. 33개 언어를 알아듣습니다. 영어는 기본으로 들어 있습니다. 한국어와 다른 언어는 처음 사용할 때 한 번만 내려받으며(29개 언어 합계 682 MB), 그다음에는 연결 없이 작동합니다. 내려받기가 끝날 때까지, 그리고 그 밖의 언어에서는 말하는 동안 정해진 속도로 대본이 움직입니다.\n\n나에게만 보입니다\n화면을 공유하거나 녹화해도 프롬프터는 화면에 나타나지 않습니다. 보여 주고 싶다면 스위치 하나만 바꾸세요.\n\n가지고 있는 대본을 그대로 엽니다\nWord, PowerPoint, OpenDocument, RTF, 텍스트 파일을 열거나 창에 끌어다 놓으세요. PowerPoint 파일은 슬라이드 노트도 슬라이드별로 가져옵니다.\n\n카메라 앞에서 말하는 사람을 위해\n- 창을 원하는 곳에 원하는 크기로 두고 투명도를 고르세요.\n- 클릭이 뒤에 있는 앱으로 통과하게 할 수 있습니다.\n- 단축키나 프레젠테이션 리모컨으로 어느 앱에서나 조작하세요.\n- 분당 단어 수로 속도를 정하고 대본의 길이를 확인하세요.\n- 유리 프롬프터용으로 글자를 좌우 반전할 수 있습니다.\n- 대본을 브라우저의 YapCam 녹화기로 보내 웹캠으로 촬영하세요.\n\n무료, 계정 불필요\n일정한 속도로 스크롤하는 기능은 횟수 제한 없이 무료입니다. 목소리 따라가기는 일주일에 세 번, 한 번에 30분씩 무료입니다. YapCam Web Pro를 쓰면 이 앱과 yapcam.cc에서 제한이 없어집니다.\n\nYapCam은 iPhone과 iPad용 카메라 앱으로도 있습니다.",
+   "news": "2.1의 새로운 기능\n- 앱이 이제 한국어를 지원합니다.\n- 목소리 따라가기가 한국어를 포함한 33개 언어를 알아듣습니다. 여전히 이 컴퓨터에서만 처리됩니다.\n- 대본이 어떤 언어로 쓰였는지 알아봅니다.",
+   "features": [
+    "모든 창 위, 웹캠 바로 아래에 표시",
+    "내 PC의 음성 인식으로 목소리를 따라감",
+    "화면을 공유해도 다른 사람에게는 보이지 않음",
+    "Word, PowerPoint, OpenDocument, RTF, 텍스트 파일 열기",
+    "어느 앱에서나 작동하는 단축키",
+    "클릭이 뒤에 있는 앱으로 통과",
+    "속도, 글자 크기, 배경, 좌우 반전 조절",
+    "계정 불필요"
+   ],
+   "keywords": [
+    "텔레프롬프터",
+    "프롬프터",
+    "한국어 프롬프터",
+    "대본 읽기",
+    "음성 인식 프롬프터",
+    "웹캠 프롬프터",
+    "발표 대본"
+   ],
+   "captions": [
+    "대본을 웹캠 바로 아래에",
+    "내 PC에서 목소리를 따라갑니다",
+    "화면을 공유해도 나에게만 보입니다",
+    "Word와 PowerPoint 파일을 엽니다",
+    "읽는 방식에 맞게 설정하세요"
+   ]
+  },
+  "zh-hant": {
+   "short": "浮在所有視窗之上、會跟隨你聲音的提詞機，語音辨識只在你的電腦上進行。",
+   "description": "YapCam Teleprompter 讓講稿浮在所有視窗之上，就在網路攝影機正下方，並隨著你說話移動。無論是 Zoom 或 Teams 通話、網路研討會、螢幕錄影還是拍影片，你都能一直看著對方說話。\n\n在你自己的電腦上，跟隨你的聲音\n按「跟隨聲音」，開始朗讀。你說話時文字會移動，你停頓時它會等你；就算跳過一行，或用自己的話說，它也會再次找到你。語音辨識在你的電腦上進行，不會把任何聲音或文字傳送出去。支援 33 種語言。英語已內建。中文和其他語言只在第一次使用時下載一次（29 種語言合計 682 MB），之後不需連線也能使用。下載完成之前，以及在其他語言中，講稿會在你說話時以設定的速度移動。\n\n只有你看得到\n分享或錄製螢幕時，提詞機不會出現在畫面中。想讓別人看到？只要切換一個開關。\n\n直接開啟你現有的講稿\n開啟 Word、PowerPoint、OpenDocument、RTF 或文字檔，或把檔案拖放到視窗上。PowerPoint 檔案會逐張帶入簡報者備忘稿。\n\n為面對鏡頭說話的人打造\n- 視窗可放在任何位置、調成任何大小，並選擇透明度。\n- 讓點擊穿透到後面的 App。\n- 用鍵盤快速鍵或簡報遙控器，在任何 App 中操作。\n- 以每分鐘字詞數設定速度，並查看講稿需要多長時間。\n- 將文字左右反轉，適用於玻璃提詞機。\n- 把講稿傳到瀏覽器中的 YapCam 錄影工具，用網路攝影機拍攝自己。\n\n免費，不需要帳號\n以固定速度捲動完全免費，不限次數。「跟隨聲音」每週可免費使用三次，每次半小時。YapCam Web Pro 讓你在這個 App 和 yapcam.cc 上不限次數使用。\n\nYapCam 也有 iPhone 和 iPad 的相機 App。",
+   "news": "2.1 版新功能\n- App 現在支援繁體中文。\n- 「跟隨聲音」支援包括中文在內的 33 種語言，仍然只在你的電腦上進行。\n- 自動辨識講稿使用的語言。",
+   "features": [
+    "浮在所有視窗之上，就在網路攝影機下方",
+    "以電腦上的語音辨識跟隨你的聲音",
+    "分享螢幕時，其他人看不到",
+    "可開啟 Word、PowerPoint、OpenDocument、RTF 和文字檔",
+    "在任何 App 都能使用的鍵盤快速鍵",
+    "點擊可穿透到後面的 App",
+    "可調整速度、文字大小、背景和左右反轉",
+    "不需要帳號"
+   ],
+   "keywords": [
+    "提詞機",
+    "提詞器",
+    "讀稿機",
+    "語音提詞機",
+    "講稿",
+    "網路攝影機 提詞",
+    "簡報備忘稿"
+   ],
+   "captions": [
+    "講稿就在網路攝影機正下方",
+    "在你自己的電腦上，跟隨你的聲音",
+    "分享螢幕時，只有你看得到",
+    "可開啟 Word 和 PowerPoint 檔案",
+    "依照你的閱讀方式調整"
+   ]
   }
+ }
 }

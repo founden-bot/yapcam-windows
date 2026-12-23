@@ -5,7 +5,7 @@ html, body { background: transparent; }
 /* While someone reads and the pointer is elsewhere, only the words are there. */
 #panel.reading:not(:hover) #bar:not(:has(:focus-visible)) { opacity: 0; }
 #panel.reading:not(:hover) { border-color: transparent; }
-#status { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 6px; font-size: 12.5px; color: var(--soft); }
+#status { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0 6px; font-size: 12px; line-height: 1.3; color: var(--soft); }
 .space { flex: 1; }
 #speed { display: inline-flex; align-items: center; flex: none; }
 #wpm { min-width: 62px; text-align: center; font-size: 12.5px; color: var(--soft); font-variant-numeric: tabular-nums; }

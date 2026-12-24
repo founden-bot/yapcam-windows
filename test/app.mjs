@@ -407,7 +407,9 @@ async function storePart() {
     "the Store module",
     40_000,
   );
-  check("without a Store every question is answered with Windows' own code", ["products", "owned", "buy"].every((one) => /^0x[0-9A-F]{8}$/.test(alone[one])) && alone.without?.includes("native handle"), alone);
+  // What Windows says to a copy the Store does not know: no products (its code for that), nothing owned, nothing bought.
+  const code = /^0x[0-9A-F]{8}$/;
+  check("Windows' own Store answers every question, and sells nothing to a copy it does not know", code.test(alone.products) && (alone.owned === "[]" || code.test(alone.owned)) && (alone.buy === '"closed"' || code.test(alone.buy)) && alone.without?.includes("native handle"), alone);
 
   await page.click("#voice");
   await until(() => page.isVisible("#offer"), 15_000);

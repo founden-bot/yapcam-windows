@@ -5,6 +5,7 @@ const http = require("node:http");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const MODELS = require("./models.json");
+const store = require("./store.js");
 const { keyOf, pick } = require("./words.js");
 
 const SITE = "https://yapcam.cc";
@@ -41,6 +42,7 @@ function load() {
     reads: Array.isArray(data.reads) ? data.reads : [],
     pass: typeof data.pass === "string" ? data.pass : crypto.randomBytes(32).toString("base64url"),
     pro: data.pro ?? { on: false, at: 0 },
+    store: { owned: false, at: 0, said: "", ...data.store },
     rating: { read: 0, asked: 0, at: 0, done: false, ...data.rating },
     current: data.current ?? null,
   };
@@ -307,7 +309,7 @@ async function fetchModel(model) {
   }
 }
 
-// ---- Free voice reads and Web Pro ----
+// ---- Free voice reads, and paying for more: in the Microsoft Store (Follow voice in this app) or on yapcam.cc ----
 
 function weekStart(now = new Date()) {
   const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -317,8 +319,12 @@ function weekStart(now = new Date()) {
 const readsLeft = () => Math.max(0, FREE_VOICE_READS - kept.reads.filter((at) => at >= weekStart()).length);
 /** One free read is half an hour of takes: stopping and starting again within it costs nothing. */
 const sameRead = () => kept.reads.some((at) => Date.now() - at < SAME_READ_MS);
-const isPro = () => kept.pro.on && Date.now() - kept.pro.at < KEEP_PRO_OFFLINE_MS;
-const access = () => ({ pro: isPro(), left: sameRead() ? Math.max(1, readsLeft()) : readsLeft(), free: FREE_VOICE_READS });
+const isPro = () => kept.store.owned || (kept.pro.on && Date.now() - kept.pro.at < KEEP_PRO_OFFLINE_MS);
+let offer = null; // { id, price }: what the Microsoft Store sells it for, while it does
+const access = () => ({ pro: isPro(), inStore: kept.store.owned, left: sameRead() ? Math.max(1, readsLeft()) : readsLeft(), free: FREE_VOICE_READS, price: offer?.price ?? null });
+const tellAccess = () => {
+  for (const window of [main, prompter]) window?.webContents.send("pro", access());
+};
 
 async function checkPro() {
   try {
@@ -328,11 +334,56 @@ async function checkPro() {
     const was = isPro();
     kept.pro = { on: answer.pro === true, at: Date.now() };
     save();
-    if (was !== isPro()) for (const window of [main, prompter]) window?.webContents.send("pro", access());
+    if (was !== isPro()) tellAccess();
   } catch {
     // Offline, or the site did not answer: what was known before holds for a while.
   }
   return access();
+}
+
+/** What was bought in the Store holds on every PC of the same Microsoft account, and ends when the money is given back. */
+async function checkStore() {
+  const window = main ?? prompter;
+  if (!window) return;
+  const before = JSON.stringify(access());
+  try {
+    const { owned, offer: now } = await store.look(window);
+    offer = now;
+    kept.store = { owned, at: Date.now(), said: owned ? "owned" : now ? "for sale" : "not for sale" };
+  } catch (error) {
+    // No Store, or no answer: what was known before holds, and the way to pay is yapcam.cc.
+    offer = null;
+    kept.store.said = error.message;
+  }
+  save();
+  if (JSON.stringify(access()) !== before) tellAccess();
+}
+
+let buying = null;
+/** The Store's window opens over the main one, never over the prompter: that floats above everything, a payment too. */
+async function buyInStore() {
+  showMain();
+  if (!main.isVisible()) await new Promise((resolve) => main.once("show", resolve));
+  prompter?.setAlwaysOnTop(false);
+  let outcome;
+  try {
+    outcome = await store.buy(main, offer.id);
+  } catch (error) {
+    kept.store.said = error.message;
+    outcome = "server";
+  }
+  if (prompter) {
+    prompter.setAlwaysOnTop(true, "screen-saver");
+    prompter.focus();
+    main?.minimize();
+  }
+  if (outcome === "bought" || outcome === "owned") {
+    offer = null;
+    kept.store = { owned: true, at: Date.now(), said: outcome };
+  } else if (outcome !== "closed") offer = null; // The Store cannot take it now, so the way to pay is yapcam.cc.
+  save();
+  tellAccess();
+  return outcome;
 }
 
 /** After "See Web Pro" the purchase happens in the browser, so the app asks now and then until it is there. */
@@ -424,7 +475,7 @@ function handle() {
   ipcMain.on("open", (_event, url) => openOutside(url));
 
   ipcMain.handle("voice:begin", async () => {
-    if (!isPro() && access().left === 0) await checkPro();
+    if (!isPro() && access().left === 0) await Promise.all([checkPro(), checkStore()]);
     return access();
   });
   ipcMain.handle("voice:used", () => {
@@ -481,6 +532,8 @@ function handle() {
   });
   ipcMain.handle("pro:check", checkPro);
   ipcMain.on("pro:open", openPro);
+  // A second press while the Store's window is open belongs to the same purchase.
+  ipcMain.handle("store:buy", () => (offer ? (buying ??= buyInStore().finally(() => (buying = null))) : "server"));
 }
 
 const languages = () => Object.entries(MODELS.languages).map(([code, model]) => ({ code, model, ready: modelDir(code) !== null, size: MODELS.models[model].files.reduce((sum, file) => sum + file.size, 0) }));
@@ -502,6 +555,7 @@ else {
     handle();
     showMain();
     if (kept.pro.on || kept.pro.at > 0) void checkPro();
+    void checkStore();
   });
   app.on("window-all-closed", () => app.quit());
   app.on("before-quit", () => {

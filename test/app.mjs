@@ -1,5 +1,5 @@
 // The packaged app on a real Windows desktop: real windows, real shortcuts and clicks, a real voice through the
-// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice, language, limits, rating or pictures-1 to 5; writes
+// microphone, real pictures of the screen. `node test/app.mjs <part>` with part window, shared, voice, language, limits, store, rating or pictures-1 to 5; writes
 // results/<part>.json and pictures, and ends with 1 when a check fails or the part takes longer than it may.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -388,6 +388,94 @@ async function limitsPart() {
   await app.close();
 }
 
+/** Buying in the Microsoft Store: the module as it is in a copy without a Store, then the whole way with a Store of our own. */
+async function storePart() {
+  await begin({ scripts: [GETTYSBURG], reads: [31, 32, 33].map((minutes) => Date.now() - minutes * 60_000) });
+  const alone = await soon(
+    app.evaluate(async ({ BrowserWindow }) => {
+      const own = process.mainModule.require(`${process.resourcesPath}\\yapcam_store.node`);
+      const handle = BrowserWindow.getAllWindows()[0].getNativeWindowHandle();
+      const said = {};
+      for (const [name, ...more] of [["products"], ["owned"], ["buy", "9PP6R64C0QFC"]]) said[name] = await own[name](handle, ...more).then(JSON.stringify, (error) => error.message);
+      try {
+        own.products();
+      } catch (error) {
+        said.without = error.message;
+      }
+      return said;
+    }),
+    "the Store module",
+    40_000,
+  );
+  check("without a Store every question is answered with Windows' own code", ["products", "owned", "buy"].every((one) => /^0x[0-9A-F]{8}$/.test(alone[one])) && alone.without?.includes("native handle"), alone);
+
+  await page.click("#voice");
+  await until(() => page.isVisible("#offer"), 15_000);
+  check("and the app sends them to yapcam.cc, as before", (await page.textContent("#buy")) === "See Web Pro" && !(await now(page)).access.price, await page.textContent("#buy"));
+  await page.click("#later");
+
+  await app.evaluate(({ BrowserWindow }) => {
+    globalThis.shop = { owned: false, outcome: "closed", asked: [], windows: null };
+    process.mainModule.require("./store.js").use({
+      owned: async () => (shop.owned ? ["voice"] : []),
+      products: async () => [
+        { id: "9OTHER000000", token: "other", title: "Other", price: "$1.99", owned: false },
+        { id: "9VOICE000000", token: "voice", title: "Follow voice", price: "$9.99", owned: false },
+      ],
+      buy: async (_window, id) => {
+        shop.asked.push(id);
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        shop.windows = Object.fromEntries(BrowserWindow.getAllWindows().map((one) => [one.getTitle(), { shown: one.isVisible() && !one.isMinimized(), top: one.isAlwaysOnTop() }]));
+        if (shop.outcome === "refused") throw new Error("0x80070005");
+        return shop.outcome;
+      },
+    });
+  });
+  const offered = async () => {
+    await page.click("#voice");
+    return until(async () => (await page.isVisible("#offer")) && (await page.textContent("#buy")), 15_000);
+  };
+  const button = await offered();
+  check("offers it at the Store's own price", button === "Pay $9.99 once" && (await page.textContent("#offerBody")).startsWith("One payment, no subscription"), button);
+  await page.screenshot({ path: "results/store-offer.png", omitBackground: true });
+  check("and beside the scripts", (await main.textContent("#buy")) === "Pay $9.99 once" && (await main.textContent("#planText")).startsWith("Free voice reads left this week: 0."), await main.textContent("#planText"));
+
+  const settled = () => until(() => page.isEnabled("#buy"), 10_000);
+  await page.click("#buy");
+  await wait(200);
+  await settled();
+  const during = await app.evaluate(() => shop.windows);
+  check("the Store's window opens over the main one, with nothing above it", during["YapCam Teleprompter"]?.shown && during["YapCam Prompter"]?.top === false, during);
+  await wait(500);
+  const after = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((one) => [one.getTitle(), one.isAlwaysOnTop()]));
+  check("closing it changes nothing, and the prompter floats again", (await page.isVisible("#offer")) && (await page.textContent("#buy")) === "Pay $9.99 once" && after.some(([title, top]) => title === "YapCam Prompter" && top), after);
+
+  await app.evaluate(() => void (shop.outcome = "refused"));
+  await page.click("#buy");
+  await wait(200);
+  await settled();
+  check("a Store that refuses leads to yapcam.cc", (await page.textContent("#buy")) === "See Web Pro" && (await page.textContent("#offerBody")).includes("did not answer"), await page.textContent("#offerBody"));
+  await page.click("#later");
+
+  await app.evaluate(() => void (shop.outcome = "bought"));
+  await offered();
+  await page.click("#buy");
+  const paid = await until(async () => (await now(page)).access.pro && (await now(page)), 10_000);
+  check("paying opens it at once", paid && !(await page.isVisible("#offer")) && paid.status === "Paid: Follow voice as often as you like", paid);
+  await page.screenshot({ path: "results/store-paid.png", omitBackground: true });
+  check("each time for this add-on", (await app.evaluate(() => shop.asked.join())) === "9VOICE000000,9VOICE000000,9VOICE000000");
+  await page.click("#voice");
+  check("and the voice is followed", await until(async () => (await now(page)).mode === "voice", 20_000), await now(page));
+  await wait(500);
+  await app.close();
+
+  ({ app, main } = await start(profile, reading));
+  await wait(1200);
+  const keptStore = JSON.parse(fs.readFileSync(file, "utf8")).store;
+  check("it stays paid without a Store to ask", keptStore.owned === true && !(await main.isVisible("#plan")), keptStore);
+  await app.close();
+}
+
 /** Asks for a rating once two scripts were read out, in the main window and only there. */
 async function ratingPart() {
   const short = "One two three four five six seven eight nine ten. ".repeat(6).trim();
@@ -468,6 +556,6 @@ async function picturesPart() {
   }
 }
 
-await { window: windowPart, shared: sharedPart, voice: voicePart, language: languagePart, limits: limitsPart, rating: ratingPart, pictures: picturesPart }[what]();
+await { window: windowPart, shared: sharedPart, voice: voicePart, language: languagePart, limits: limitsPart, store: storePart, rating: ratingPart, pictures: picturesPart }[what]();
 check("no errors in the windows", errors.length === 0, errors);
 finish(false);

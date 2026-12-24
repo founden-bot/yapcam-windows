@@ -23,6 +23,11 @@ $window = $running | Where-Object MainWindowTitle | Select-Object -First 1
 & powershell -File test\win.ps1 shot results\installed.png
 Get-ChildItem "$env:LOCALAPPDATA\Packages\$($package.PackageFamilyName)\LocalCache\Roaming" -ErrorAction SilentlyContinue | ForEach-Object { "kept in: $($_.FullName)" }
 if (-not $window) { throw "the installed app shows no window" }
+# Installed as a package, the app does ask the Store; a copy not bought there gets Windows' own code for an answer.
+$kept = Get-ChildItem "$env:LOCALAPPDATA\Packages\$($package.PackageFamilyName)\LocalCache\Roaming" -Recurse -Filter yapcam.json -ErrorAction SilentlyContinue | Select-Object -First 1
+$said = if ($kept) { (Get-Content $kept.FullName -Raw | ConvertFrom-Json).store.said }
+"the Store said: $said"
+if (-not $said -or $said -eq "no Store") { throw "the installed app did not reach the Store's module" }
 $running | Stop-Process -Force
 Start-Sleep 2
 "INSTALLED OK"

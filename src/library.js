@@ -36,9 +36,15 @@ function drawCount() {
   $("count").textContent = words ? t("count", { n: words, time, wpm: prefs.wpm }) : "";
   $("read").disabled = $("record").disabled = !words;
 }
-function drawPlan() {
+function drawPlan(failed = false) {
   $("plan").hidden = access.pro;
-  $("planText").textContent = t(access.left > 1 ? "readsLeft" : access.left ? "readLeft" : "readsUsed", { n: access.left });
+  // Where the Microsoft Store sells Follow voice, that is the first way to pay; Web Pro, which has more, stays beside it.
+  const { left, price } = access;
+  $("planText").textContent = failed ? t("storeFailed") : price ? t("storeLeft", { n: left }) : t(left > 1 ? "readsLeft" : left ? "readLeft" : "readsUsed", { n: left });
+  $("buy").hidden = !price;
+  if (price) $("buy").textContent = t("storeBuy", { price });
+  $("buy").classList.toggle("primary", !left);
+  $("pro").classList.toggle("quiet", Boolean(price));
 }
 
 function show(script) {
@@ -143,6 +149,12 @@ $("yes").addEventListener("click", async () => {
 $("about").addEventListener("click", () => $("info").showModal());
 $("ok").addEventListener("click", () => $("info").close());
 $("pro").addEventListener("click", () => window.yapcam.openPro());
+$("buy").addEventListener("click", async () => {
+  $("buy").disabled = true;
+  const outcome = await window.yapcam.buyInStore();
+  $("buy").disabled = false;
+  if (outcome === "network" || outcome === "server") drawPlan(true);
+});
 const answerRating = (yes) => {
   $("rating").hidden = true;
   window.yapcam.answerRating(yes);

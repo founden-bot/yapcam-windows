@@ -1,7 +1,7 @@
 {
   "name": "yapcam-teleprompter",
   "productName": "YapCam Teleprompter",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "A floating teleprompter for Windows that follows your voice on your own computer.",
   "author": "O-mega Enterprise, Inc.",
   "homepage": "https://yapcam.cc",
@@ -11,6 +11,7 @@
   "scripts": {
     "lib": "esbuild renderer-lib.ts --bundle --format=iife --global-name=YapCamLib --target=chrome140 --outfile=src/lib.js",
     "model": "node scripts/model.mjs en",
+    "native": "node-gyp rebuild -C native",
     "pack": "node scripts/pack.mjs",
     "test": "node test/app.mjs"
   },
@@ -22,6 +23,7 @@
     "electron": "45.8.2",
     "esbuild": "0.28.0",
     "franc": "^6.2.0",
+    "node-gyp": "13.2.0",
     "opencc-js": "^1.4.2",
     "playwright-core": "1.66.1"
   }

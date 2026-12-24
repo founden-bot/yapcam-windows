@@ -6,7 +6,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const { version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const KEEP = ["/package.json", "/src", "/node_modules", "/LICENSE.txt", "/NOTICE.md", "/licenses"];
-const DEV = ["electron", "playwright-core", "esbuild", "franc", "opencc-js", "@electron", ".bin"];
+const DEV = ["electron", "node-gyp", "playwright-core", "esbuild", "franc", "opencc-js", "@electron", ".bin"];
 
 const [app] = await packager({
   dir: root,
@@ -17,7 +17,7 @@ const [app] = await packager({
   overwrite: true,
   icon: path.join(root, "msix", "icon.ico"),
   asar: { unpackDir: "node_modules/sherpa-onnx-win-x64" },
-  extraResource: path.join(root, "models"),
+  extraResource: [path.join(root, "models"), path.join(root, "native", "build", "Release", "yapcam_store.node")],
   appCopyright: "O-mega Enterprise, Inc.",
   win32metadata: { CompanyName: "O-mega Enterprise, Inc.", FileDescription: "YapCam Teleprompter", ProductName: "YapCam Teleprompter" },
   ignore: (file) => {

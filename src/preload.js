@@ -26,6 +26,7 @@ contextBridge.exposeInMainWorld("yapcam", {
   answerRating: tell("rating:answer"),
   checkPro: ask("pro:check"),
   openPro: tell("pro:open"),
+  buyInStore: ask("store:buy"),
   onCommand: hear("command"),
   onScript: hear("script"),
   onPrefs: hear("prefs"),

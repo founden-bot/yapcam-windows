@@ -22,6 +22,7 @@ jobs:
           path: models/en
           key: models-en-${{ hashFiles('src/models.json') }}
       - run: npm install --no-audit --no-fund
+      - run: npm run native
       - run: npm run model
       - run: npm run pack
       - run: powershell -File scripts/msix.ps1
@@ -55,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [window, shared, voice, language, limits, rating, pictures-1, pictures-2, pictures-3, pictures-4, pictures-5, installed]
+        part: [window, shared, voice, language, limits, store, rating, pictures-1, pictures-2, pictures-3, pictures-4, pictures-5, installed]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

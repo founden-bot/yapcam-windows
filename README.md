@@ -17,5 +17,6 @@ Get it from the [Microsoft Store](https://apps.microsoft.com/detail/9PP6R64C0QFC
 | `src/prompter.*` | The floating prompter |
 | `src/library.*` | The window with your scripts |
 | `src/speech.js` | Speech recognition, in a process of its own |
+| `src/store.js`, `native/store.cc` | Buying in the Microsoft Store's own window, and what was bought there |
 | `src/lib.js` | The matching of voice and script, and the file reader, packed from yapcam.cc's own code |
 | `test/` | The checks that run on a real Windows desktop at every change |

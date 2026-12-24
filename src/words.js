@@ -2,6 +2,9 @@
 (() => {
   const WORDS = {
     en: {
+      storeBuy: "Pay {price} once", storeLeft: "Free voice reads left this week: {n}. One payment makes them unlimited.",
+      storeBody: "One payment, no subscription, and the script follows your voice in this app as often as you like. Three new free reads are ready on Monday, and Play stays free.",
+      storeFailed: "The Microsoft Store did not answer. You can pay on yapcam.cc instead.", storeOn: "Paid: Follow voice as often as you like",
       learning: "Fetching speech recognition: {n}% of {mb} MB. Until then it moves at your speed while you speak", slowPc: "This computer is too slow to listen: moving at your speed while you speak",
       rateAsk: "Has YapCam helped you read your script? A rating in the Microsoft Store helps others find it.", rate: "Rate it", rateApp: "Rate YapCam in the Microsoft Store",
       newScript: "New script", openFile: "Open a file", about: "About YapCam", seePro: "See Web Pro", title: "Title", deleteScript: "Delete this script", scripts: "Your scripts", yourScript: "Your script",
@@ -26,6 +29,9 @@
       welcomeText: "Hi, and welcome to YapCam.\n\nThis window floats above everything else, so put it right under your webcam and look straight at the people you are talking to.\n\nPress Follow voice and start reading out loud. The text moves as you speak, and it waits for you when you pause.\n\nIf you skip a line, or say it in your own words, it finds you again.\n\nPrefer a steady scroll? Press Play, and choose the speed that suits you.\n\nWhen you share your screen, other people do not see this window. Only you do.\n\nNow paste your own script, or open a Word or PowerPoint file, and you are ready to record.",
     },
     de: {
+      storeBuy: "Einmalig {price} zahlen", storeLeft: "Kostenloses Lesen mit Stimme diese Woche: noch {n}. Mit einer einzigen Zahlung ist es unbegrenzt.",
+      storeBody: "Eine Zahlung, kein Abo: Das Skript folgt in dieser App deiner Stimme, so oft du willst. Am Montag gibt es drei neue kostenlose Male, und Start bleibt kostenlos.",
+      storeFailed: "Der Microsoft Store antwortet nicht. Du kannst stattdessen auf yapcam.cc bezahlen.", storeOn: "Bezahlt: Stimme folgen, so oft du willst",
       learning: "Spracherkennung wird geladen: {n} % von {mb} MB. Bis dahin läuft der Text in deinem Tempo", slowPc: "Dieser Computer ist zum Zuhören zu langsam: läuft in deinem Tempo, solange du sprichst",
       rateAsk: "Hat dir YapCam beim Vorlesen geholfen? Eine Bewertung im Microsoft Store hilft anderen, die App zu finden.", rate: "Bewerten", rateApp: "YapCam im Microsoft Store bewerten",
       newScript: "Neues Skript", openFile: "Datei öffnen", about: "Über YapCam", seePro: "Web Pro ansehen", title: "Titel", deleteScript: "Dieses Skript löschen", scripts: "Deine Skripte", yourScript: "Dein Skript",
@@ -50,6 +56,9 @@
       welcomeText: "Hallo und willkommen bei YapCam.\n\nDieses Fenster schwebt über allem anderen. Schieb es direkt unter deine Webcam und schau die Menschen an, mit denen du sprichst.\n\nDrück auf Stimme folgen und lies laut vor. Der Text läuft mit, während du sprichst, und wartet, wenn du eine Pause machst.\n\nWenn du eine Zeile überspringst oder es mit eigenen Worten sagst, findet er dich wieder.\n\nLieber ein gleichmäßiges Tempo? Drück auf Start und wähle die Geschwindigkeit, die zu dir passt.\n\nWenn du deinen Bildschirm teilst, sehen andere dieses Fenster nicht. Nur du siehst es.\n\nFüge jetzt dein eigenes Skript ein oder öffne eine Word- oder PowerPoint-Datei, und du kannst aufnehmen.",
     },
     es: {
+      storeBuy: "Pagar {price} una sola vez", storeLeft: "Lecturas con voz gratis esta semana: quedan {n}. Con un solo pago son ilimitadas.",
+      storeBody: "Un solo pago, sin suscripción: el guion sigue tu voz en esta app siempre que quieras. El lunes tendrás tres lecturas gratis nuevas, e Iniciar sigue siendo gratis.",
+      storeFailed: "Microsoft Store no responde. También puedes pagar en yapcam.cc.", storeOn: "Pagado: usa Seguir voz siempre que quieras",
       learning: "Descargando el reconocimiento de voz: {n} % de {mb} MB. Hasta entonces avanza a tu velocidad", slowPc: "Este ordenador es demasiado lento para escuchar: avanza a tu velocidad mientras hablas",
       rateAsk: "¿Te ha ayudado YapCam a leer tu guion? Una valoración en Microsoft Store ayuda a otros a encontrarla.", rate: "Valorar", rateApp: "Valorar YapCam en Microsoft Store",
       newScript: "Guion nuevo", openFile: "Abrir un archivo", about: "Acerca de YapCam", seePro: "Ver Web Pro", title: "Título", deleteScript: "Eliminar este guion", scripts: "Tus guiones", yourScript: "Tu guion",
@@ -74,6 +83,9 @@
       welcomeText: "Hola, te damos la bienvenida a YapCam.\n\nEsta ventana flota por encima de todo lo demás. Ponla justo debajo de tu webcam y mira directamente a las personas con las que hablas.\n\nPulsa Seguir voz y empieza a leer en voz alta. El texto avanza mientras hablas y te espera cuando haces una pausa.\n\nSi te saltas una línea, o la dices con tus propias palabras, vuelve a encontrarte.\n\n¿Prefieres un ritmo constante? Pulsa Iniciar y elige la velocidad que te vaya bien.\n\nCuando compartes tu pantalla, los demás no ven esta ventana. Solo la ves tú.\n\nAhora pega tu propio guion, o abre un archivo de Word o PowerPoint, y todo está listo para grabar.",
     },
     fr: {
+      storeBuy: "Payer {price} une seule fois", storeLeft: "Lectures avec la voix gratuites cette semaine : encore {n}. Un seul paiement les rend illimitées.",
+      storeBody: "Un seul paiement, sans abonnement : dans cette app, le script suit votre voix aussi souvent que vous voulez. Trois nouvelles lectures gratuites vous attendent lundi, et Lancer reste gratuit.",
+      storeFailed: "Le Microsoft Store ne répond pas. Vous pouvez aussi payer sur yapcam.cc.", storeOn: "C'est payé : Suivre la voix est illimité",
       learning: "Téléchargement de la reconnaissance vocale : {n} % de {mb} Mo. D'ici là, le texte avance à votre vitesse", slowPc: "Cet ordinateur est trop lent pour écouter : le texte avance à votre vitesse pendant que vous parlez",
       rateAsk: "YapCam vous a aidé à lire votre script ? Une note dans le Microsoft Store aide d'autres personnes à trouver l'app.", rate: "Noter", rateApp: "Noter YapCam dans le Microsoft Store",
       newScript: "Nouveau script", openFile: "Ouvrir un fichier", about: "À propos de YapCam", seePro: "Voir Web Pro", title: "Titre", deleteScript: "Supprimer ce script", scripts: "Vos scripts", yourScript: "Votre script",
@@ -98,6 +110,9 @@
       welcomeText: "Bonjour et bienvenue dans YapCam.\n\nCette fenêtre flotte au-dessus de tout le reste. Placez-la juste sous votre webcam et regardez droit vers les personnes à qui vous parlez.\n\nCliquez sur Suivre la voix et commencez à lire à voix haute. Le texte avance pendant que vous parlez et vous attend quand vous faites une pause.\n\nSi vous sautez une ligne, ou si vous la dites avec vos propres mots, il vous retrouve.\n\nVous préférez un défilement régulier ? Cliquez sur Lancer et choisissez la vitesse qui vous convient.\n\nQuand vous partagez votre écran, les autres ne voient pas cette fenêtre. Vous seul la voyez.\n\nCollez maintenant votre propre script, ou ouvrez un fichier Word ou PowerPoint, et vous êtes prêt à enregistrer.",
     },
     it: {
+      storeBuy: "Paga {price} una sola volta", storeLeft: "Letture con la voce gratis rimaste questa settimana: {n}. Con un solo pagamento sono illimitate.",
+      storeBody: "Un solo pagamento, nessun abbonamento: in questa app il testo segue la tua voce tutte le volte che vuoi. Lunedì avrai tre nuove letture gratis, e Avvia resta gratuito.",
+      storeFailed: "Il Microsoft Store non risponde. Puoi pagare anche su yapcam.cc.", storeOn: "Pagato: usa Segui voce tutte le volte che vuoi",
       rateAsk: "YapCam ti ha aiutato a leggere il tuo testo? Una valutazione nel Microsoft Store aiuta altri a trovarla.", rate: "Valuta", rateApp: "Valuta YapCam nel Microsoft Store",
       learning: "Scarico il riconoscimento vocale: {n}% di {mb} MB. Intanto si muove alla tua velocità mentre parli", slowPc: "Questo computer è troppo lento per ascoltare: si muove alla tua velocità mentre parli",
       newScript: "Nuovo testo", openFile: "Apri un file", about: "Informazioni su YapCam", seePro: "Scopri Web Pro", title: "Titolo", deleteScript: "Elimina questo testo", scripts: "I tuoi testi", yourScript: "Il tuo testo",
@@ -122,6 +137,9 @@
       welcomeText: "Ciao, e benvenuto in YapCam.\n\nQuesta finestra resta sopra a tutto il resto: mettila proprio sotto la webcam e guarda negli occhi le persone con cui parli.\n\nPremi Segui voce e inizia a leggere ad alta voce. Il testo si muove mentre parli e ti aspetta quando fai una pausa.\n\nSe salti una riga, o la dici con parole tue, ti ritrova.\n\nPreferisci uno scorrimento costante? Premi Avvia e scegli la velocità che fa per te.\n\nQuando condividi lo schermo, gli altri non vedono questa finestra. La vedi solo tu.\n\nOra incolla il tuo testo, o apri un file Word o PowerPoint, e puoi registrare.",
     },
     pt: {
+      storeBuy: "Pagar {price} uma única vez", storeLeft: "Leituras com voz grátis restantes nesta semana: {n}. Com um só pagamento são ilimitadas.",
+      storeBody: "Um só pagamento, sem assinatura: neste app o roteiro segue sua voz quantas vezes você quiser. Na segunda-feira há três novas leituras grátis, e Iniciar continua grátis.",
+      storeFailed: "A Microsoft Store não respondeu. Você também pode pagar no yapcam.cc.", storeOn: "Pago: use Seguir voz quantas vezes quiser",
       rateAsk: "O YapCam ajudou você a ler seu roteiro? Uma avaliação na Microsoft Store ajuda outras pessoas a encontrá-lo.", rate: "Avaliar", rateApp: "Avaliar o YapCam na Microsoft Store",
       learning: "Baixando o reconhecimento de voz: {n}% de {mb} MB. Até lá, anda na sua velocidade enquanto você fala", slowPc: "Este computador é lento demais para ouvir: anda na sua velocidade enquanto você fala",
       newScript: "Novo roteiro", openFile: "Abrir um arquivo", about: "Sobre o YapCam", seePro: "Ver o Web Pro", title: "Título", deleteScript: "Excluir este roteiro", scripts: "Seus roteiros", yourScript: "Seu roteiro",
@@ -146,6 +164,9 @@
       welcomeText: "Olá, e boas-vindas ao YapCam.\n\nEsta janela fica acima de todas as outras. Coloque-a logo abaixo da webcam e olhe direto para as pessoas com quem você está falando.\n\nClique em Seguir voz e comece a ler em voz alta. O texto anda enquanto você fala e espera quando você faz uma pausa.\n\nSe você pular uma linha, ou disser com suas próprias palavras, ele encontra você de novo.\n\nPrefere uma rolagem constante? Clique em Iniciar e escolha a velocidade ideal para você.\n\nQuando você compartilha a tela, os outros não veem esta janela. Só você vê.\n\nAgora cole seu próprio roteiro, ou abra um arquivo do Word ou do PowerPoint, e já pode gravar.",
     },
     nl: {
+      storeBuy: "Eenmalig {price} betalen", storeLeft: "Gratis keren met je stem deze week: nog {n}. Met één betaling is het onbeperkt.",
+      storeBody: "Eén betaling, geen abonnement: het script volgt in deze app je stem zo vaak als je wilt. Maandag heb je weer drie gratis keren, en Start blijft gratis.",
+      storeFailed: "De Microsoft Store geeft geen antwoord. Je kunt ook op yapcam.cc betalen.", storeOn: "Betaald: Stem volgen zo vaak als je wilt",
       rateAsk: "Heeft YapCam je geholpen bij het voorlezen? Een beoordeling in de Microsoft Store helpt anderen de app te vinden.", rate: "Beoordelen", rateApp: "YapCam beoordelen in de Microsoft Store",
       learning: "Spraakherkenning wordt opgehaald: {n}% van {mb} MB. Tot dan loopt de tekst op jouw snelheid zolang je praat", slowPc: "Deze computer is te traag om mee te luisteren: loopt op jouw snelheid zolang je praat",
       newScript: "Nieuw script", openFile: "Bestand openen", about: "Over YapCam", seePro: "Bekijk Web Pro", title: "Titel", deleteScript: "Dit script verwijderen", scripts: "Je scripts", yourScript: "Je script",
@@ -170,6 +191,9 @@
       welcomeText: "Hoi, en welkom bij YapCam.\n\nDit venster zweeft boven al het andere. Zet het vlak onder je webcam en kijk de mensen aan met wie je praat.\n\nKlik op Stem volgen en begin hardop te lezen. De tekst loopt mee terwijl je praat en wacht als je even stopt.\n\nSla je een regel over, of zeg je het in je eigen woorden, dan vindt hij je weer terug.\n\nLiever een vaste snelheid? Klik op Start en kies het tempo dat bij je past.\n\nAls je je scherm deelt, zien anderen dit venster niet. Alleen jij ziet het.\n\nPlak nu je eigen script, of open een Word- of PowerPoint-bestand, en je kunt opnemen.",
     },
     sv: {
+      storeBuy: "Betala {price} en gång", storeLeft: "Gratis läsningar med rösten kvar den här veckan: {n}. Med en enda betalning blir de obegränsade.",
+      storeBody: "En betalning, inget abonnemang: i den här appen följer manuset din röst så ofta du vill. På måndag får du tre nya gratis läsningar, och Starta är fortsatt gratis.",
+      storeFailed: "Microsoft Store svarar inte. Du kan också betala på yapcam.cc.", storeOn: "Betalt: Följ rösten så ofta du vill",
       rateAsk: "Har YapCam hjälpt dig att läsa ditt manus? Ett betyg i Microsoft Store hjälper andra att hitta appen.", rate: "Betygsätt", rateApp: "Betygsätt YapCam i Microsoft Store",
       learning: "Hämtar taligenkänningen: {n} % av {mb} MB. Till dess går texten i din hastighet medan du talar", slowPc: "Den här datorn är för långsam för att lyssna: går i din hastighet medan du talar",
       newScript: "Nytt manus", openFile: "Öppna en fil", about: "Om YapCam", seePro: "Se Web Pro", title: "Titel", deleteScript: "Ta bort det här manuset", scripts: "Dina manus", yourScript: "Ditt manus",
@@ -194,6 +218,9 @@
       welcomeText: "Hej, och välkommen till YapCam.\n\nDet här fönstret ligger ovanpå allt annat. Lägg det precis under webbkameran och se rakt på dem du talar med.\n\nKlicka på Följ rösten och börja läsa högt. Texten rör sig medan du talar och väntar när du gör en paus.\n\nHoppar du över en rad, eller säger den med egna ord, hittar den dig igen.\n\nVill du hellre ha jämn rullning? Klicka på Starta och välj den hastighet som passar dig.\n\nNär du delar skärmen ser andra inte det här fönstret. Bara du ser det.\n\nKlistra nu in ditt eget manus, eller öppna en Word- eller PowerPoint-fil, så kan du börja spela in.",
     },
     da: {
+      storeBuy: "Betal {price} én gang", storeLeft: "Gratis oplæsninger med stemmen tilbage i denne uge: {n}. Med én betaling er de ubegrænsede.",
+      storeBody: "Én betaling, intet abonnement: i denne app følger manuskriptet din stemme, så ofte du vil. På mandag får du tre nye gratis oplæsninger, og Start er stadig gratis.",
+      storeFailed: "Microsoft Store svarer ikke. Du kan også betale på yapcam.cc.", storeOn: "Betalt: Følg stemmen, så ofte du vil",
       rateAsk: "Har YapCam hjulpet dig med at læse dit manuskript op? En bedømmelse i Microsoft Store hjælper andre med at finde appen.", rate: "Bedøm", rateApp: "Bedøm YapCam i Microsoft Store",
       learning: "Henter talegenkendelsen: {n} % af {mb} MB. Indtil da følger teksten din hastighed, mens du taler", slowPc: "Denne computer er for langsom til at lytte med: følger din hastighed, mens du taler",
       newScript: "Nyt manuskript", openFile: "Åbn en fil", about: "Om YapCam", seePro: "Se Web Pro", title: "Titel", deleteScript: "Slet dette manuskript", scripts: "Dine manuskripter", yourScript: "Dit manuskript",
@@ -218,6 +245,9 @@
       welcomeText: "Hej, og velkommen til YapCam.\n\nDette vindue ligger oven på alt andet. Sæt det lige under dit webcam, og se direkte på dem, du taler med.\n\nKlik på Følg stemmen, og begynd at læse højt. Teksten følger med, mens du taler, og venter, når du holder en pause.\n\nSpringer du en linje over, eller siger du det med dine egne ord, finder den dig igen.\n\nVil du hellere have en jævn rulning? Klik på Start, og vælg den hastighed, der passer dig.\n\nNår du deler din skærm, ser andre ikke dette vindue. Det gør kun du.\n\nIndsæt nu dit eget manuskript, eller åbn en Word- eller PowerPoint-fil, så er du klar til at optage.",
     },
     nb: {
+      storeBuy: "Betal {price} én gang", storeLeft: "Gratis lesninger med stemmen igjen denne uken: {n}. Med én betaling er de ubegrensede.",
+      storeBody: "Én betaling, ikke noe abonnement: i denne appen følger manuset stemmen din så ofte du vil. På mandag får du tre nye gratis lesninger, og Start er fortsatt gratis.",
+      storeFailed: "Microsoft Store svarer ikke. Du kan også betale på yapcam.cc.", storeOn: "Betalt: Følg stemmen så ofte du vil",
       rateAsk: "Har YapCam hjulpet deg med å lese manuset ditt? En vurdering i Microsoft Store hjelper andre med å finne appen.", rate: "Vurder", rateApp: "Vurder YapCam i Microsoft Store",
       learning: "Henter talegjenkjenningen: {n} % av {mb} MB. Til da går teksten i din hastighet mens du snakker", slowPc: "Denne datamaskinen er for treg til å lytte: går i din hastighet mens du snakker",
       newScript: "Nytt manus", openFile: "Åpne en fil", about: "Om YapCam", seePro: "Se Web Pro", title: "Tittel", deleteScript: "Slett dette manuset", scripts: "Manusene dine", yourScript: "Manuset ditt",
@@ -242,6 +272,9 @@
       welcomeText: "Hei, og velkommen til YapCam.\n\nDette vinduet ligger over alt annet. Sett det rett under webkameraet og se rett på dem du snakker med.\n\nKlikk på Følg stemmen og begynn å lese høyt. Teksten går mens du snakker, og venter når du tar en pause.\n\nHopper du over en linje, eller sier den med egne ord, finner den deg igjen.\n\nVil du heller ha jevn rulling? Klikk på Start og velg hastigheten som passer deg.\n\nNår du deler skjermen, ser ikke andre dette vinduet. Det er bare du som ser det.\n\nLim nå inn ditt eget manus, eller åpne en Word- eller PowerPoint-fil, så er du klar til å ta opp.",
     },
     pl: {
+      storeBuy: "Zapłać {price} jednorazowo", storeLeft: "Darmowe czytania z głosem w tym tygodniu: zostało {n}. Jedna płatność znosi limit.",
+      storeBody: "Jedna płatność, bez subskrypcji: w tej aplikacji tekst podąża za Twoim głosem tak często, jak chcesz. W poniedziałek czekają trzy nowe darmowe czytania, a Start pozostaje darmowy.",
+      storeFailed: "Microsoft Store nie odpowiada. Możesz też zapłacić na yapcam.cc.", storeOn: "Zapłacono: Za głosem bez limitu",
       rateAsk: "Czy YapCam pomógł Ci przeczytać tekst? Ocena w Microsoft Store pomaga innym go znaleźć.", rate: "Oceń", rateApp: "Oceń YapCam w Microsoft Store",
       learning: "Pobieram rozpoznawanie mowy: {n}% z {mb} MB. Do tego czasu tekst przesuwa się w Twoim tempie, gdy mówisz", slowPc: "Ten komputer jest zbyt wolny, by słuchać: tekst przesuwa się w Twoim tempie, gdy mówisz",
       newScript: "Nowy tekst", openFile: "Otwórz plik", about: "O aplikacji YapCam", seePro: "Zobacz Web Pro", title: "Tytuł", deleteScript: "Usuń ten tekst", scripts: "Twoje teksty", yourScript: "Twój tekst",
@@ -266,6 +299,9 @@
       welcomeText: "Cześć, witaj w YapCam.\n\nTo okno unosi się nad wszystkim innym. Ustaw je tuż pod kamerą i patrz prosto na osoby, do których mówisz.\n\nKliknij Za głosem i zacznij czytać na głos. Tekst przesuwa się, gdy mówisz, i czeka, gdy robisz przerwę.\n\nJeśli pominiesz linijkę albo powiesz ją własnymi słowami, znajdzie Cię ponownie.\n\nWolisz równe przewijanie? Kliknij Start i wybierz prędkość, która Ci odpowiada.\n\nGdy udostępniasz ekran, inni nie widzą tego okna. Widzisz je tylko Ty.\n\nTeraz wklej własny tekst albo otwórz plik Word lub PowerPoint i możesz nagrywać.",
     },
     tr: {
+      storeBuy: "Bir kez {price} öde", storeLeft: "Bu hafta kalan ücretsiz sesli okuma: {n}. Tek ödemeyle sınırsız olur.",
+      storeBody: "Tek ödeme, abonelik yok: bu uygulamada metin istediğin kadar sesini takip eder. Pazartesi üç yeni ücretsiz okuma hazır olur, Başlat ise ücretsiz kalır.",
+      storeFailed: "Microsoft Store yanıt vermedi. yapcam.cc üzerinden de ödeyebilirsin.", storeOn: "Ödendi: Sesi takip et artık sınırsız",
       rateAsk: "YapCam metnini okumana yardımcı oldu mu? Microsoft Store'daki bir değerlendirme, başkalarının uygulamayı bulmasına yardımcı olur.", rate: "Değerlendir", rateApp: "YapCam'i Microsoft Store'da değerlendir",
       learning: "Konuşma tanıma indiriliyor: %{n} ({mb} MB). O zamana kadar sen konuştukça senin hızında ilerler", slowPc: "Bu bilgisayar dinlemek için fazla yavaş: sen konuştukça senin hızında ilerliyor",
       newScript: "Yeni metin", openFile: "Dosya aç", about: "YapCam hakkında", seePro: "Web Pro'ya bak", title: "Başlık", deleteScript: "Bu metni sil", scripts: "Metinlerin", yourScript: "Metnin",
@@ -290,6 +326,9 @@
       welcomeText: "Merhaba, YapCam'e hoş geldin.\n\nBu pencere her şeyin üstünde durur. Onu web kameranın hemen altına koy ve konuştuğun kişilere doğrudan bak.\n\nSesi takip et'e tıkla ve yüksek sesle okumaya başla. Metin sen konuştukça ilerler, durduğunda seni bekler.\n\nBir satırı atlarsan ya da kendi sözlerinle söylersen seni yeniden bulur.\n\nSabit hızda kaymasını mı istersin? Başlat'a tıkla ve sana uyan hızı seç.\n\nEkranını paylaştığında başkaları bu pencereyi görmez. Yalnızca sen görürsün.\n\nŞimdi kendi metnini yapıştır ya da bir Word veya PowerPoint dosyası aç; kayda hazırsın.",
     },
     ja: {
+      storeBuy: "{price}を1回だけ支払う", storeLeft: "今週の「声に合わせる」無料回数：残り{n}回。1回のお支払いで無制限になります。",
+      storeBody: "お支払いは1回だけ、定期購入はありません。このアプリで台本が何度でも声に合わせて進みます。月曜日にはまた無料で3回使えます。再生はずっと無料です。",
+      storeFailed: "Microsoft Storeから応答がありません。yapcam.ccでもお支払いいただけます。", storeOn: "お支払いが完了しました。「声に合わせる」は無制限です",
       rateAsk: "YapCamは台本を読むのに役立ちましたか？Microsoft Storeでの評価は、ほかの方がこのアプリを見つける助けになります。", rate: "評価する", rateApp: "Microsoft StoreでYapCamを評価する",
       learning: "音声認識をダウンロードしています：{n}%（{mb} MB）。それまでは、話している間、設定した速さで進みます", slowPc: "このパソコンでは聞き取りが間に合いません。話している間、設定した速さで進みます",
       newScript: "新しい台本", openFile: "ファイルを開く", about: "YapCamについて", seePro: "Web Proを見る", title: "タイトル", deleteScript: "この台本を削除", scripts: "台本の一覧", yourScript: "台本",
@@ -314,6 +353,9 @@
       welcomeText: "こんにちは。YapCamへようこそ。\n\nこのウィンドウはほかのすべてのウィンドウの上に表示されます。Webカメラのすぐ下に置いて、話す相手をまっすぐ見てください。\n\n「声に合わせる」を押して、声に出して読み始めましょう。話すと文章が進み、間を取ると待ってくれます。\n\n一行飛ばしたり、自分の言葉で言い換えたりしても、また見つけてくれます。\n\n一定の速さで流したいときは「再生」を押して、自分に合う速さを選んでください。\n\n画面を共有しても、相手にはこのウィンドウは見えません。見えるのはあなただけです。\n\nさあ、自分の台本を貼り付けるか、WordやPowerPointのファイルを開いて、録画を始めましょう。",
     },
     ko: {
+      storeBuy: "{price} 한 번만 결제", storeLeft: "이번 주 남은 무료 목소리 읽기: {n}번. 한 번 결제하면 무제한입니다.",
+      storeBody: "한 번만 결제하면 되고 구독이 아닙니다. 이 앱에서 대본이 원하는 만큼 목소리를 따라갑니다. 월요일에 무료 3번이 다시 생기고, 재생은 계속 무료입니다.",
+      storeFailed: "Microsoft Store가 응답하지 않습니다. yapcam.cc에서도 결제할 수 있습니다.", storeOn: "결제 완료: 목소리 따라가기를 무제한으로 쓸 수 있습니다",
       rateAsk: "YapCam이 대본을 읽는 데 도움이 되었나요? Microsoft Store에 평점을 남겨 주시면 다른 분들이 앱을 찾는 데 도움이 됩니다.", rate: "평점 남기기", rateApp: "Microsoft Store에서 YapCam 평가하기",
       learning: "음성 인식을 내려받는 중: {n}% ({mb} MB). 그동안에는 말하는 동안 정해진 속도로 움직입니다", slowPc: "이 컴퓨터는 듣기에는 느립니다. 말하는 동안 정해진 속도로 움직입니다",
       newScript: "새 대본", openFile: "파일 열기", about: "YapCam 정보", seePro: "Web Pro 보기", title: "제목", deleteScript: "이 대본 삭제", scripts: "내 대본", yourScript: "대본",
@@ -338,6 +380,9 @@
       welcomeText: "안녕하세요, YapCam에 오신 것을 환영합니다.\n\n이 창은 다른 모든 창 위에 떠 있습니다. 웹캠 바로 아래에 두고, 이야기하는 상대를 똑바로 바라보세요.\n\n목소리 따라가기를 누르고 소리 내어 읽기 시작하세요. 말하면 글이 움직이고, 멈추면 기다립니다.\n\n한 줄을 건너뛰거나 자기 말로 바꿔 말해도 다시 찾아냅니다.\n\n일정한 속도가 더 좋은가요? 재생을 누르고 자신에게 맞는 속도를 고르세요.\n\n화면을 공유해도 다른 사람에게는 이 창이 보이지 않습니다. 나에게만 보입니다.\n\n이제 내 대본을 붙여 넣거나 Word 또는 PowerPoint 파일을 열고 녹화를 시작하세요.",
     },
     "zh-hant": {
+      storeBuy: "一次付清 {price}", storeLeft: "本週免費跟隨聲音還剩 {n} 次。一次付清即可不限次數。",
+      storeBody: "一次付清，沒有訂閱：講稿在這個 App 裡不限次數跟隨你的聲音。星期一會有三次新的免費次數，播放則一直免費。",
+      storeFailed: "Microsoft Store 沒有回應。你也可以在 yapcam.cc 付款。", storeOn: "已付款：跟隨聲音不限次數",
       rateAsk: "YapCam 有幫你順利唸完講稿嗎？在 Microsoft Store 留下評分，能幫助其他人找到它。", rate: "評分", rateApp: "在 Microsoft Store 為 YapCam 評分",
       learning: "正在下載語音辨識：{n}%（{mb} MB）。在那之前，會在你說話時以設定的速度移動", slowPc: "這台電腦的速度不足以聆聽：在你說話時以設定的速度移動",
       newScript: "新講稿", openFile: "開啟檔案", about: "關於 YapCam", seePro: "查看 Web Pro", title: "標題", deleteScript: "刪除這份講稿", scripts: "你的講稿", yourScript: "講稿內容",
@@ -362,6 +407,9 @@
       welcomeText: "你好，歡迎使用 YapCam。\n\n這個視窗會浮在所有視窗之上。把它放在網路攝影機正下方，直視正在和你對話的人。\n\n按「跟隨聲音」，開始大聲朗讀。你說話時文字會跟著移動，你停頓時它會等你。\n\n如果你跳過一行，或用自己的話說，它也會再次找到你。\n\n喜歡固定的捲動速度？按「播放」，選擇適合你的速度。\n\n分享螢幕時，其他人看不到這個視窗，只有你看得到。\n\n現在就貼上你自己的講稿，或開啟 Word 或 PowerPoint 檔案，準備開始錄影。",
     },
     uk: {
+      storeBuy: "Заплатити {price} один раз", storeLeft: "Безкоштовних читань із голосом цього тижня залишилося: {n}. Один платіж знімає обмеження.",
+      storeBody: "Один платіж, без підписки: у цьому застосунку текст слідує за вашим голосом скільки завгодно. У понеділок будуть три нові безкоштовні читання, а «Пуск» завжди безкоштовний.",
+      storeFailed: "Microsoft Store не відповідає. Ви також можете заплатити на yapcam.cc.", storeOn: "Оплачено: «За голосом» без обмежень",
       learning: "Завантаження розпізнавання мовлення: {n}% з {mb} МБ. Поки що текст рухається у вашому темпі",
       slowPc: "Цей комп'ютер заповільний, щоб слухати: текст рухається у вашому темпі, поки ви говорите",
       rateAsk: "YapCam допоміг вам прочитати текст? Оцінка в Microsoft Store допоможе іншим знайти його.", rate: "Оцінити", rateApp: "Оцінити YapCam у Microsoft Store", newScript: "Новий текст",
@@ -389,6 +437,9 @@
       welcomeText: "Вітаємо в YapCam.\n\nЦе вікно залишається поверх усіх інших, тож розташуйте його просто під вебкамерою і дивіться прямо на людей, з якими говорите.\n\nНатисніть «За голосом» і почніть читати вголос. Текст рухається, коли ви говорите, і чекає на вас, коли ви робите паузу.\n\nЯкщо ви пропустите рядок або скажете його своїми словами, він знову вас знайде.\n\nБільше подобається рівномірний рух? Натисніть «Пуск» і виберіть зручну швидкість.\n\nКоли ви показуєте свій екран, інші не бачать цього вікна. Бачите його лише ви.\n\nТепер вставте власний текст або відкрийте файл Word чи PowerPoint, і можна записувати.",
     },
     cs: {
+      storeBuy: "Zaplatit {price} jednorázově", storeLeft: "Čtení s hlasem zdarma na tento týden: zbývá {n}. Jednou platbou je máte bez omezení.",
+      storeBody: "Jedna platba, žádné předplatné: text v této aplikaci sleduje váš hlas, jak často chcete. V pondělí máte tři nová čtení zdarma a „Spustit“ zůstává zdarma stále.",
+      storeFailed: "Microsoft Store neodpovídá. Zaplatit můžete i na yapcam.cc.", storeOn: "Zaplaceno: „Podle hlasu“ bez omezení",
       learning: "Stahuje se rozpoznávání řeči: {n} % z {mb} MB. Zatím se text posouvá vaším tempem",
       slowPc: "Tento počítač je na poslouchání příliš pomalý: text se posouvá vaším tempem, když mluvíte",
       rateAsk: "Pomohl vám YapCam přečíst text? Hodnocení v Microsoft Storu pomůže ostatním ho najít.", rate: "Ohodnotit", rateApp: "Ohodnotit YapCam v Microsoft Storu", newScript: "Nový text",
@@ -416,6 +467,9 @@
       welcomeText: "Dobrý den a vítejte v YapCam.\n\nToto okno zůstává nad všemi ostatními. Umístěte ho přímo pod webkameru a dívejte se rovnou na lidi, se kterými mluvíte.\n\nStiskněte „Podle hlasu“ a začněte číst nahlas. Text se posouvá, když mluvíte, a čeká na vás, když uděláte pauzu.\n\nKdyž přeskočíte řádek nebo ho řeknete vlastními slovy, zase vás najde.\n\nMáte raději plynulý posun? Stiskněte „Spustit“ a zvolte rychlost, která vám vyhovuje.\n\nKdyž sdílíte obrazovku, ostatní toto okno nevidí. Vidíte ho jen vy.\n\nTeď vložte svůj vlastní text nebo otevřete soubor Word či PowerPoint a můžete nahrávat.",
     },
     fi: {
+      storeBuy: "Maksa {price} kerran", storeLeft: "Ilmaisia lukukertoja äänellä jäljellä tällä viikolla: {n}. Yhdellä maksulla rajattomasti.",
+      storeBody: "Yksi maksu, ei tilausta: teksti seuraa ääntäsi tässä sovelluksessa niin usein kuin haluat. Maanantaina saat kolme uutta ilmaista kertaa, ja Toista on aina ilmainen.",
+      storeFailed: "Microsoft Store ei vastaa. Voit maksaa myös osoitteessa yapcam.cc.", storeOn: "Maksettu: Seuraa ääntä rajattomasti",
       learning: "Puheentunnistusta ladataan: {n} % / {mb} Mt. Siihen asti teksti liikkuu omaan tahtiisi",
       slowPc: "Tämä tietokone on liian hidas kuuntelemaan: teksti liikkuu omaan tahtiisi, kun puhut",
       rateAsk: "Auttoiko YapCam sinua lukemaan käsikirjoituksesi? Arvio Microsoft Storessa auttaa muita löytämään sen.", rate: "Arvioi", rateApp: "Arvioi YapCam Microsoft Storessa",
@@ -443,6 +497,9 @@
       welcomeText: "Hei ja tervetuloa YapCamiin.\n\nTämä ikkuna pysyy kaiken muun päällä. Aseta se suoraan webkameran alle ja katso niitä ihmisiä, joille puhut.\n\nPaina Seuraa ääntä ja ala lukea ääneen. Teksti liikkuu, kun puhut, ja odottaa, kun pidät tauon.\n\nJos hyppäät rivin yli tai sanot sen omin sanoin, se löytää sinut taas.\n\nHaluatko mieluummin tasaisen vierityksen? Paina Toista ja valitse sopiva nopeus.\n\nKun jaat näyttösi, muut eivät näe tätä ikkunaa. Vain sinä näet sen.\n\nLiitä nyt oma käsikirjoituksesi tai avaa Word- tai PowerPoint-tiedosto, niin olet valmis kuvaamaan.",
     },
     hu: {
+      storeBuy: "{price} egyszeri fizetése", storeLeft: "Ingyenes hangkövetéses olvasás ezen a héten: még {n}. Egyetlen fizetéssel korlátlan.",
+      storeBody: "Egyszeri fizetés, előfizetés nélkül: ebben az alkalmazásban a szöveg annyiszor követi a hangodat, ahányszor csak akarod. Hétfőn három új ingyenes olvasást kapsz, az Indítás pedig mindig ingyenes.",
+      storeFailed: "A Microsoft Store nem válaszol. A yapcam.cc oldalon is fizethetsz.", storeOn: "Kifizetve: a Hangkövetés korlátlan",
       learning: "A beszédfelismerés letöltése: {n}% / {mb} MB. Addig a szöveg a te tempódban halad", slowPc: "Ez a számítógép túl lassú a figyeléshez: a szöveg a te tempódban halad, amíg beszélsz",
       rateAsk: "Segített a YapCam felolvasni a szövegedet? Egy értékelés a Microsoft Store-ban segít másoknak megtalálni.", rate: "Értékelés", rateApp: "A YapCam értékelése a Microsoft Store-ban",
       newScript: "Új szöveg", openFile: "Fájl megnyitása", about: "A YapCam névjegye", seePro: "Web Pro részletei", title: "Cím", deleteScript: "A szöveg törlése", scripts: "Szövegeid",
@@ -469,6 +526,9 @@
       welcomeText: "Szia, üdvözlünk a YapCamben!\n\nEz az ablak minden más fölött lebeg. Tedd közvetlenül a webkamera alá, és nézz egyenesen azokra, akikhez beszélsz.\n\nKattints a Hangkövetés gombra, és kezdj el hangosan olvasni. A szöveg halad, amíg beszélsz, és megvár, amikor szünetet tartasz.\n\nHa kihagysz egy sort, vagy a saját szavaiddal mondod el, újra megtalál.\n\nJobban szereted az egyenletes görgetést? Kattints az Indítás gombra, és válaszd ki a neked való sebességet.\n\nAmikor megosztod a képernyődet, mások nem látják ezt az ablakot. Csak te látod.\n\nMost illeszd be a saját szövegedet, vagy nyiss meg egy Word- vagy PowerPoint-fájlt, és kezdheted a felvételt.",
     },
     ro: {
+      storeBuy: "Plătește {price} o singură dată", storeLeft: "Citiri cu vocea gratuite rămase săptămâna aceasta: {n}. Cu o singură plată sunt nelimitate.",
+      storeBody: "O singură plată, fără abonament: în această aplicație textul îți urmărește vocea oricât de des vrei. Luni ai trei citiri gratuite noi, iar Pornește rămâne mereu gratuit.",
+      storeFailed: "Microsoft Store nu răspunde. Poți plăti și pe yapcam.cc.", storeOn: "Plătit: După voce, fără limită",
       learning: "Se descarcă recunoașterea vorbirii: {n}% din {mb} MB. Până atunci, textul merge în ritmul tău",
       slowPc: "Acest computer este prea lent ca să asculte: textul merge în ritmul tău cât timp vorbești",
       rateAsk: "Te-a ajutat YapCam să-ți citești textul? O evaluare în Microsoft Store îi ajută pe alții să îl găsească.", rate: "Evaluează", rateApp: "Evaluează YapCam în Microsoft Store",
@@ -497,6 +557,9 @@
       welcomeText: "Bun venit în YapCam!\n\nAceastă fereastră rămâne deasupra tuturor celorlalte. Pune-o chiar sub camera web și uită-te direct la oamenii cu care vorbești.\n\nApasă După voce și începe să citești cu voce tare. Textul se mișcă în timp ce vorbești și te așteaptă când faci o pauză.\n\nDacă sari peste un rând sau îl spui cu cuvintele tale, te găsește din nou.\n\nPreferi o derulare constantă? Apasă Pornește și alege viteza care ți se potrivește.\n\nCând îți partajezi ecranul, ceilalți nu văd această fereastră. Doar tu o vezi.\n\nAcum lipește propriul text sau deschide un fișier Word ori PowerPoint și ești gata de înregistrare.",
     },
     el: {
+      storeBuy: "Πληρωμή {price} μία φορά", storeLeft: "Δωρεάν αναγνώσεις με φωνή αυτή την εβδομάδα: απομένουν {n}. Με μία πληρωμή είναι απεριόριστες.",
+      storeBody: "Μία πληρωμή, χωρίς συνδρομή: σε αυτή την εφαρμογή το κείμενο ακολουθεί τη φωνή σας όσο συχνά θέλετε. Τη Δευτέρα έχετε τρεις νέες δωρεάν αναγνώσεις, και η «Έναρξη» μένει πάντα δωρεάν.",
+      storeFailed: "Το Microsoft Store δεν απαντά. Μπορείτε να πληρώσετε και στο yapcam.cc.", storeOn: "Πληρώθηκε: «Με τη φωνή» χωρίς όριο",
       learning: "Λήψη αναγνώρισης ομιλίας: {n}% από {mb} MB. Μέχρι τότε το κείμενο κινείται στον ρυθμό σας",
       slowPc: "Αυτός ο υπολογιστής είναι πολύ αργός για να ακούει: το κείμενο κινείται στον ρυθμό σας όσο μιλάτε",
       rateAsk: "Σας βοήθησε το YapCam να διαβάσετε το κείμενό σας; Μια αξιολόγηση στο Microsoft Store βοηθά και άλλους να το βρουν.", rate: "Αξιολόγηση",
@@ -527,6 +590,9 @@
       welcomeText: "Γεια σας και καλώς ήρθατε στο YapCam.\n\nΑυτό το παράθυρο μένει πάνω από όλα τα άλλα. Βάλτε το ακριβώς κάτω από την κάμερα web και κοιτάξτε κατευθείαν τους ανθρώπους στους οποίους μιλάτε.\n\nΠατήστε «Με τη φωνή» και αρχίστε να διαβάζετε δυνατά. Το κείμενο κινείται όσο μιλάτε και σας περιμένει όταν κάνετε παύση.\n\nΑν παραλείψετε μια γραμμή ή την πείτε με δικά σας λόγια, σας βρίσκει ξανά.\n\nΠροτιμάτε σταθερή κύλιση; Πατήστε «Έναρξη» και διαλέξτε την ταχύτητα που σας ταιριάζει.\n\nΌταν μοιράζεστε την οθόνη σας, οι άλλοι δεν βλέπουν αυτό το παράθυρο. Το βλέπετε μόνο εσείς.\n\nΤώρα επικολλήστε το δικό σας κείμενο ή ανοίξτε ένα αρχείο Word ή PowerPoint και είστε έτοιμοι για εγγραφή.",
     },
     vi: {
+      storeBuy: "Trả {price} một lần", storeLeft: "Lượt đọc theo giọng nói miễn phí còn lại tuần này: {n}. Thanh toán một lần là không giới hạn.",
+      storeBody: "Thanh toán một lần, không phải thuê bao: trong ứng dụng này, chữ chạy theo giọng nói của bạn bao nhiêu lần tùy thích. Thứ Hai sẽ có ba lượt miễn phí mới, còn “Chạy” thì luôn miễn phí.",
+      storeFailed: "Microsoft Store không phản hồi. Bạn cũng có thể thanh toán tại yapcam.cc.", storeOn: "Đã thanh toán: Theo giọng nói không giới hạn",
       learning: "Đang tải nhận dạng giọng nói: {n}% của {mb} MB. Trong lúc chờ, chữ chạy theo tốc độ của bạn", slowPc: "Máy tính này quá chậm để nghe: chữ chạy theo tốc độ của bạn khi bạn nói",
       rateAsk: "YapCam có giúp bạn đọc kịch bản không? Một đánh giá trên Microsoft Store giúp người khác tìm thấy ứng dụng.", rate: "Đánh giá", rateApp: "Đánh giá YapCam trên Microsoft Store",
       newScript: "Kịch bản mới", openFile: "Mở tệp", about: "Giới thiệu YapCam", seePro: "Xem Web Pro", title: "Tiêu đề", deleteScript: "Xóa kịch bản này", scripts: "Kịch bản của bạn",
@@ -553,6 +619,9 @@
       welcomeText: "Xin chào, chào mừng bạn đến với YapCam.\n\nCửa sổ này luôn nổi trên mọi cửa sổ khác. Hãy đặt nó ngay dưới webcam và nhìn thẳng vào những người bạn đang nói chuyện cùng.\n\nBấm “Theo giọng nói” và bắt đầu đọc to. Chữ chạy khi bạn nói và chờ bạn khi bạn dừng lại.\n\nNếu bạn bỏ qua một dòng hoặc nói theo cách của mình, nó sẽ tìm lại đúng chỗ.\n\nBạn thích chữ chạy đều? Bấm “Chạy” và chọn tốc độ phù hợp.\n\nKhi bạn chia sẻ màn hình, người khác không thấy cửa sổ này. Chỉ bạn nhìn thấy.\n\nBây giờ hãy dán kịch bản của bạn, hoặc mở tệp Word hay PowerPoint, là bạn sẵn sàng quay.",
     },
     sk: {
+      storeBuy: "Zaplatiť {price} jednorazovo", storeLeft: "Čítania s hlasom zadarmo na tento týždeň: zostáva {n}. Jednou platbou sú bez obmedzenia.",
+      storeBody: "Jedna platba, žiadne predplatné: text v tejto aplikácii sleduje váš hlas, ako často chcete. V pondelok máte tri nové čítania zadarmo a „Spustiť“ zostáva zadarmo stále.",
+      storeFailed: "Microsoft Store neodpovedá. Zaplatiť môžete aj na yapcam.cc.", storeOn: "Zaplatené: „Podľa hlasu“ bez obmedzenia",
       learning: "Sťahuje sa rozpoznávanie reči: {n} % z {mb} MB. Zatiaľ sa text posúva vaším tempom", slowPc: "Tento počítač je na počúvanie príliš pomalý: text sa posúva vaším tempom, keď hovoríte",
       rateAsk: "Pomohol vám YapCam prečítať text? Hodnotenie v Microsoft Store pomôže ostatným nájsť ho.", rate: "Ohodnotiť", rateApp: "Ohodnotiť YapCam v Microsoft Store", newScript: "Nový text",
       openFile: "Otvoriť súbor", about: "O aplikácii YapCam", seePro: "Zobraziť Web Pro", title: "Názov", deleteScript: "Odstrániť tento text", scripts: "Vaše texty", yourScript: "Váš text",
@@ -579,6 +648,9 @@
       welcomeText: "Dobrý deň a vitajte v YapCam.\n\nToto okno zostáva nad všetkými ostatnými. Umiestnite ho priamo pod webkameru a pozerajte sa rovno na ľudí, s ktorými hovoríte.\n\nStlačte „Podľa hlasu“ a začnite čítať nahlas. Text sa posúva, keď hovoríte, a čaká na vás, keď urobíte pauzu.\n\nAk preskočíte riadok alebo ho poviete vlastnými slovami, znova vás nájde.\n\nMáte radšej plynulý posun? Stlačte „Spustiť“ a vyberte si rýchlosť, ktorá vám vyhovuje.\n\nKeď zdieľate obrazovku, ostatní toto okno nevidia. Vidíte ho len vy.\n\nTeraz prilepte svoj vlastný text alebo otvorte súbor Word či PowerPoint a môžete nahrávať.",
     },
     hr: {
+      storeBuy: "Plati {price} jednokratno", storeLeft: "Besplatna čitanja s glasom ovaj tjedan: preostalo {n}. Jednom uplatom su neograničena.",
+      storeBody: "Jedna uplata, bez pretplate: u ovoj aplikaciji tekst prati vaš glas koliko god često želite. U ponedjeljak dobivate tri nova besplatna čitanja, a „Pokreni” uvijek ostaje besplatno.",
+      storeFailed: "Microsoft Store ne odgovara. Možete platiti i na yapcam.cc.", storeOn: "Plaćeno: „Prati glas” bez ograničenja",
       learning: "Preuzima se prepoznavanje govora: {n} % od {mb} MB. Do tada se tekst kreće vašim tempom", slowPc: "Ovo je računalo presporo za slušanje: tekst se kreće vašim tempom dok govorite",
       rateAsk: "Je li vam YapCam pomogao pročitati tekst? Ocjena u Microsoft Storeu pomaže drugima da ga pronađu.", rate: "Ocijeni", rateApp: "Ocijeni YapCam u Microsoft Storeu",
       newScript: "Novi tekst", openFile: "Otvori datoteku", about: "O aplikaciji YapCam", seePro: "Pogledaj Web Pro", title: "Naslov", deleteScript: "Izbriši ovaj tekst", scripts: "Vaši tekstovi",

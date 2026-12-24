@@ -239,6 +239,12 @@ function voiceLanguage() {
   return lib.languageOf(script.text, ownLanguage) ?? ownLanguage;
 }
 
+/** Paid in the Microsoft Store where it is sold there, else on yapcam.cc. */
+function drawOffer(failed = false) {
+  $("offerBody").textContent = t(access.price ? "storeBody" : failed ? "storeFailed" : "offerBody");
+  $("buy").textContent = access.price ? t("storeBuy", { price: access.price }) : t("seePro");
+}
+
 async function toggleVoice() {
   if (mode === "voice") {
     stopVoice();
@@ -252,6 +258,7 @@ async function toggleVoice() {
   access = await window.yapcam.voiceBegin();
   if (mine !== attempt) return;
   if (!access.pro && !access.left) {
+    drawOffer();
     $("settings").hidden = true;
     $("offer").hidden = false;
     $("buy").focus();
@@ -480,9 +487,16 @@ $("opacity").addEventListener("input", (event) => void change({ opacity: Number(
 $("hidden").addEventListener("change", (event) => void change({ hidden: event.target.checked }));
 $("mirror").addEventListener("change", (event) => void change({ mirror: event.target.checked }));
 $("language").addEventListener("change", (event) => void change({ language: event.target.value }));
-$("buy").addEventListener("click", () => {
-  $("waiting").hidden = false;
-  window.yapcam.openPro();
+$("buy").addEventListener("click", async () => {
+  if (!access.price) {
+    $("waiting").hidden = false;
+    window.yapcam.openPro();
+    return;
+  }
+  $("buy").disabled = true;
+  const outcome = await window.yapcam.buyInStore();
+  $("buy").disabled = false;
+  if (outcome === "network" || outcome === "server") drawOffer(true);
 });
 $("steady").addEventListener("click", togglePlay);
 $("later").addEventListener("click", () => ($("offer").hidden = true));
@@ -544,8 +558,8 @@ window.yapcam.onPro((next) => {
   access = next;
   if (next.pro && !was) {
     $("offer").hidden = true;
-    say(t("proOn"));
-  }
+    say(t(next.inStore ? "storeOn" : "proOn"));
+  } else if (!$("offer").hidden) drawOffer();
 });
 window.yapcam.onProgress((model, percent) => {
   fetched = percent;

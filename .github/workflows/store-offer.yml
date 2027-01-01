@@ -1,0 +1,43 @@
+name: Check the live Store offer
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of the unsigned bundle sent to Partner Center
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  offer:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the existing release without rebuilding or replacing it
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          $version = (Get-Content store/listing.json -Raw | ConvertFrom-Json).version
+          $name = "YapCam-Teleprompter-$version.msixbundle"
+          gh release download "v$version" --pattern $name --dir out
+          if ($LASTEXITCODE) { throw "Cannot fetch $name" }
+          $hash = (Get-FileHash "out/$name" -Algorithm SHA256).Hash
+          if ($hash -ne $env:EXPECTED) { throw "Unexpected bundle digest" }
+          "Verified $name $hash"
+      - name: Read the offer on first launch without starting a purchase
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          & .\test\installed.ps1 -CheckOffer *>&1 | Tee-Object results\offer.txt
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: store-offer
+          path: |
+            results/offer.txt
+            results/installed.png

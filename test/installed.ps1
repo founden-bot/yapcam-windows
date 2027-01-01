@@ -1,5 +1,6 @@
 # Installs the package the way the Store does (signed here with a certificate made for this one machine), starts it from
 # the Start menu's entry, and lets Windows' own certification kit judge it.
+param([switch]$CheckOffer)
 $ErrorActionPreference = "Stop"
 $bin = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1).DirectoryName
 $bundle = Get-Item "out\*.msixbundle" | Select-Object -First 1
@@ -15,7 +16,8 @@ Add-AppxPackage -Path $signed
 $package = Get-AppxPackage -Name "O-megaEnterprise.YapCamTeleprompter"
 "installed: $($package.PackageFullName) family $($package.PackageFamilyName) status $($package.Status)"
 Start-Process "shell:AppsFolder\$($package.PackageFamilyName)!YapCam"
-Start-Sleep 9
+# The app makes two sequential calls to Windows (licences, then products). Allow both to finish before the screenshot.
+Start-Sleep -Seconds 20
 $running = Get-Process | Where-Object { $_.Path -like "$($package.InstallLocation)*" }
 "processes: $($running.Count)"
 $window = $running | Where-Object MainWindowTitle | Select-Object -First 1
@@ -27,8 +29,13 @@ if (-not $window) { throw "the installed app shows no window" }
 $kept = Get-ChildItem "$env:LOCALAPPDATA\Packages\$($package.PackageFamilyName)\LocalCache\Roaming" -Recurse -Filter yapcam.json -ErrorAction SilentlyContinue | Select-Object -First 1
 $said = if ($kept) { (Get-Content $kept.FullName -Raw | ConvertFrom-Json).store.said }
 "the Store said: $said"
-if (-not $said -or $said -eq "no Store") { throw "the installed app did not reach the Store's module" }
 $running | Stop-Process -Force
+if (-not $said -or $said -eq "no Store") { throw "the installed app did not reach the Store's module" }
+if ($CheckOffer) {
+  # A release check on a clean machine, after publication of the add-on. Never enter checkout.
+  if ($said -ne "for sale") { throw "No live voice offer in the installed app ($said)" }
+  return
+}
 Start-Sleep 2
 "INSTALLED OK"
 $appcert = "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe"

@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Check that Store text updates preserve translated features and search terms
+        run: node --test test/store-import.test.mjs
       - uses: actions/cache@v4
         with:
           path: models/en
